@@ -56,14 +56,83 @@ pub struct Cells {
     clean: usize,
 }
 
-#[cfg(not(miri))]
+#[cfg(all(not(miri), unix))]
 unsafe extern "C" {
     fn mmap(at: usize, len: usize, prot: i32, flags: i32, fd: i32, offset: i64) -> usize;
     fn munmap(at: usize, len: usize) -> i32;
     fn madvise(at: usize, len: usize, advice: i32) -> i32;
 }
 
+/// The Win32 virtual-memory calls the arena uses on Windows, and the constants with them.
+#[cfg(windows)]
+mod win {
+    use std::ffi::c_void;
+
+    pub const MEM_COMMIT: u32 = 0x0000_1000;
+    pub const MEM_RESERVE: u32 = 0x0000_2000;
+    pub const MEM_RESET: u32 = 0x0008_0000;
+    pub const MEM_RELEASE: u32 = 0x0000_8000;
+    pub const PAGE_READWRITE: u32 = 0x04;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        pub fn VirtualAlloc(
+            address: *mut c_void,
+            size: usize,
+            allocation_type: u32,
+            protect: u32,
+        ) -> *mut c_void;
+        pub fn VirtualFree(address: *mut c_void, size: usize, free_type: u32) -> i32;
+    }
+}
+
+/// `munmap` on unix.
+#[cfg(unix)]
+fn unmap(at: usize, len: usize) -> i32 {
+    // SAFETY: the caller names a mapping that is its own.
+    unsafe { munmap(at, len) }
+}
+
+/// `VirtualFree(MEM_RELEASE)` on Windows. The whole reservation goes, at its base: a part of a
+/// reservation cannot be released apart, so `reset` finds that it cannot shrink here and lets
+/// `advise` give the pages back instead.
+#[cfg(windows)]
+fn unmap(at: usize, len: usize) -> i32 {
+    if len == 0 {
+        return 0;
+    }
+    // SAFETY: the caller names a reservation that is its own; MEM_RELEASE takes a size of 0,
+    // and fails on an address that is not the base.
+    let ok = unsafe { win::VirtualFree(at as *mut std::ffi::c_void, 0, win::MEM_RELEASE) };
+    if ok != 0 { 0 } else { -1 }
+}
+
+/// `madvise` on unix.
+#[cfg(unix)]
+fn advise(at: usize, len: usize, kind: i32) -> i32 {
+    // SAFETY: the caller names memory that is its own and that it alone holds.
+    unsafe { madvise(at, len, kind) }
+}
+
+/// On Windows only `MADV_DONTNEED` (4), the giving back of pages, is emulated: `MEM_RESET`
+/// lets the system discard their contents while they stay committed, so no later access can
+/// fault; other advice (such as the large-page hint 14) is a no-op.
+#[cfg(windows)]
+fn advise(at: usize, len: usize, kind: i32) -> i32 {
+    if kind != 4 || len == 0 {
+        return 0;
+    }
+    let len = (len + 0xfff) & !0xfff;
+    // SAFETY: the range lies inside the caller's own reservation; MEM_RESET keeps the pages
+    // committed, so no later access can fault.
+    let done = unsafe {
+        win::VirtualAlloc(at as *mut std::ffi::c_void, len, win::MEM_RESET, win::PAGE_READWRITE)
+    };
+    if done.is_null() { -1 } else { 0 }
+}
+
 /// Fresh memory at that address, or anywhere if it is 0. It replaces no mapping.
+#[cfg(unix)]
 fn map(at: usize, len: usize) -> Option<usize> {
     // read and write; private, anonymous, not reserved
     // SAFETY: the address is a hint, so nothing that is mapped moves.
@@ -76,11 +145,38 @@ fn map(at: usize, len: usize) -> Option<usize> {
     (base != usize::MAX).then_some(base)
 }
 
+/// Fresh memory at that address, or anywhere if it is 0. It replaces no mapping.
+#[cfg(windows)]
+fn map(at: usize, len: usize) -> Option<usize> {
+    // read and write; reserved and committed whole
+    // SAFETY: the address is a reservation request, so nothing that is mapped moves, and a
+    // VirtualAlloc at an address that is not free fails rather than replacing it.
+    let base = unsafe {
+        win::VirtualAlloc(
+            at as *mut std::ffi::c_void,
+            len,
+            win::MEM_RESERVE | win::MEM_COMMIT,
+            win::PAGE_READWRITE,
+        )
+    } as usize;
+    if base != 0 && ((at != 0 && base != at) || (base + len) >> 48 != 0) {
+        unmap(base, len);
+        return None;
+    }
+    (base != 0).then_some(base)
+}
+
 /// Asks for large pages past the first 8 MiB.
+#[cfg(unix)]
 fn large_pages(a: &Arena) {
     // SAFETY: the range is within the mapping, or empty, and this advice changes no byte.
     unsafe { madvise(a.base + (1 << 23), a.size.saturating_sub(1 << 23), 14) };
 }
+
+/// Asks for large pages past the first 8 MiB. Windows large pages need a privilege and a
+/// size-aligned request, so nothing is asked here.
+#[cfg(windows)]
+fn large_pages(_a: &Arena) {}
 
 /// # Safety
 /// No node of the arena may be read after `reset` or its drop.
@@ -135,7 +231,7 @@ pub fn make_room(a: &mut Arena, bytes: usize) {
 impl Drop for Arena {
     fn drop(&mut self) {
         // SAFETY: the mapping is this arena's, and `reserve`'s caller reads no node of it from now on.
-        unsafe { munmap(self.base, self.size) };
+        unmap(self.base, self.size);
     }
 }
 
@@ -145,11 +241,11 @@ pub fn reset(a: &mut Arena, c: &mut Cells, bytes: usize) {
     #[cfg(miri)]
     miri::move_away(a, c);
     // SAFETY: the range is within the mapping, and `reserve`'s caller reads no node in it from now on.
-    if a.grows && a.size > KEPT && unsafe { munmap(a.base + KEPT, a.size - KEPT) } == 0 {
+    if a.grows && a.size > KEPT && unmap(a.base + KEPT, a.size - KEPT) == 0 {
         a.size = KEPT;
     } else if used(a) > KEPT {
         // SAFETY: the same.
-        unsafe { madvise(a.base + KEPT, used(a) - KEPT, 4) };
+        advise(a.base + KEPT, used(a) - KEPT, 4);
     }
     a.limit = bytes.min(a.most);
     (a.next, a.end, c.from, c.clean) = (a.base, a.base + bytes.min(a.size), a.base, a.base);
