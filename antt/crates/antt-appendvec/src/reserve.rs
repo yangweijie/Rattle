@@ -7,6 +7,9 @@
 //! prefix approaches the writable frontier. A too-small
 //! address-space limit (`ulimit -v`) shows HERE, at reservation, as an error the caller reports
 //! and exits on; nothing faults later on that account.
+//!
+//! On Windows the same reservation is `VirtualAlloc(MEM_RESERVE)` of `PAGE_NOACCESS` pages,
+//! committed in chunks with `VirtualAlloc(MEM_COMMIT)`, and released with `VirtualFree`.
 
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -92,6 +95,7 @@ impl std::error::Error for ReserveError {}
 /// The process's address-space limit (`RLIMIT_AS`, what `ulimit -v` sets), in bytes, if it
 /// has a finite one: what every reservation here counts against. For a caller sizing its
 /// reservations to fit (antt's default arena under a limit).
+#[cfg(unix)]
 pub fn address_space_limit() -> Option<usize> {
     let mut rl = libc::rlimit {
         rlim_cur: 0,
@@ -104,6 +108,52 @@ pub fn address_space_limit() -> Option<usize> {
         return None;
     }
     usize::try_from(rl.rlim_cur).ok()
+}
+
+/// Windows has no per-process address-space rlimit a reservation here would count against (job
+/// objects can carry limits, but none are reported), so there is no finite limit to return.
+#[cfg(windows)]
+pub fn address_space_limit() -> Option<usize> {
+    None
+}
+
+/// The Win32 virtual-memory calls the reservation uses on Windows, and the constants with them.
+#[cfg(windows)]
+mod win {
+    use std::ffi::c_void;
+
+    pub const MEM_COMMIT: u32 = 0x0000_1000;
+    pub const MEM_RESERVE: u32 = 0x0000_2000;
+    pub const MEM_RELEASE: u32 = 0x0000_8000;
+    pub const PAGE_NOACCESS: u32 = 0x01;
+    pub const PAGE_READWRITE: u32 = 0x04;
+
+    /// `SYSTEM_INFO`, whose first field is a union of one `DWORD` and a pair of `WORD`s.
+    #[repr(C)]
+    pub struct SystemInfo {
+        pub dwOemId: u32,
+        pub dwPageSize: u32,
+        pub lpMinimumApplicationAddress: *mut c_void,
+        pub lpMaximumApplicationAddress: *mut c_void,
+        pub dwActiveProcessorMask: usize,
+        pub dwNumberOfProcessors: u32,
+        pub dwProcessorType: u32,
+        pub dwAllocationGranularity: u32,
+        pub dwProcessorLevel: u16,
+        pub dwProcessorRevision: u16,
+    }
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        pub fn VirtualAlloc(
+            address: *mut c_void,
+            size: usize,
+            allocation_type: u32,
+            protect: u32,
+        ) -> *mut c_void;
+        pub fn VirtualFree(address: *mut c_void, size: usize, free_type: u32) -> i32;
+        pub fn GetSystemInfo(info: *mut SystemInfo);
+    }
 }
 
 /// One anonymous private mapping: `len` bytes (whole pages) from `start`, of which the first
@@ -121,6 +171,7 @@ pub(crate) struct Region {
 
 impl Region {
     /// Reserve `bytes` (rounded up to whole pages) aligned to at least `align`.
+    #[cfg(unix)]
     pub(crate) fn reserve(bytes: usize, align: usize) -> Result<Region, ReserveError> {
         let page = page_size();
         assert!(
@@ -175,6 +226,51 @@ impl Region {
         })
     }
 
+    /// Reserve `bytes` (rounded up to whole pages) aligned to at least `align`.
+    #[cfg(windows)]
+    pub(crate) fn reserve(bytes: usize, align: usize) -> Result<Region, ReserveError> {
+        let page = page_size();
+        assert!(
+            align <= page,
+            "alignment {align} above the page size {page}: VirtualAlloc cannot guarantee it"
+        );
+        // ensure_writable advances the frontier by whole CHUNKs and VirtualAlloc wants
+        // page-aligned addresses (it refuses others and every later push would be refused, no UB)
+        assert_eq!(CHUNK % page, 0, "CHUNK is not a whole number of pages");
+        // at least one page, a whole number of pages
+        let len = bytes
+            .max(1)
+            .checked_add(page - 1)
+            .ok_or(ReserveError::TooLarge)?
+            / page
+            * page;
+        // offsets into one allocation must fit an isize (`ptr::add`, `slice::from_raw_parts`)
+        if len > isize::MAX as usize {
+            return Err(ReserveError::TooLarge);
+        }
+        let access = if MIRI {
+            win::PAGE_READWRITE
+        } else {
+            win::PAGE_NOACCESS
+        };
+        // SAFETY: a private reservation at an address of the system's choosing, with no access
+        // rights, so touching it before ensure_writable faults (which is the point) — except
+        // under Miri, where it is accessible at once (see MIRI). It aliases nothing.
+        let p = unsafe { win::VirtualAlloc(std::ptr::null_mut(), len, win::MEM_RESERVE, access) };
+        if p.is_null() {
+            return Err(ReserveError::Refused {
+                bytes: len,
+                errno: errno(),
+            });
+        }
+        let start = NonNull::new(p.cast::<u8>()).expect("VirtualAlloc returned null without failing");
+        Ok(Region {
+            start,
+            len,
+            writable: AtomicUsize::new(0),
+        })
+    }
+
     pub(crate) fn start(&self) -> NonNull<u8> {
         self.start
     }
@@ -197,40 +293,88 @@ impl Region {
         // advance by whole chunks, never past the reservation
         let want = upto.div_ceil(CHUNK).saturating_mul(CHUNK).min(self.len);
         if !MIRI {
-            // SAFETY: [start + have, start + want) lies inside this mapping (want <= len), is
-            // page-aligned at both ends (have and want are multiples of CHUNK or equal len, all
-            // multiples of the page size), and making our own anonymous pages accessible affects
-            // no other memory.
-            let r = unsafe {
-                libc::mprotect(
-                    self.start.as_ptr().add(have).cast(),
-                    want - have,
-                    libc::PROT_READ | libc::PROT_WRITE,
-                )
-            };
-            if r != 0 {
-                return Err(errno());
-            }
+            commit_more(self.start, have, want)?;
         }
         self.writable.store(want, Ordering::Relaxed);
         Ok(())
     }
 }
 
+/// Make the pages `[have, want)` of the reservation at `start` readable and writable, or say
+/// why the system refused.
+#[cfg(unix)]
+fn commit_more(start: NonNull<u8>, have: usize, want: usize) -> Result<(), i32> {
+    // SAFETY: [start + have, start + want) lies inside this mapping (want <= len), is
+    // page-aligned at both ends (have and want are multiples of CHUNK or equal len, all
+    // multiples of the page size), and making our own anonymous pages accessible affects
+    // no other memory.
+    let r = unsafe {
+        libc::mprotect(
+            start.as_ptr().add(have).cast(),
+            want - have,
+            libc::PROT_READ | libc::PROT_WRITE,
+        )
+    };
+    if r != 0 { Err(errno()) } else { Ok(()) }
+}
+
+/// Make the pages `[have, want)` of the reservation at `start` readable and writable, or say
+/// why the system refused.
+#[cfg(windows)]
+fn commit_more(start: NonNull<u8>, have: usize, want: usize) -> Result<(), i32> {
+    // SAFETY: [start + have, start + want) lies inside this reservation, is page-aligned at
+    // both ends (have and want are multiples of CHUNK or equal len, all multiples of the page
+    // size), and committing our own reserved pages affects no other memory.
+    let r = unsafe {
+        win::VirtualAlloc(
+            start.as_ptr().add(have).cast(),
+            want - have,
+            win::MEM_COMMIT,
+            win::PAGE_READWRITE,
+        )
+    };
+    if r.is_null() { Err(errno()) } else { Ok(()) }
+}
+
 impl Drop for Region {
     fn drop(&mut self) {
-        // SAFETY: start/len are exactly the mapping reserve made; it is unmapped once, here,
-        // when the last owner (the AppendVec, dropped after every Reader and the Writer, which
-        // hold Arcs to it) goes.
-        let r = unsafe { libc::munmap(self.start.as_ptr().cast(), self.len) };
-        debug_assert_eq!(r, 0, "munmap failed: errno {}", errno());
+        #[cfg(unix)]
+        {
+            // SAFETY: start/len are exactly the mapping reserve made; it is unmapped once, here,
+            // when the last owner (the AppendVec, dropped after every Reader and the Writer, which
+            // hold Arcs to it) goes.
+            let r = unsafe { libc::munmap(self.start.as_ptr().cast(), self.len) };
+            debug_assert_eq!(r, 0, "munmap failed: errno {}", errno());
+        }
+        #[cfg(windows)]
+        {
+            // SAFETY: start/len are exactly the reservation reserve made; it is released once,
+            // here, when the last owner (the AppendVec, dropped after every Reader and the
+            // Writer, which hold Arcs to it) goes. MEM_RELEASE takes a size of zero.
+            let r = unsafe { win::VirtualFree(self.start.as_ptr().cast(), 0, win::MEM_RELEASE) };
+            debug_assert_ne!(r, 0, "VirtualFree failed: error {}", errno());
+        }
     }
 }
 
+#[cfg(unix)]
 fn page_size() -> usize {
     // SAFETY: sysconf has no preconditions.
     let p = unsafe { libc::sysconf(libc::_SC_PAGESIZE) };
     usize::try_from(p).ok().filter(|&p| p > 0).unwrap_or(4096)
+}
+
+#[cfg(windows)]
+fn page_size() -> usize {
+    let mut info = std::mem::MaybeUninit::<win::SystemInfo>::uninit();
+    // SAFETY: GetSystemInfo initializes the struct it is given.
+    unsafe { win::GetSystemInfo(info.as_mut_ptr()) };
+    // SAFETY: GetSystemInfo initialized it.
+    let info = unsafe { info.assume_init() };
+    usize::try_from(info.dwPageSize)
+        .ok()
+        .filter(|&p| p > 0)
+        .unwrap_or(4096)
 }
 
 fn errno() -> i32 {
