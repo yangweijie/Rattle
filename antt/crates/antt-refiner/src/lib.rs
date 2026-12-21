@@ -26,6 +26,9 @@ mod ahead;
 mod audit;
 mod block;
 mod call;
+// `con.rs` is not a legal file name on Windows (NTFS reserves the name CON, with any
+// extension), so the module's source is kept in con_win.rs, which every target can open.
+#[path = "con_win.rs"]
 mod con;
 mod cube;
 mod cx;
