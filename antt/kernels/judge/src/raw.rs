@@ -44,6 +44,7 @@ mod libc {
 }
 
 /// The bytes that the process may map, or those that it may write if they are fewer.
+#[cfg(unix)]
 pub fn address_space() -> usize {
     let [all, written] = [libc::RLIMIT_AS, libc::RLIMIT_DATA].map(|resource| {
         let mut limit = libc::rlimit {
@@ -55,6 +56,13 @@ pub fn address_space() -> usize {
         limit.rlim_cur as usize
     });
     all.min(written)
+}
+
+/// Windows has no per-process address-space rlimit (job objects can carry one, but none is
+/// reported); there is no finite limit to return.
+#[cfg(windows)]
+pub fn address_space() -> usize {
+    usize::MAX
 }
 
 /// Whether the process may map less than 64 TiB.
@@ -83,12 +91,52 @@ mod os {
     pub const AHEAD: Option<i32> = None;
 }
 
+/// The Win32 virtual-memory calls the reservation uses on Windows, and the constants with them.
+#[cfg(windows)]
+mod win {
+    use std::ffi::c_void;
+
+    pub const MEM_COMMIT: u32 = 0x0000_1000;
+    pub const MEM_RESERVE: u32 = 0x0000_2000;
+    pub const MEM_RESET: u32 = 0x0008_0000;
+    pub const MEM_RELEASE: u32 = 0x0000_8000;
+    pub const PAGE_READWRITE: u32 = 0x04;
+
+    /// `SYSTEM_INFO`, whose first field is a union of one `DWORD` and a pair of `WORD`s.
+    #[repr(C)]
+    pub struct SystemInfo {
+        pub dwOemId: u32,
+        pub dwPageSize: u32,
+        pub lpMinimumApplicationAddress: *mut c_void,
+        pub lpMaximumApplicationAddress: *mut c_void,
+        pub dwActiveProcessorMask: usize,
+        pub dwNumberOfProcessors: u32,
+        pub dwProcessorType: u32,
+        pub dwAllocationGranularity: u32,
+        pub dwProcessorLevel: u16,
+        pub dwProcessorRevision: u16,
+    }
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        pub fn VirtualAlloc(
+            address: *mut c_void,
+            size: usize,
+            allocation_type: u32,
+            protect: u32,
+        ) -> *mut c_void;
+        pub fn VirtualFree(address: *mut c_void, size: usize, free_type: u32) -> i32;
+        pub fn GetSystemInfo(info: *mut SystemInfo);
+    }
+}
+
 /// Zeroed address space for `len` values of `T`, if there is so much.
 fn reserve<T>(len: usize) -> Option<*mut T> {
     map(0, len.checked_mul(size_of::<T>())?).map(<*mut u8>::cast)
 }
 
 /// The same in bytes, at the address `at` and nowhere else, unless that is 0.
+#[cfg(unix)]
 fn map(at: usize, bytes: usize) -> Option<*mut u8> {
     let there = if at == 0 { 0 } else { os::THERE };
     let flags = libc::MAP_PRIVATE | libc::MAP_ANON | libc::MAP_NORESERVE | there;
@@ -112,9 +160,48 @@ fn map(at: usize, bytes: usize) -> Option<*mut u8> {
     (p != libc::MAP_FAILED).then_some(p.cast())
 }
 
+/// The same in bytes, at the address `at` and nowhere else, unless that is 0.
+#[cfg(windows)]
+fn map(at: usize, bytes: usize) -> Option<*mut u8> {
+    let hint: *mut std::ffi::c_void = std::ptr::without_provenance_mut(at);
+    // SAFETY: a fresh private mapping aliases nothing. When an address is demanded (at != 0),
+    // Windows may place it elsewhere instead of refusing; that mapping is released again below.
+    let p = unsafe {
+        win::VirtualAlloc(
+            hint,
+            bytes,
+            win::MEM_RESERVE | win::MEM_COMMIT,
+            win::PAGE_READWRITE,
+        )
+    };
+    if p.is_null() {
+        return None;
+    }
+    if at != 0 && p != hint {
+        // SAFETY: it was made just now by this call and nothing else refers to it.
+        unsafe { win::VirtualFree(p, 0, win::MEM_RELEASE) };
+        return None;
+    }
+    Some(p.cast())
+}
+
+#[cfg(unix)]
 fn page() -> usize {
     // SAFETY: it reads a number.
     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+}
+
+#[cfg(windows)]
+fn page() -> usize {
+    let mut info = std::mem::MaybeUninit::<win::SystemInfo>::uninit();
+    // SAFETY: GetSystemInfo initializes the struct it is given.
+    unsafe { win::GetSystemInfo(info.as_mut_ptr()) };
+    // SAFETY: GetSystemInfo initialized it.
+    let info = unsafe { info.assume_init() };
+    usize::try_from(info.dwPageSize)
+        .ok()
+        .filter(|&p| p > 0)
+        .unwrap_or(4096)
 }
 
 /// What threads write, on cache lines of its own.
@@ -378,8 +465,16 @@ impl Words {
 
 impl Drop for Words {
     fn drop(&mut self) {
-        // SAFETY: the mapping is this value's own, and no borrow of it is left.
-        unsafe { libc::munmap(self.base.cast(), mapped(self.mask() + 1)) };
+        #[cfg(unix)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { libc::munmap(self.base.cast(), mapped(self.mask() + 1)) };
+        }
+        #[cfg(windows)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { win::VirtualFree(self.base.cast(), 0, win::MEM_RELEASE) };
+        }
     }
 }
 
@@ -457,6 +552,7 @@ fn pages(from: usize, to: usize) -> Range<usize> {
 
 /// Whether they were given back, of the memory to which `among` points. On Linux they then read as zero; elsewhere
 /// only if they were zero before.
+#[cfg(unix)]
 fn give_back<T>(among: *const T, pages: Range<usize>) -> bool {
     let (from, how) = (
         among.with_addr(pages.start).cast_mut().cast(),
@@ -466,7 +562,24 @@ fn give_back<T>(among: *const T, pages: Range<usize>) -> bool {
     pages.is_empty() || unsafe { libc::madvise(from, pages.len(), how) } == 0
 }
 
+/// Whether they were given back, of the memory to which `among` points. On Windows `MEM_RESET`
+/// tells the system the contents are no longer of interest and lets it discard them; the pages
+/// stay committed (readable and writable), and the software zeroing that the `os::ZEROED = None`
+/// path does has already cleared what the system might keep.
+#[cfg(windows)]
+fn give_back<T>(among: *const T, pages: Range<usize>) -> bool {
+    if pages.is_empty() {
+        return true;
+    }
+    let from: *mut std::ffi::c_void = among.with_addr(pages.start).cast_mut().cast();
+    // SAFETY: each caller names memory that it alone holds and no longer needs the contents
+    // of; the range is page-aligned (pages()) and lies inside the mapping `among` names;
+    // MEM_RESET keeps the pages committed, so no later access can fault.
+    unsafe { !win::VirtualAlloc(from, pages.len(), win::MEM_RESET, win::PAGE_READWRITE).is_null() }
+}
+
 /// Asks for the pages at once, which are about to be written. (An older system refuses, and nothing is lost.)
+#[cfg(unix)]
 pub fn commit(words: &[Cell<u64>]) {
     let all = words.as_ptr_range();
     let whole = pages(all.start.addr(), all.end.addr());
@@ -476,6 +589,11 @@ pub fn commit(words: &[Cell<u64>]) {
         unsafe { libc::madvise(from, whole.len(), how) };
     }
 }
+
+/// Asks for the pages at once, which are about to be written. On Windows every mapping is
+/// committed whole when it is made (`VirtualAlloc` with `MEM_COMMIT`), so there is nothing to ask for.
+#[cfg(windows)]
+pub fn commit(_words: &[Cell<u64>]) {}
 
 /// Sets the words to zero, and gives their whole pages back.
 pub fn release(words: &[Cell<u64>]) {
@@ -498,8 +616,16 @@ pub fn release(words: &[Cell<u64>]) {
 
 impl Drop for Cells {
     fn drop(&mut self) {
-        // SAFETY: the mapping is this value's own, and no borrow of it is left.
-        unsafe { libc::munmap(self.0.cast(), self.1 * 8 + size_of::<Window>()) };
+        #[cfg(unix)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { libc::munmap(self.0.cast(), self.1 * 8 + size_of::<Window>()) };
+        }
+        #[cfg(windows)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { win::VirtualFree(self.0.cast(), 0, win::MEM_RELEASE) };
+        }
     }
 }
 
@@ -532,8 +658,16 @@ impl<T: Atomic> std::ops::Deref for Table<T> {
 
 impl<T> Drop for Table<T> {
     fn drop(&mut self) {
-        // SAFETY: the mapping is this value's own, and no borrow of it is left.
-        unsafe { libc::munmap(self.0.cast(), self.1 * size_of::<T>()) };
+        #[cfg(unix)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { libc::munmap(self.0.cast(), self.1 * size_of::<T>()) };
+        }
+        #[cfg(windows)]
+        {
+            // SAFETY: the mapping is this value's own, and no borrow of it is left.
+            unsafe { win::VirtualFree(self.0.cast(), 0, win::MEM_RELEASE) };
+        }
     }
 }
 
