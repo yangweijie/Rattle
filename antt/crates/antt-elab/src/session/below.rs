@@ -367,12 +367,22 @@ impl Lower {
     /// Whether each of `folders` is still the one at its path. A step replaces its folder by a rename ([`put_the_parts`]), and a new folder cannot take the inode of one that is held open, so
     /// one that was replaced and made again is seen. `unheld`: the answer for one that could not be held open.
     pub(crate) fn folders_have_stayed(&self, unheld: bool) -> bool {
-        use std::os::unix::fs::MetadataExt as _;
-        let number = |it: std::fs::Metadata| (it.dev(), it.ino());
+        // A file's identity: device and inode on unix; creation time, last write time and size on
+        // Windows (std keeps the volume/file-index pair behind the unstable `windows_by_handle`).
+        #[cfg(unix)]
+        let number: fn(std::fs::Metadata) -> Option<(u64, u64, u64)> = |it| {
+            use std::os::unix::fs::MetadataExt as _;
+            Some((it.dev(), it.ino(), 0))
+        };
+        #[cfg(windows)]
+        let number: fn(std::fs::Metadata) -> Option<(u64, u64, u64)> = |it| {
+            use std::os::windows::fs::MetadataExt as _;
+            Some((it.creation_time(), it.last_write_time(), it.file_size()))
+        };
         (self.all.iter().zip(&*self.folders)).all(|(b, folder)| {
-            let now = || std::fs::metadata(b.dir.join(CARRIED)).ok().map(number);
+            let now = || std::fs::metadata(b.dir.join(CARRIED)).ok().and_then(number);
             let stayed =
-                |open: &std::fs::File| (open.metadata()).is_ok_and(|it| Some(number(it)) == now());
+                |open: &std::fs::File| (open.metadata()).is_ok_and(|it| number(it) == now());
             (folder.iter()).all(|it| it.as_ref().map_or(unheld, stayed))
         })
     }
