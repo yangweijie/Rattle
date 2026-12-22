@@ -16068,7 +16068,7 @@ fn a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip() {
     // (a file that is visibly no module is passed over, as ever)
     assert_eq!(check("plain", plain, "src/notes on Two.txt"), Ok(true));
     let space = "begins or ends with a space";
-    for (tag, extra, shown, why) in [
+    let mut cases = vec![
         (
             "zwsp",
             "src/Thm.antt\u{200b}",
@@ -16105,12 +16105,6 @@ fn a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip() {
             r#""notes\u{200d}.txt""#,
             "U+200D",
         ),
-        (
-            "line",
-            "src/Thm.antt\n",
-            r#""Thm.antt\u{a}""#,
-            "(a newline)",
-        ),
         // (what Rust's own escaping of a string lets through: a blank, a right-to-left letter)
         (
             "blank",
@@ -16124,6 +16118,17 @@ fn a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip() {
             r#""Thm\u{5d0}.antt""#,
             "U+05D0",
         ),
+        ("head", "src/ Thm.antt", r#"" Thm.antt""#, space),
+    ];
+    // (Windows cannot make a file whose name holds a newline or a carriage return, or ends in a space: it takes the last as one without the space)
+    #[cfg(not(windows))]
+    cases.extend([
+        (
+            "line",
+            "src/Thm.antt\n",
+            r#""Thm.antt\u{a}""#,
+            "(a newline)",
+        ),
         // (the reason says which character, with no advice meant for text)
         (
             "icon",
@@ -16132,8 +16137,8 @@ fn a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip() {
             "(carriage return (U+000D))",
         ),
         ("tail", "src/Thm.antt ", r#""Thm.antt ""#, space),
-        ("head", "src/ Thm.antt", r#"" Thm.antt""#, space),
-    ] {
+    ]);
+    for (tag, extra, shown, why) in cases {
         let e = check(tag, plain, extra).expect_err(extra);
         assert!(e.contains(shown) && e.contains(why), "{extra:?}: {e}");
         assert!(

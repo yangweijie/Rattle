@@ -4139,7 +4139,8 @@ fn what_belongs_to_no_group_cannot_carry_a_misuse_into_a_clean_one() {
     let ty = g.interval(at);
     let m = g.function(x, ty).expect_err("refused");
     assert_eq!(m.kind, MisuseKind::OtherGroup);
-    assert!(m.caller.file().ends_with("tests/build.rs"), "{}", m.caller);
+    let file = m.caller.file().replace(std::path::MAIN_SEPARATOR, "/");
+    assert!(file.ends_with("tests/build.rs"), "{}", m.caller);
     assert_eq!(m.caller.line(), line, "{}", m.caller);
     let _ = elsewhere;
 }

@@ -1586,6 +1586,13 @@ fn what_blames_antt_is_worded_in_known_places() {
                 .expect("under src")
                 .display()
                 .to_string();
+            let name: String = name
+                .chars()
+                .map(|c| match c == std::path::MAIN_SEPARATOR {
+                    true => '/',
+                    false => c,
+                })
+                .collect();
             (n > 0).then_some((name, n))
         })
         .collect();

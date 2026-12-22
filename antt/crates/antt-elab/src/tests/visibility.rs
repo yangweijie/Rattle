@@ -1835,7 +1835,13 @@ fn a_refused_root_is_told_which_files_are_meant() {
             m.stopped.as_ref().expect("refused").message.finding()
         })
     };
-    let path = |file: &str| dir.join(format!("src/{file}.antt")).display().to_string();
+    let path = |file: &str| {
+        format!("{file}.antt")
+            .split('/')
+            .fold(dir.join("src"), |at, part| at.join(part))
+            .display()
+            .to_string()
+    };
     assert_eq!(
         said("l.A"),
         format!(

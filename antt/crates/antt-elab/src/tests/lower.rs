@@ -1004,14 +1004,16 @@ fn the_cores_rules_catch_no_unwind() {
             } else if std::fs::read_to_string(&path)
                 .is_ok_and(|it| it.contains("catch(") || it.contains("catch_unwind("))
             {
-                out.push(
-                    path.display()
-                        .to_string()
-                        .rsplit_once("src/")
-                        .expect("under src")
-                        .1
-                        .to_string(),
-                );
+                let shown: String = path
+                    .display()
+                    .to_string()
+                    .chars()
+                    .map(|c| match c == std::path::MAIN_SEPARATOR {
+                        true => '/',
+                        false => c,
+                    })
+                    .collect();
+                out.push(shown.rsplit_once("src/").expect("under src").1.to_string());
             }
         }
     }
