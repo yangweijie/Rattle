@@ -36,7 +36,11 @@ impl Dir {
             .map(|bytes| String::from_utf8_lossy(bytes))
             .concat();
         let warnings = (printed.lines().filter(|line| line.contains("warning")))
-            .map(|line| line.trim_start_matches("./").to_string())
+            .map(|line| {
+                let line = line.replace(std::path::MAIN_SEPARATOR, "/");
+                let line = line.trim_start_matches("./");
+                line.replace("`antt check ./", "`antt check ").to_string()
+            })
             .collect();
         (out.status.code(), warnings)
     }
