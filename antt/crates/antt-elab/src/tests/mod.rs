@@ -29,10 +29,15 @@ pub(crate) fn symlink<P: AsRef<std::path::Path>, Q: AsRef<std::path::Path>>(
             .map(|d| d.join(target))
             .unwrap_or_else(|| target.to_path_buf())
     };
+    // (Windows resolves a link's target as written: a `/` in it fails with the error for an invalid file name)
+    let target = match target.to_str() {
+        Some(text) if text.contains('/') => std::path::PathBuf::from(text.replace('/', "\\")),
+        _ => target.to_path_buf(),
+    };
     if at.is_dir() {
-        std::os::windows::fs::symlink_dir(target, link)
+        std::os::windows::fs::symlink_dir(&target, link)
     } else {
-        std::os::windows::fs::symlink_file(target, link)
+        std::os::windows::fs::symlink_file(&target, link)
     }
 }
 
