@@ -334,7 +334,8 @@ fn the_closing_line_speaks_of_a_hole_of_the_file_itself() {
             |line: &str| line.contains("accepts a text with a hole only under --allow-holes");
         assert_eq!(says(&said), barred, "{tag}: {said}");
         if tag == "theirs" {
-            let said = String::from_utf8_lossy(&whole.stderr);
+            let said =
+                String::from_utf8_lossy(&whole.stderr).replace(std::path::MAIN_SEPARATOR, "/");
             assert_eq!(whole.status.code(), Some(3), "{said}");
             let with_it: Vec<&str> = said.lines().filter(|line| says(line)).collect();
             assert_eq!(with_it.len(), 1, "{said}");

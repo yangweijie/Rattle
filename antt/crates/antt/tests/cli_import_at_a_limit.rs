@@ -16,7 +16,7 @@ const LAYOUT_ERROR: &str = "pub data 𝔹 : Type 0 where\n    tt : 𝔹\n  ff : 
 /// A project of one library `l` with these modules, in a folder of its own; and both streams and the status of `antt check --no-cache ARGS` there.
 fn check(tag: &str, modules: &[(&str, &str)], args: &[&str]) -> (Option<i32>, String) {
     let (code, out, err) = antt(tag, modules, "check", args);
-    (code, out + &err)
+    (code, (out + &err).replace(std::path::MAIN_SEPARATOR, "/"))
 }
 
 /// Likewise the status of `antt report --no-cache ARGS`, and its document.
