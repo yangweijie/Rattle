@@ -595,12 +595,12 @@ fn a_directory_below_that_does_not_lie_apart_from_the_cache_is_refused() {
     let texts = [("A", A), ("B", B)];
     let x = filled(&room, "x", &texts);
     let link = room.dir("link-to-x");
-    std::os::unix::fs::symlink(&x, &link).expect("a link");
+    crate::tests::symlink(&x, &link).expect("a link");
     // (a cache whose folder `records` is a link to `x`; a directory whose folder `long` is one)
     let (linked, links_back) = (room.dir("linked"), room.dir("links-back"));
     for (dir, folder) in [(&linked, "records"), (&links_back, "long")] {
         std::fs::create_dir_all(dir).expect("a folder");
-        std::os::unix::fs::symlink(&x, dir.join(folder)).expect("a link");
+        crate::tests::symlink(&x, dir.join(folder)).expect("a link");
     }
     let before = holds(&room.0);
     // (`A` is edited, so that a session that went on would have something to save)
@@ -647,10 +647,10 @@ fn a_directory_below_that_does_not_lie_apart_from_the_cache_is_refused() {
     // a link that leads nowhere, on the path of a folder that is read or written: what the session made there would lie
     // where the link points, which may be the other's folder. It cannot be told, so that is refused too
     let (to_be, dangling) = (room.dir("to-be-made"), room.dir("dangling"));
-    std::os::unix::fs::symlink(&to_be, &dangling).expect("a link");
+    crate::tests::symlink(&to_be, &dangling).expect("a link");
     let half = room.dir("half");
     std::fs::create_dir_all(&half).expect("a folder");
-    std::os::unix::fs::symlink(to_be.join("long"), half.join("long")).expect("a link");
+    crate::tests::symlink(to_be.join("long"), half.join("long")).expect("a link");
     let before = holds(&room.0);
     for (tag, own, below) in [
         (

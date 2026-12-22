@@ -1385,7 +1385,7 @@ mod tests {
         ] {
             std::fs::write(dir.join(folder).join(PROJECT_FILE), text).unwrap();
         }
-        std::os::unix::fs::symlink(dir.join("a/src/D"), dir.join("link")).unwrap();
+        crate::tests::symlink(dir.join("a/src/D"), dir.join("link")).unwrap();
         let p = Project::read(&dir.join(PROJECT_FILE)).unwrap();
         let paths: Vec<PathBuf> = [
             "a/src/D/Y.antt",

@@ -3,6 +3,39 @@
 
 //! Unit tests of the front end's phases.
 
+/// A symbolic link `link` to `target` (a relative target, as `symlink(2)` reads it, is taken
+/// from the link's own folder).
+#[cfg(unix)]
+pub(crate) fn symlink<P: AsRef<std::path::Path>, Q: AsRef<std::path::Path>>(
+    target: P,
+    link: Q,
+) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(target, link)
+}
+
+/// A symbolic link `link` to `target`. On Windows a link is made for a folder or for a file
+/// and the two calls differ, so the target's kind decides; one that does not exist yet is
+/// linked as a file.
+#[cfg(windows)]
+pub(crate) fn symlink<P: AsRef<std::path::Path>, Q: AsRef<std::path::Path>>(
+    target: P,
+    link: Q,
+) -> std::io::Result<()> {
+    let (target, link) = (target.as_ref(), link.as_ref());
+    let at = if target.is_absolute() {
+        target.to_path_buf()
+    } else {
+        link.parent()
+            .map(|d| d.join(target))
+            .unwrap_or_else(|| target.to_path_buf())
+    };
+    if at.is_dir() {
+        std::os::windows::fs::symlink_dir(target, link)
+    } else {
+        std::os::windows::fs::symlink_file(target, link)
+    }
+}
+
 mod a_blank_left_open;
 mod a_hosts_handle;
 mod a_lying_table_of_calls;

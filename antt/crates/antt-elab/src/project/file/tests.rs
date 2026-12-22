@@ -139,7 +139,7 @@ fn a_project_that_is_reached_by_two_ways_is_one_project() {
             ("base", BASE),
         ],
     );
-    std::os::unix::fs::symlink(laid.0.join("base"), laid.0.join("link")).unwrap();
+    crate::tests::symlink(laid.0.join("base"), laid.0.join("link")).unwrap();
     let read = laid.read("app").unwrap();
     assert_eq!(read.libraries.len(), 4);
     assert_eq!(read.libraries[1].deps, read.libraries[2].deps);
@@ -153,7 +153,7 @@ fn mounts_are_followed_from_where_a_linked_file_stands() {
     for folder in ["app", "base"] {
         let [real, link] = ["out", "in"].map(|side| laid.0.join(side).join(folder));
         std::fs::create_dir_all(link.join("src")).unwrap();
-        std::os::unix::fs::symlink(real.join(PROJECT_FILE), link.join(PROJECT_FILE)).unwrap();
+        crate::tests::symlink(real.join(PROJECT_FILE), link.join(PROJECT_FILE)).unwrap();
     }
     let read = laid.read("in/app").unwrap();
     let src = read.libraries[1].src().map(resolved);
@@ -163,7 +163,7 @@ fn mounts_are_followed_from_where_a_linked_file_stands() {
 /// Links lead to a folder whose real path is too long for the system to give. As it is written, the path leads to another project.
 #[test]
 fn a_folder_with_no_real_path_is_refused() {
-    use std::os::unix::fs::symlink;
+    use crate::tests::symlink;
     let files = [("app", BASE), ("q", r#"{"name": "q"}"#)];
     let laid = Laid::new("long", &files);
     let (long, mut at) = ("d".repeat(250), laid.0.join("app/l"));

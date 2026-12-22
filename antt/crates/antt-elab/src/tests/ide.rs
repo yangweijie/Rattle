@@ -3723,7 +3723,7 @@ fn an_analysis_sees_a_file_come_or_go_while_it_runs() {
     ];
     for ((file, module), cached) in each.into_iter().flat_map(|it| [(it, false), (it, true)]) {
         let dir = laid_out("meanwhile", "p", &files);
-        std::os::unix::fs::symlink("../Aside.antt", dir.join("src/C/Link.antt")).unwrap();
+        crate::tests::symlink("../Aside.antt", dir.join("src/C/Link.antt")).unwrap();
         let (path, moved) = (dir.join("src/C.antt"), dir.join(format!("src/{file}.antt")));
         let cache = cached.then(|| crate::session::Cache {
             dir: dir.join("cache"),
