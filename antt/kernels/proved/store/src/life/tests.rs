@@ -185,6 +185,9 @@ fn the_limit_unwinds() {
 }
 
 /// If not, it has run the test again in a process of its own, under a limit of 1 GiB.
+// Not on Windows: the limit is `ulimit -v` in `sh` (an address-space limit, which Windows does
+// not have; MSYS's `sh` accepts `ulimit -v` but imposes nothing).
+#[cfg(not(windows))]
 fn is_limited(test: &str) -> bool {
     let inner = std::env::var("LIMITED").is_ok();
     for flag in ["-v", "-d"].into_iter().filter(|_| !inner) {
@@ -201,6 +204,7 @@ fn is_limited(test: &str) -> bool {
 }
 
 /// Makes a chain of nodes until there is no room, and reads it back.
+#[cfg(not(windows))]
 fn fill(h: &mut Heap) -> usize {
     let (mut t, mut count) = (none(), 0);
     let grow = std::panic::AssertUnwindSafe(|| {
@@ -217,7 +221,10 @@ fn fill(h: &mut Heap) -> usize {
     used(h)
 }
 
+// Not on Windows: it needs a 1 GiB address-space limit (see `is_limited`; Windows has none)
+// and an arena `reset` that returns the committed memory to a tight budget.
 #[test]
+#[cfg(not(windows))]
 #[cfg_attr(miri, ignore = "it starts a process")]
 fn heaps_take_what_they_need_and_give_it_back() {
     if is_limited("life::tests::heaps_take_what_they_need_and_give_it_back") {
