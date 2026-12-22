@@ -30,10 +30,13 @@ pub fn address_space() -> usize {
 }
 
 /// Windows has no per-process address-space rlimit (job objects can carry one, but none is
-/// reported); there is no finite limit to return.
+/// reported). Reporting less than the 64 TiB threshold rather than none is what makes
+/// [`is_short`] true there: the allocators then begin from a small mapping at a chosen address
+/// and commit more in place on need, since Windows has no `MAP_NORESERVE` and charges commit
+/// for every page it maps.
 #[cfg(windows)]
 pub fn address_space() -> usize {
-    usize::MAX
+    1 << 45
 }
 
 /// Whether the process may map less than 64 TiB.
