@@ -286,6 +286,8 @@ fn a_globs_row_yields_to_a_child_and_to_a_declaration_of_its_characters() {
 
 /// A child of the file's own that is spelled like the file's library covers the library at the first name, whether or not the child can be had: `lib.D.K.y` in `lib.D.K`, beside `mod lib`, is no path
 /// from the roots, and is refused. Behind `package` it is one. (Where the child could not be had the first name was the library's.)
+/// (Not on Windows: there the child's `src/D/K/lib.antt` and the `src/D/K/Lib.antt` that `places_at` asks for are one file on its case-insensitive file system.)
+#[cfg(not(windows))]
 #[test]
 fn a_child_spelled_like_the_library_covers_it_whether_or_not_it_can_be_had() {
     for child in [X, "((((\n"] {

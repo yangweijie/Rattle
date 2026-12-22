@@ -98,6 +98,8 @@ fn what_a_path_stands_for_behind_a_row_begins_at_the_libraries() {
 }
 
 /// A path may go through one row after another, with a child behind each. The walk needs the table of each child, so each is fetched, and not the last alone.
+/// (Not on Windows: its `src/r.antt` and `src/R.antt` are one file on a case-insensitive file system.)
+#[cfg(not(windows))]
 #[test]
 fn a_path_goes_down_behind_each_of_several_rows() {
     for (n, (header, pp)) in THROUGH_A_ROW.into_iter().enumerate() {

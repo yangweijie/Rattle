@@ -995,7 +995,7 @@ fn an_editor_is_led_from_each_part_of_a_use_line_that_goes_through_a_row() {
     let leads_to = |word: &str| {
         let at = text.find(word).expect("it is written") as u32;
         match a.definition(at).as_slice() {
-            [DefSite::OtherFile { path, .. }] => path.to_string(),
+            [DefSite::OtherFile { path, .. }] => path.replace(std::path::MAIN_SEPARATOR, "/"),
             other => format!("{other:?}"),
         }
     };
