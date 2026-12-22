@@ -1994,8 +1994,12 @@ mod tests {
     use super::*;
     use crate::{globals::Globals, machine::Memory};
 
+    // Not on Windows: the machine holds 2^33 cells of zeroed memory (64 GiB) in one mapping,
+    // which Linux maps lazily (MAP_NORESERVE) but Windows charges against commit up front — a
+    // 32 GiB pagefile-backed section raised committed bytes by 32 GiB in a probe, and a 64 GiB
+    // one cannot be created at all (CreateFileMapping: ERROR_NO_SYSTEM_RESOURCES).
     #[test]
-    #[cfg(all(target_pointer_width = "64", not(antt_plain_way)))]
+    #[cfg(all(target_pointer_width = "64", not(antt_plain_way), not(windows)))]
     fn objects_past_32_bits_are_told_from_those_below() {
         let (g, memory) = (Globals::new(1 << 16), Memory::new(1 << 33).expect("room"));
         let mut m = Machine::new(&g, &memory);
