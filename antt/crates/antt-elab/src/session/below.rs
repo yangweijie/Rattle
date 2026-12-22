@@ -308,6 +308,22 @@ fn as_the_way_says(_path: &std::path::Path, e: std::io::Error) -> std::io::Error
     e
 }
 
+/// The folder at `path`, held open. On Windows a folder opens only with `FILE_FLAG_BACKUP_SEMANTICS`.
+#[cfg(windows)]
+fn open_folder(path: &std::path::Path) -> std::io::Result<std::fs::File> {
+    use std::os::windows::fs::OpenOptionsExt as _;
+    const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+    std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
+        .open(path)
+}
+
+#[cfg(not(windows))]
+fn open_folder(path: &std::path::Path) -> std::io::Result<std::fs::File> {
+    std::fs::File::open(path)
+}
+
 /// The directories below, with an index by library, so that a look for a module does not ask each of them.
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Lower {
@@ -358,7 +374,7 @@ impl Lower {
         // (the system may let a process open only a few files, and the check needs some to read with)
         let mut room = 0..128;
         let folder = |b: &Below| {
-            let open = || (room.next()).and_then(|_| std::fs::File::open(b.dir.join(CARRIED)).ok());
+            let open = || (room.next()).and_then(|_| open_folder(&b.dir.join(CARRIED)).ok());
             (b.archive.is_none() && b.is_a_steps()).then(open)
         };
         let folders = below.iter().map(folder).collect();
