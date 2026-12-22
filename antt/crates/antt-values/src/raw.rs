@@ -402,6 +402,11 @@ impl Cells {
     /// All at once where address space is free; else a few, and more on need.
     pub fn new(few: usize, most: usize) -> Option<Cells> {
         assert!(few.is_power_of_two() && most.is_power_of_two() && most as u64 <= 1 << 32);
+        // Windows `VirtualAlloc` reserves at 64 KiB granularity, so the address `wider` grows
+        // at (8 * len past the initial map) must be 64 KiB-aligned: begin from at least 2^13
+        // cells (8 * 2^13 = 64 KiB), and every doubling stays aligned.
+        #[cfg(windows)]
+        let few = few.max(1 << 13).min(most);
         let some = map_few(8 * few).map(|base| Cells(base.cast(), few.into(), most));
         let all = |len| reserve(len).map(|base| Cells(base, len.into(), len));
         some.or_else(|| all(most)).or_else(|| all(few))
