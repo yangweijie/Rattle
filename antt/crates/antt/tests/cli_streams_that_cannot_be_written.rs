@@ -18,7 +18,8 @@ use std::process::{Command, Stdio};
 enum To {
     /// a pipe whose reader has gone before the first byte
     NoReader,
-    /// a device with no room
+    /// a device with no room (Unix's /dev/full)
+    #[cfg(unix)]
     NoRoom,
 }
 
@@ -30,6 +31,7 @@ impl To {
                 drop(reader);
                 writer.into()
             }
+            #[cfg(unix)]
             To::NoRoom => {
                 let full = std::fs::OpenOptions::new().write(true).open("/dev/full");
                 full.expect("/dev/full").into()
@@ -168,6 +170,8 @@ fn says_that_it_could_not_be_written(err: &str) -> bool {
     })
 }
 
+/// (Not on Windows: it routes streams to /dev/full and runs shell pipes.)
+#[cfg(unix)]
 #[test]
 fn no_command_panics_where_standard_output_cannot_be_written() {
     let laid = Laid::new("output");
@@ -196,6 +200,8 @@ fn no_command_panics_where_standard_output_cannot_be_written() {
 
 /// With standard error gone, full, or closed from the start, a command ends as it would have, and standard output has what it would have had. Where both streams go the same way, the exit
 /// status is what standard output's failure makes it. (A panic ends with exit status 101, which none of these commands has.)
+/// (Not on Windows: it routes streams to /dev/full and runs shell pipes.)
+#[cfg(unix)]
 #[test]
 fn no_command_panics_where_standard_error_cannot_be_written() {
     let laid = Laid::new("error");
@@ -272,13 +278,13 @@ fn the_language_server_goes_on_where_its_log_cannot_be_written() {
     let laid = Laid::new("lsp");
     let file = laid.dir.join("src/Good.antt");
     let source = serde_json::to_string(&std::fs::read_to_string(&file).expect("the text"));
+    let uri = serde_json::to_string(&format!("file://{}", file.display())).expect("a JSON string");
     let messages = [
         r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}"#
             .to_string(),
         r#"{"jsonrpc":"2.0","method":"initialized","params":{}}"#.to_string(),
         format!(
-            r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":"file://{}","languageId":"antt","version":1,"text":{}}}}}}}"#,
-            file.display(),
+            r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":{uri},"languageId":"antt","version":1,"text":{}}}}}}}"#,
             source.expect("a string")
         ),
         r#"{"jsonrpc":"2.0","id":2,"method":"shutdown"}"#.to_string(),
@@ -307,7 +313,10 @@ fn the_language_server_goes_on_where_its_log_cannot_be_written() {
     // (PREMISE: the session writes a line of its log)
     assert!(log.contains("antt lsp: "), "{log}");
     assert_eq!(status, Some(0), "{log}");
-    for to in [To::NoReader, To::NoRoom] {
+    let mut cases = vec![To::NoReader];
+    #[cfg(unix)]
+    cases.push(To::NoRoom);
+    for to in cases {
         let (ends, answered, _) = session(to.stdio());
         assert_eq!((ends, answered), (status, answers.clone()), "{to:?}");
     }

@@ -137,7 +137,8 @@ fn the_command_prints_and_counts_the_same_in_every_run() {
     assert_eq!(as_fresh("the third run"), second);
     // a module that waits says in its own line what was admitted of it and what was not
     let own_line = |stderr: &str, file: &str| -> String {
-        let mut lines = stderr.lines().filter(|l| l.contains(file));
+        let flat = stderr.replace(std::path::MAIN_SEPARATOR, "/");
+        let mut lines = flat.lines().filter(|l| l.contains(file));
         lines
             .next_back()
             .unwrap_or_else(|| panic!("no line of {file} in:\n{stderr}"))

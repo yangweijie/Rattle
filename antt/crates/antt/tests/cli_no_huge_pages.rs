@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! A running `antt` has transparent huge pages turned off, however its allocator was built.
+//! (Linux only: the test reads `/proc/<pid>/status`.)
+#![cfg(target_os = "linux")]
 
 mod common;
 

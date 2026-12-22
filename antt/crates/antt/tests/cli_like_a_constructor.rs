@@ -44,7 +44,8 @@ impl Project {
             .output()
             .expect("antt runs");
         let stdout = String::from_utf8_lossy(&out.stdout).into_owned();
-        let all = stdout.clone() + &String::from_utf8_lossy(&out.stderr);
+        let all = (stdout.clone() + &String::from_utf8_lossy(&out.stderr))
+            .replace(std::path::MAIN_SEPARATOR, "/");
         (out.status.code(), stdout, all)
     }
 }
