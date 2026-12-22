@@ -7077,27 +7077,40 @@ mod cache_dir_tests {
         }
     }
 
+    /// An absolute directory called `name` in the platform's own spelling: `/c` on unix; on
+    /// Windows a path without its drive is not absolute, so `C:\c`.
+    fn absolute(name: &str) -> String {
+        if cfg!(windows) {
+            format!("C:\\{name}")
+        } else {
+            format!("/{name}")
+        }
+    }
+
     /// `ANTT_CACHE_DIR` wins when it is an absolute path; set but empty or relative it is skipped
     /// with a note (it would otherwise resolve against the working directory), and the XDG/HOME
     /// locations are tried; those are skipped silently when empty or relative.
     #[test]
     fn an_empty_or_relative_cache_variable_names_no_directory() {
+        let (c, h, x) = (absolute("c"), absolute("h"), absolute("x"));
         let mut notes = Vec::new();
-        let got = cache_dir(env(&[("ANTT_CACHE_DIR", "/c"), ("HOME", "/h")]), |n| {
-            notes.push(n.to_string())
-        });
-        assert_eq!(got, Some(PathBuf::from("/c")));
-        assert!(notes.is_empty());
-        let got = cache_dir(env(&[("ANTT_CACHE_DIR", ""), ("HOME", "/h")]), |n| {
-            notes.push(n.to_string())
-        });
-        assert_eq!(got, Some(PathBuf::from("/h/.cache/antt")));
-        assert_eq!(notes.len(), 1, "{notes:?}");
         let got = cache_dir(
-            env(&[("ANTT_CACHE_DIR", "rel/dir"), ("XDG_CACHE_HOME", "/x")]),
+            env(&[("ANTT_CACHE_DIR", c.as_str()), ("HOME", h.as_str())]),
             |n| notes.push(n.to_string()),
         );
-        assert_eq!(got, Some(PathBuf::from("/x/antt")));
+        assert_eq!(got, Some(PathBuf::from(&c)));
+        assert!(notes.is_empty());
+        let got = cache_dir(
+            env(&[("ANTT_CACHE_DIR", ""), ("HOME", h.as_str())]),
+            |n| notes.push(n.to_string()),
+        );
+        assert_eq!(got, Some(PathBuf::from(&h).join(".cache/antt")));
+        assert_eq!(notes.len(), 1, "{notes:?}");
+        let got = cache_dir(
+            env(&[("ANTT_CACHE_DIR", "rel/dir"), ("XDG_CACHE_HOME", x.as_str())]),
+            |n| notes.push(n.to_string()),
+        );
+        assert_eq!(got, Some(PathBuf::from(&x).join("antt")));
         assert_eq!(notes.len(), 2, "{notes:?}");
         let got = cache_dir(env(&[("XDG_CACHE_HOME", ""), ("HOME", "h")]), |n| {
             notes.push(n.to_string())
