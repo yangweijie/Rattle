@@ -148,9 +148,11 @@ pub fn pid_alive(pid: u32) -> bool {
         fn OpenProcess(access: u32, inherit: i32, pid: u32) -> *mut core::ffi::c_void;
         fn CloseHandle(handle: *mut core::ffi::c_void) -> i32;
         fn GetLastError() -> u32;
+        fn GetExitCodeProcess(handle: *mut core::ffi::c_void, code: *mut u32) -> i32;
     }
     const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
     const ERROR_ACCESS_DENIED: u32 = 5;
+    const STILL_ACTIVE: u32 = 259;
     if pid == 0 {
         return false;
     }
@@ -159,8 +161,11 @@ pub fn pid_alive(pid: u32) -> bool {
     unsafe {
         let handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
         if !handle.is_null() {
+            // (a process that has ended stays openable while a handle to it lives: its exit code tells)
+            let mut code: u32 = 0;
+            let asked = GetExitCodeProcess(handle, &mut code);
             CloseHandle(handle);
-            return true;
+            return asked == 0 || code == STILL_ACTIVE;
         }
         GetLastError() == ERROR_ACCESS_DENIED
     }

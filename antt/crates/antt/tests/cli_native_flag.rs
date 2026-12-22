@@ -1036,14 +1036,14 @@ fn the_language_server_goes_by_the_project_file() {
     ] {
         let dir = project_with("lsp", key);
         let file = dir.join("src/Sums.antt");
-        let uri = format!("file://{}", file.display());
+        let uri = serde_json::to_string(&format!("file://{}", file.display())).expect("a JSON string");
         let source = serde_json::to_string(&std::fs::read_to_string(&file).unwrap()).unwrap();
         let messages = [
             r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}"#
                 .to_string(),
             r#"{"jsonrpc":"2.0","method":"initialized","params":{}}"#.to_string(),
             format!(
-                r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":"{uri}","languageId":"antt","version":1,"text":{source}}}}}}}"#
+                r#"{{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{{"textDocument":{{"uri":{uri},"languageId":"antt","version":1,"text":{source}}}}}}}"#
             ),
             r#"{"jsonrpc":"2.0","id":2,"method":"shutdown"}"#.to_string(),
             r#"{"jsonrpc":"2.0","method":"exit"}"#.to_string(),
