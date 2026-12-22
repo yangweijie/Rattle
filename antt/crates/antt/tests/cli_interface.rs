@@ -168,7 +168,7 @@ fn no_field_is_read_for_a_library_whose_root_cannot_be_had() {
     stops();
     std::fs::remove_file(&root).expect("removed");
     stops();
-    std::os::unix::fs::symlink("nowhere", &root).expect("linked");
+    common::symlink("nowhere", &root).expect("linked");
     stops();
     std::fs::remove_dir_all(room.0.join("d/src")).expect("removed");
     stops();
@@ -606,7 +606,7 @@ fn no_file_is_written_through_a_link() {
     let room = Room::new("through");
     room.write("kept", "mine");
     for link in ["q.iantt", "q.iantt.record"] {
-        std::os::unix::fs::symlink("kept", room.0.join(link)).expect("a link");
+        common::symlink("kept", room.0.join(link)).expect("a link");
     }
     room.step("q", "q", &[], UNIT);
     assert_eq!(std::fs::read(room.0.join("kept")).expect("there"), b"mine");

@@ -366,7 +366,7 @@ fn a_file_of_another_edition_is_refused_though_it_needs_no_module() {
             ("comment/antt-project.json", "// a later form\n{}"),
         ],
     );
-    std::os::unix::fs::symlink("../l/Use.antt", dir.join("m/Link.antt")).expect("a link");
+    common::symlink("../l/Use.antt", dir.join("m/Link.antt")).expect("a link");
     for (file, why) in [
         ("l/Use.antt", "edition \"2\""),
         ("m/Link.antt", "edition \"2\""),
@@ -784,7 +784,7 @@ fn a_file_is_replaced_in_one_step() {
     let dir = project("replaced", &[("A.antt", "x  =  y\n")]);
     let (file, link) = (dir.join("A.antt"), dir.join("B.antt"));
     std::fs::set_permissions(&file, PermissionsExt::from_mode(0o640)).expect("a mode");
-    std::os::unix::fs::symlink(&file, &link).expect("a link");
+    common::symlink(&file, &link).expect("a link");
     let mut open = std::fs::File::open(&file).expect("readable");
     let ran = (Command::new(common::antt_program()).arg("fmt").arg(&link)).status();
     assert!(ran.expect("antt runs").success());

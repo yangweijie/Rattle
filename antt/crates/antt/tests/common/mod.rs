@@ -22,6 +22,40 @@ fn whole(path: &str) -> String {
         .expect("a path that is text")
 }
 
+/// A symbolic link `at` to `to`; a relative target is taken from the link's own folder. On Windows
+/// the call for a folder and that for a file differ, and a link's target is resolved as written
+/// (so a `/` in it is turned into the system's separator).
+pub fn symlink(
+    to: impl AsRef<std::path::Path>,
+    at: impl AsRef<std::path::Path>,
+) -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(to, at)
+    }
+    #[cfg(windows)]
+    {
+        let (to, at) = (to.as_ref(), at.as_ref());
+        let resolved = match to.is_absolute() {
+            true => to.to_path_buf(),
+            false => at
+                .parent()
+                .map(|folder| folder.join(to))
+                .unwrap_or_else(|| to.to_path_buf()),
+        };
+        let target = match to.to_str() {
+            Some(text) if text.contains('/') => {
+                std::path::PathBuf::from(text.replace('/', "\\"))
+            }
+            _ => to.to_path_buf(),
+        };
+        match resolved.is_dir() {
+            true => std::os::windows::fs::symlink_dir(&target, at),
+            false => std::os::windows::fs::symlink_file(&target, at),
+        }
+    }
+}
+
 /// The `antt` program under test. Its path is whole, so it can be started in another folder.
 pub fn antt_program() -> &'static str {
     static PROGRAM: LazyLock<String> = LazyLock::new(|| whole(env!("CARGO_BIN_EXE_antt")));

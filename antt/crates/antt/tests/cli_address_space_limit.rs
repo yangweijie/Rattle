@@ -460,6 +460,8 @@ fn memory_refused_to_code_that_cannot_go_on_is_exit_3_and_no_abort() {
 
 /// An abort with no refusal of memory before it is not dressed up as one: the process dies of the signal, as ever.
 /// (Here the signal comes from outside, to a language server that waits for its second message.)
+/// (Not on Windows: it starts the server through `sh` with `ulimit -c 0` and reads the signal that killed it.)
+#[cfg(unix)]
 #[test]
 fn an_abort_for_anything_else_is_still_death_by_the_signal() {
     use std::io::{BufRead, Write};

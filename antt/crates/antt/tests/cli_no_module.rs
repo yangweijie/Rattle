@@ -232,7 +232,7 @@ fn a_file_reached_through_a_link_to_its_folder_is_the_same_module() {
     dir.write("p/src/A.antt", TEXT);
     dir.write("p/src/Lib.antt", "mod A\n");
     dir.write("p/antt-project.json", ONE_LIBRARY);
-    std::os::unix::fs::symlink(dir.0.join("p/src"), dir.0.join("alias")).expect("a link");
+    common::symlink(dir.0.join("p/src"), dir.0.join("alias")).expect("a link");
     let (code, out, err) = dir.antt(&["report", "--no-cache", "alias/A.antt"]);
     assert_eq!(code, Some(0), "{err}");
     let report: serde_json::Value = serde_json::from_str(&out).expect("one JSON document");
@@ -272,7 +272,7 @@ fn a_project_file_that_is_no_regular_file_cannot_be_read() {
     assert!(made.success());
     std::fs::create_dir_all(dir.0.join("folder/antt-project.json")).expect("a directory");
     let nowhere = dir.0.join("nowhere");
-    std::os::unix::fs::symlink(nowhere, dir.0.join("dangling/antt-project.json")).expect("a link");
+    common::symlink(nowhere, dir.0.join("dangling/antt-project.json")).expect("a link");
     for inner in ["folder", "dangling", "pipe"] {
         let why = "antt-project.json: cannot read the project file: ";
         dir.is_no_module(&format!("{inner}/A.antt"), why);

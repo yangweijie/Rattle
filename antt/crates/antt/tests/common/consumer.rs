@@ -38,6 +38,17 @@ pub struct Consumer<'a> {
     pub advice: &'a str,
 }
 
+/// A symbolic link `at` to the folder `to`.
+#[cfg(unix)]
+fn link_dir(to: &Path, at: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(to, at)
+}
+
+#[cfg(windows)]
+fn link_dir(to: &Path, at: &Path) -> std::io::Result<()> {
+    std::os::windows::fs::symlink_dir(to, at)
+}
+
 /// Copies the project file and every `.antt` file under `from` to the same place under `to`. Links are not followed.
 fn copy_texts(from: &Path, to: &Path) {
     std::fs::create_dir_all(to).unwrap_or_else(|e| panic!("{}: {e}", to.display()));
@@ -86,7 +97,7 @@ impl Consumer<'_> {
         let texts = scratch.join("a/b/c/texts");
         copy_texts(&folder, &texts);
         for link in ["antt", "a/b/c/antt"] {
-            std::os::unix::fs::symlink(&antt, scratch.join(link)).expect("a link to this tree");
+            link_dir(&antt, &scratch.join(link)).expect("a link to this tree");
         }
         let out = Command::new(super::antt_program())
             .env("ANTT_CACHE_DIR", scratch.join("cache"))

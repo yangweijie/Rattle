@@ -20,6 +20,22 @@ fn export_program() -> std::path::PathBuf {
 const GOOD: &str = "a : Type 1\na = Type 0\n";
 const REFUSED: &str = "a : Type 0\na = Type 0\n";
 
+/// A symbolic link `at` to `to`. On Windows the call for a folder and that for a file differ; the target decides.
+fn symlink(to: impl AsRef<Path>, at: impl AsRef<Path>) -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(to, at)
+    }
+    #[cfg(windows)]
+    {
+        let (to, at) = (to.as_ref(), at.as_ref());
+        match to.is_dir() {
+            true => std::os::windows::fs::symlink_dir(to, at),
+            false => std::os::windows::fs::symlink_file(to, at),
+        }
+    }
+}
+
 /// A fresh directory for one test, with a file `good`, a file `refused` and a file `third`.
 fn directory(test: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("antt-export-{test}-{}", std::process::id()));
@@ -91,7 +107,6 @@ fn written(dir: &Path, what: &str) {
 /// This fails if the command writes to, removes or replaces something of the user's.
 #[test]
 fn nothing_is_replaced_that_the_command_did_not_write() {
-    use std::os::unix::fs::symlink;
     let dir = directory("in-the-way");
     type Make = fn(&Path, &Path) -> std::io::Result<()>;
     let (soft, hard): (Make, Make) = (
@@ -104,11 +119,10 @@ fn nothing_is_replaced_that_the_command_did_not_write() {
     let alike: Make =
         |_, at| std::fs::write(at, b"\x13\0\0\0\0\0\0\0other words, and more of them");
     let short: Make = |_, at| std::fs::write(at, b"\x13\0\0\0\0\0\0\0antt stored items");
-    let socket: Make = |_, at| std::os::unix::net::UnixListener::bind(at).map(|_| ());
     let (status, said) = run(&dir, &["-o", "older", "good"]);
     assert_eq!(status, 0, "{said}");
     let older = std::fs::read(dir.join("older")).expect("written");
-    for (what, make, to, at) in [
+    let mut cases: Vec<(&str, Make, &str, &str)> = vec![
         ("a symbolic link to the input", soft, "good", "out.partial"),
         ("a hard link to the input", hard, "good", "out.partial"),
         (
@@ -142,9 +156,17 @@ fn nothing_is_replaced_that_the_command_did_not_write() {
         ),
         ("an export cut short at 25 bytes", short, "", "out.partial"),
         ("an export cut short at 25 bytes", short, "", "out"),
-        ("a socket", socket, "", "out.partial"),
-        ("a socket", socket, "", "out"),
-    ] {
+    ];
+    // (Unix domain sockets are made through `std::os::unix` only)
+    #[cfg(unix)]
+    {
+        let socket: Make = |_, at| std::os::unix::net::UnixListener::bind(at).map(|_| ());
+        cases.extend([
+            ("a socket", socket, "", "out.partial"),
+            ("a socket", socket, "", "out"),
+        ]);
+    }
+    for (what, make, to, at) in cases {
         let what = format!("{at}, {what}");
         make(&dir.join(to), &dir.join(at)).expect("made");
         let before = std::fs::symlink_metadata(dir.join(at))
@@ -437,8 +459,7 @@ fn project(dir: &Path) {
         std::fs::create_dir_all(file.parent().expect("in a directory")).expect("directories");
         tree::write(file, "later : Type 1\nlater = ?\n").expect("writable");
     }
-    std::os::unix::fs::symlink(dir.join("outside/Real.antt"), dir.join("p/linked/M.antt"))
-        .expect("a link");
+    symlink(dir.join("outside/Real.antt"), dir.join("p/linked/M.antt")).expect("a link");
     // (the helper passes links over)
     std::fs::write(dir.join("p/linked/Lib.antt"), "pub mod M\n").expect("writable");
 }

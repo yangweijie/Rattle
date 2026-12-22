@@ -187,7 +187,7 @@ fn a_project_file_above_the_file_goes_first() {
     tree.write("gen/antt-project.json", r#"{"name": "m", "src": "m"}"#);
     tree.write("gen/m/Lib.antt", "");
     #[cfg(unix)]
-    std::os::unix::fs::symlink("../gen/l", tree.0.join("elsewhere/linked")).expect("a link");
+    common::symlink("../gen/l", tree.0.join("elsewhere/linked")).expect("a link");
     for file in [
         "../gen/l/Lib.antt",
         #[cfg(unix)]

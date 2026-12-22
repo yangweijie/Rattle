@@ -1896,12 +1896,15 @@ fn a_report_names_its_build_and_the_cache_files_carry_that_stamp() {
     }
     let _remove = Remove(bin_dir.clone());
     let variant = |name: &str, change: &dyn Fn(&mut Vec<u8>)| -> std::path::PathBuf {
-        use std::os::unix::fs::PermissionsExt;
         let mut b = bytes.clone();
         change(&mut b);
         let p = bin_dir.join(name);
         common::write(&p, b).expect("write a variant");
-        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+        }
         p
     };
     let run = |exe: &std::path::Path, args: &[&str], cache: &std::path::Path| {
