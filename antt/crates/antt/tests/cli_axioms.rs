@@ -129,8 +129,9 @@ fn a_check_lists_every_axiom_whatever_it_opens() {
 
 /// The summary line of `file`, after the file's name.
 fn summary_of(out: &Output, file: &str) -> String {
-    let printed = String::from_utf8_lossy(&out.stderr).into_owned();
-    let own = format!("{file}: ");
+    let printed = String::from_utf8_lossy(&out.stderr)
+        .replace(std::path::MAIN_SEPARATOR, "/");
+    let own = format!("{}: ", file.replace(std::path::MAIN_SEPARATOR, "/"));
     (printed.lines())
         .filter(|l| l.contains(" declaration(s) admitted"))
         .find_map(|l| l.split_once(&own).map(|(_, rest)| rest.to_string()))
@@ -512,7 +513,7 @@ fn what_hangs_on_an_axiom_follows_when_it_becomes_one_or_ceases_to_be() {
 fn refusals(out: &Output) -> Vec<String> {
     (String::from_utf8_lossy(&out.stderr).lines())
         .filter(|l| l.contains(": AxiomNotAccepted: ") || l.contains("warning: \"axioms\""))
-        .map(str::to_string)
+        .map(|l| l.replace(std::path::MAIN_SEPARATOR, "/"))
         .collect()
 }
 

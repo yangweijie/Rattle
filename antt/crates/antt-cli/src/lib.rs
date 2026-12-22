@@ -4727,6 +4727,15 @@ fn info(
         (Some(f), None, None) if stretch.is_none() => {
             return info_of_file(f, json, no_cache, step_limit, natives, out);
         }
+        // (a path may hold a colon of its own, as a Windows drive letter does: with no numeric
+        // LINE:COL after it, the whole argument names a file)
+        (Some(_), Some(_), None)
+            if stretch.is_none()
+                && spec.as_bytes().first().is_some_and(|b| b.is_ascii_alphabetic())
+                && spec.as_bytes().get(1) == Some(&b':') =>
+        {
+            return info_of_file(spec, json, no_cache, step_limit, natives, out);
+        }
         _ => return malformed(),
     };
     if let Err(code) = natives_looked_at_with(&file, natives) {

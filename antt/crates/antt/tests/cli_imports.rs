@@ -663,6 +663,7 @@ fn a_library_that_cannot_be_checked_at_all_is_exit_2() {
         (out.status.code(), said)
     };
     let (code, said) = check();
+    let said = said.replace(std::path::MAIN_SEPARATOR, "/");
     assert_eq!(code, Some(2), "{said}");
     assert!(
         said.contains("library `b`: source root ./b/src does not exist"),
@@ -671,6 +672,7 @@ fn a_library_that_cannot_be_checked_at_all_is_exit_2() {
     assert!(said.contains("1 rejected"), "{said}");
     std::fs::create_dir_all(dir.join("b/src")).unwrap();
     let (code, said) = check();
+    let said = said.replace(std::path::MAIN_SEPARATOR, "/");
     assert_eq!(code, Some(2), "{said}");
     assert!(
         said.contains("library `b`: no module under ./b/src"),
@@ -1040,7 +1042,11 @@ fn a_project_files_key_that_antt_does_not_read_is_ignored_aloud() {
         // (one line of its own, with the file named from the working directory)
         let files: Vec<_> = (noted.2.lines().filter_map(|l| l.strip_suffix(note))).collect();
         assert!(
-            matches!(files[..], ["antt-project.json" | "./antt-project.json"]),
+            files.len() == 1
+                && matches!(
+                    files[0].replace(std::path::MAIN_SEPARATOR, "/").as_str(),
+                    "antt-project.json" | "./antt-project.json"
+                ),
             "{args:?}: {}",
             noted.2
         );
