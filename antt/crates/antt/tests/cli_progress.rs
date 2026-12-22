@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! The line that a terminal shows while antt checks.
+//! (The tests make a terminal with Python's `pty`, which Windows has not, so they run on Unix alone.)
+#![cfg(unix)]
 
 mod common;
 

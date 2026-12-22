@@ -379,19 +379,23 @@ fn nf_and_type_say_what_their_answer_rests_on() {
         ])
     );
     // a reader that takes none of the answer still gets the note
-    let full = std::fs::File::options().write(true).open("/dev/full");
-    let out = Command::new(common::antt_program())
-        .args(["nf", "src/Top.antt", "p"])
-        .current_dir(&t.dir)
-        .env("ANTT_CACHE_DIR", &t.cache)
-        .stdout(full.expect("/dev/full"))
-        .output()
-        .expect("antt runs");
-    let said = String::from_utf8_lossy(&out.stderr);
-    assert!(
-        said.contains("src/Top.antt: note: this answer rests on "),
-        "{said}"
-    );
+    // (Not on Windows: /dev/full is a Unix device.)
+    #[cfg(unix)]
+    {
+        let full = std::fs::File::options().write(true).open("/dev/full");
+        let out = Command::new(common::antt_program())
+            .args(["nf", "src/Top.antt", "p"])
+            .current_dir(&t.dir)
+            .env("ANTT_CACHE_DIR", &t.cache)
+            .stdout(full.expect("/dev/full"))
+            .output()
+            .expect("antt runs");
+        let said = String::from_utf8_lossy(&out.stderr);
+        assert!(
+            said.contains("src/Top.antt: note: this answer rests on "),
+            "{said}"
+        );
+    }
 }
 
 /// `antt report FILE` opens the imports by need, as `antt check FILE` does. It says what a run from source says, but for how things came in, and it leaves the files that the check leaves.
