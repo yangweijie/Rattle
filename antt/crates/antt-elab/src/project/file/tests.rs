@@ -173,8 +173,14 @@ fn a_folder_with_no_real_path_is_refused() {
         symlink(&long, at.join("n")).unwrap();
         at.push("n");
     }
+    // (Windows gives a long path a real one through its extended form; a link that leads to itself has no real path on every system)
+    #[cfg(windows)]
+    std::os::windows::fs::symlink_dir("loopy", laid.0.join("app/loopy")).unwrap();
     for key in ["src", "mounts"] {
+        #[cfg(not(windows))]
         let far = format!(r#""l{}/../../q""#, "/n".repeat(20));
+        #[cfg(windows)]
+        let far = r#""loopy""#.to_string();
         std::fs::create_dir_all(at.join("../../q")).unwrap();
         let far = if key == "src" {
             far
@@ -183,7 +189,13 @@ fn a_folder_with_no_real_path_is_refused() {
         };
         let text = format!(r#"{{"name": "app", "{key}": {far}}}"#);
         let why = Project::parse(&laid.0.join("app").join(PROJECT_FILE), &text).unwrap_err();
-        assert!(why.contains("too long"), "{why}");
+        let words = match (key, cfg!(windows)) {
+            ("src", _) => "no real path",
+            // (a mount's failure is the system's own words, which Windows localises)
+            (_, true) => "cannot read its antt-project.json",
+            (_, false) => "too long",
+        };
+        assert!(why.contains(words), "{why}");
     }
     // (nor may the way to a folder be padded till looks below it fail)
     let padded = format!(
@@ -192,14 +204,25 @@ fn a_folder_with_no_real_path_is_refused() {
     );
     assert!(Project::parse(&laid.0.join("app").join(PROJECT_FILE), &padded).is_err());
     // (a mount that is not there is not found by how it reads)
-    let text = r#"{"name": "app", "mounts": {"q": "../q", "r": "none/../../q"}}"#;
-    assert!(Project::parse(&laid.0.join("app").join(PROJECT_FILE), text).is_err());
+    // (Windows resolves `..` lexically, before it looks at `none`, so there the written path does lead to `q`)
+    #[cfg(not(windows))]
+    {
+        let text = r#"{"name": "app", "mounts": {"q": "../q", "r": "none/../../q"}}"#;
+        assert!(Project::parse(&laid.0.join("app").join(PROJECT_FILE), text).is_err());
+    }
     // (and a file there is of no project)
+    #[cfg(not(windows))]
     let file = at.join("X.antt");
-    std::fs::write(&file, "").unwrap();
+    #[cfg(windows)]
+    let file = laid.0.join("app/loopy/X.antt");
+    if cfg!(not(windows)) {
+        std::fs::write(&file, "").unwrap();
+    }
     assert!(Project::locate(&file).is_err());
     // (a host that names such a root itself has its modules checked)
-    std::fs::remove_file(&file).unwrap();
+    if cfg!(not(windows)) {
+        std::fs::remove_file(&file).unwrap();
+    }
     std::fs::create_dir(at.join("r")).unwrap();
     std::fs::write(at.join("r/Lib.antt"), "x : ⊥\nx = tt\n").unwrap();
     let mut by_hand = laid.read("app").unwrap();
@@ -280,6 +303,10 @@ fn what_is_refused() {
         ),
     ];
     let mounts = |these: &str| format!(r#"{{"name": "a", "mounts": {these}}}"#);
+    let edition_file = format!(
+        "later{}antt-project.json: this library is written in edition \"2\"",
+        std::path::MAIN_SEPARATOR
+    );
     for (text, words) in [
         (
             mounts(r#"{"back": "../back"}"#),
@@ -315,7 +342,7 @@ fn what_is_refused() {
         ),
         (
             mounts(r#"{"over": "../over"}"#),
-            "later/antt-project.json: this library is written in edition \"2\"",
+            edition_file.as_str(),
         ),
         (r#"{"edition": "2"}"#.into(), "reads only edition \"1\""),
         (r#"{"name": "a", "edition": 1}"#.into(), "a string, as in"),
