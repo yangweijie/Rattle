@@ -359,7 +359,18 @@ impl Words {
         let first = (stack_address() >> 20) * 61;
         let few = |k: usize| Some((FEW, most, reserve_span(roomy(first + k)?, mapped(FEW), mapped(most))?));
         let fits = |k: u32| Some((most >> k, most >> k, map(0, mapped(most >> k))?));
-        let (len, most, base) = (short.then(|| (0..2048).find_map(few)).flatten())
+        let short_mapped =
+            (short.then(|| (0..2048).find_map(few)).flatten()) as Option<(usize, usize, *mut u8)>;
+        // (when no address with room behind it is free, Windows reserves the span anywhere and
+        // commits only the pages written, instead of mapping the whole of it committed at once)
+        #[cfg(windows)]
+        let lazy = (short && short_mapped.is_none())
+            .then(|| reserve_span(0, mapped(FEW), mapped(most)).map(|base| (FEW, most, base)))
+            .flatten();
+        #[cfg(not(windows))]
+        let lazy: Option<(usize, usize, *mut u8)> = None;
+        let (len, most, base) = short_mapped
+            .or(lazy)
             .or_else(|| (2 * u32::from(short)..most.ilog2()).find_map(fits))
             .unwrap_or_else(|| limit(Limit::Memory));
         let low = (len / 4).min(1 << 23);

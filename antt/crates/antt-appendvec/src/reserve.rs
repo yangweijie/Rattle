@@ -14,9 +14,14 @@
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-/// How much of the reservation is made writable at a time: large enough that the system call
-/// is rare (one per 64 MiB written), small enough that commit charge tracks use.
+/// How much of the reservation is made writable at a time. On Unix pages made writable are charged
+/// only when written, so one call per 64 MiB written is rare enough; on Windows a commit charges
+/// the whole range up front, so the chunk is small enough that a table that writes a little
+/// commits a little.
+#[cfg(not(windows))]
 const CHUNK: usize = 64 << 20;
+#[cfg(windows)]
+const CHUNK: usize = 1 << 20;
 
 /// True only under Miri (`cargo miri` alone sets `cfg(miri)`), which checks the crate's `unsafe`
 /// against Rust's aliasing and memory models (docs/parallelism.md, "Tested how"). Miri models an
@@ -32,9 +37,9 @@ pub enum ReserveError {
     /// `mmap` refused: usually the process's address-space limit (`RLIMIT_AS`, `ulimit -v`) is
     /// below what was asked; `errno` says.
     Refused { bytes: usize, errno: i32 },
-    /// `mprotect` refused to make an interner index's reservation writable (the index is
-    /// committed whole when made): usually the system's commit limit under strict overcommit
-    /// accounting, or a memory limit on the process; `errno` says.
+    /// `mprotect` refused to make a tier of an interner index writable (its first tier when it
+    /// is made, or a later one just before it is first filled): usually the system's commit
+    /// limit under strict overcommit accounting, or a memory limit on the process; `errno` says.
     CommitRefused { bytes: usize, errno: i32 },
     /// the sizes asked for overflow the address computations
     TooLarge,
@@ -292,6 +297,28 @@ impl Region {
         );
         // advance by whole chunks, never past the reservation
         let want = upto.div_ceil(CHUNK).saturating_mul(CHUNK).min(self.len);
+        if !MIRI {
+            commit_more(self.start, have, want)?;
+        }
+        self.writable.store(want, Ordering::Relaxed);
+        Ok(())
+    }
+
+    /// Make at least the first `upto` bytes writable, in whole pages (no-op if they already are).
+    /// For the interner indexes, whose tiers grow by factors of sixteen: each tier is committed
+    /// when it is first filled, not the whole index when it is made.
+    #[inline]
+    pub(crate) fn make_writable(&self, upto: usize) -> Result<(), i32> {
+        let have = self.writable.load(Ordering::Relaxed);
+        if upto <= have {
+            return Ok(());
+        }
+        assert!(
+            upto <= self.len,
+            "asked to make bytes writable past the reservation's end"
+        );
+        let page = page_size();
+        let want = upto.div_ceil(page).saturating_mul(page).min(self.len);
         if !MIRI {
             commit_more(self.start, have, want)?;
         }

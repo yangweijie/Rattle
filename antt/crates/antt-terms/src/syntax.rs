@@ -380,9 +380,9 @@ pub enum Tm {
 const FIXED_NAMES: &[&str] = &["_", "*", "0", "j", "w", "x", "y", "z"];
 
 /// How much a session's shared arena reserves, per table (entries, not bytes). Address space
-/// only — memory is committed as entries are written (`antt_appendvec`), except the three
-/// interner indexes, committed whole when the session opens (their untouched pages stay the zero
-/// page) — so the large figures cost nothing resident; what they must stay under is the process's address-space limit and the
+/// only — memory is committed as entries are written (`antt_appendvec`), and the three interner
+/// indexes commit their tiers as they fill (their untouched pages stay the zero page) — so the
+/// large figures cost nothing resident; what they must stay under is the process's address-space limit and the
 /// `u32` id space. `LARGE`, `SMALL` and `with_nodes` give each run table as many entries as the node table.
 /// [`Terms::final_lengths`] tells how full those four are.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -1291,6 +1291,18 @@ fn level_of_atoms(atoms: &[u64]) -> Level {
 const INDEX_FULL: &str =
     "an index of the term arena filled before its table: a KERNEL BUG, please report it";
 
+/// Records `id` in `writer` under `hash`. An index that is full is a kernel bug; the system
+/// refusing to commit the tier it enters is the arena's commit refusal.
+fn insert_index(writer: &mut IndexWriter, hash: u64, id: u32) {
+    match writer.insert(hash, id) {
+        Ok(()) => {}
+        Err(antt_appendvec::IndexInsertError::Full(_)) => panic!("{INDEX_FULL}"),
+        Err(antt_appendvec::IndexInsertError::Commit { .. }) => {
+            arena_full_at(ArenaFull::Commit, 0);
+        }
+    }
+}
+
 /// What `at` spans of a payload arena.
 fn payload<T: Copy>(r: &Reader<T>, at: Span32) -> &[T] {
     r.slice(at.off as usize, (at.off + at.len) as usize)
@@ -2091,7 +2103,7 @@ impl Terms {
                 );
                 assert_eq!(w.level_values.len(), id as usize);
                 w.level_values.push(l.clone());
-                (w.level_ix.insert(h, id)).expect(INDEX_FULL);
+                insert_index(&mut w.level_ix, h, id);
                 w.level_ids.insert(l, LevelId(id));
                 LevelId(id)
             }),
@@ -2172,7 +2184,7 @@ impl Terms {
                 );
                 assert_eq!(w.lit_values.len(), id as usize);
                 w.lit_values.push(l.clone());
-                (w.lit_ix.insert(h, id)).expect(INDEX_FULL);
+                insert_index(&mut w.lit_ix, h, id);
                 (LitId(id), true)
             }),
             Backing::Task => {
@@ -2247,7 +2259,7 @@ impl Terms {
                 );
                 assert_eq!(w.name_values.len(), id as usize);
                 w.name_values.push(s.into());
-                (w.name_ix.insert(h, id)).expect(INDEX_FULL);
+                insert_index(&mut w.name_ix, h, id);
                 Name(id)
             }),
             Backing::Task => {

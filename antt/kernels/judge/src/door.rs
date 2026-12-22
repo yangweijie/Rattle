@@ -203,6 +203,10 @@ fn most_room() -> usize {
 
 /// Where address space is free, all that a frame allows; else, or with no limit, a part, which grows on need.
 fn first_room(most: usize, bytes: u64) -> usize {
+    // On Windows a mapping is committed whole when it is made, so a frame begins with a small
+    // room; `Hand::run` grows it by steps when the kernel meets its memory limit.
+    #[cfg(windows)]
+    let most = most.min(1 << 20);
     match most {
         ROOMY.. if bytes == u64::MAX => ROOMY,
         ROOMY.. => ((bytes / 8).min(most as u64 - 128) as usize + 128)

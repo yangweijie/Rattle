@@ -235,7 +235,7 @@ fn the_index_finds_what_was_inserted_and_confirms_candidates() {
             Err(e) => break e,
         }
     };
-    assert_eq!(err, IndexFull { cap: 64 });
+    assert_eq!(err, IndexInsertError::Full(IndexFull { cap: 64 }));
     assert_eq!(n, 32);
 }
 

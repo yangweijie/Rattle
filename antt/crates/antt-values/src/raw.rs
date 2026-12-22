@@ -293,11 +293,21 @@ impl Words {
     pub fn new(most: usize) -> Words {
         let fits = |k: u32| Some((most >> k, most >> k, map(0, mapped(most >> k))?));
         let short = is_short() && most > FEW;
-        let (len, most, base) = (short
+        let short_mapped = (short
             .then(|| Some((FEW, most, map_few(mapped(FEW), mapped(most))?)))
-            .flatten())
-        .or_else(|| (2 * u32::from(short)..=(most / FEW.min(most)).ilog2()).find_map(fits))
-        .unwrap_or_else(|| limit(Limit::Memory));
+            .flatten()) as Option<(usize, usize, *mut u8)>;
+        // (when no address with room behind it is free, Windows reserves the span anywhere and
+        // commits only the pages written, instead of mapping the whole of it committed at once)
+        #[cfg(windows)]
+        let lazy = (short && short_mapped.is_none())
+            .then(|| reserve_span(0, mapped(FEW), mapped(most)).map(|base| (FEW, most, base)))
+            .flatten();
+        #[cfg(not(windows))]
+        let lazy: Option<(usize, usize, *mut u8)> = None;
+        let (len, most, base) = short_mapped
+            .or(lazy)
+            .or_else(|| (2 * u32::from(short)..=(most / FEW.min(most)).ilog2()).find_map(fits))
+            .unwrap_or_else(|| limit(Limit::Memory));
         let low = (len / 4).min(1 << 26);
         Words {
             base: base.cast(),
@@ -462,6 +472,11 @@ impl Cells {
         #[cfg(windows)]
         let few = few.max(1 << 13).min(most);
         let some = map_few(8 * few, 8 * most).map(|base| Cells(base.cast(), few.into(), most));
+        // (as in `Words::new`: anywhere in the address space, committed as it is written)
+        #[cfg(windows)]
+        let some = some.or_else(|| {
+            reserve_span(0, 8 * few, 8 * most).map(|base| Cells(base.cast(), few.into(), most))
+        });
         let all = |len| reserve(len).map(|base| Cells(base, len.into(), len));
         some.or_else(|| all(most)).or_else(|| all(few))
     }

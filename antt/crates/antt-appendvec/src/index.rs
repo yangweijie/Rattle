@@ -44,7 +44,7 @@ pub struct AtomicIndex {
     all_slots: usize,
     /// How many tiers are probed: the one that is being filled and those before it. It is stored before a tier's first slot, so whoever can see an entry sees its tier.
     in_use: AtomicUsize,
-    _region: Region,
+    region: Region,
 }
 
 // SAFETY: the slots are atomics, read and written only through atomic operations; the region
@@ -69,14 +69,23 @@ pub struct IndexFull {
     pub cap: usize,
 }
 
+/// Why [`IndexWriter::insert`] refused: the index holds half its capacity, or the system would
+/// not commit the pages of the tier it was about to fill.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IndexInsertError {
+    Full(IndexFull),
+    Commit { errno: i32 },
+}
+
 impl AtomicIndex {
     /// The slots of all tiers of an index whose capacity, a power of two, is `cap`.
     pub fn slots_for(cap: usize) -> usize {
         tiers(cap).fold(0, |all, (_, size)| all.saturating_add(size))
     }
 
-    /// An empty index of `cap` slots (rounded up to a power of two, at least 16) and its smaller tiers, all of it
-    /// committed up front (8 bytes a slot; zero pages stay shared until written).
+    /// An empty index of `cap` slots (rounded up to a power of two, at least 16) and its smaller tiers; only the
+    /// first tier is committed up front (8 bytes a slot; zero pages stay shared until written), and each later
+    /// tier is committed just before it is first filled.
     pub fn with_capacity(cap: usize) -> Result<(Arc<AtomicIndex>, IndexWriter), ReserveError> {
         let cap = cap
             .max(16)
@@ -85,17 +94,18 @@ impl AtomicIndex {
         cap.checked_mul(16).ok_or(ReserveError::TooLarge)?;
         let all_slots = AtomicIndex::slots_for(cap);
         let bytes = all_slots * 8;
+        let first_bytes = FIRST_TIER.min(cap) * 8;
         let region = Region::reserve(bytes, std::mem::align_of::<AtomicU64>())?;
         region
-            .ensure_writable(bytes)
-            .map_err(|errno| ReserveError::CommitRefused { bytes, errno })?;
+            .make_writable(first_bytes)
+            .map_err(|errno| ReserveError::CommitRefused { bytes: first_bytes, errno })?;
         let slots = region.start().cast::<AtomicU64>().as_ptr().cast_const();
         let index = Arc::new(AtomicIndex {
             slots,
             cap,
             all_slots,
             in_use: AtomicUsize::new(1),
-            _region: region,
+            region,
         });
         let writer = IndexWriter {
             index: Arc::clone(&index),
@@ -151,15 +161,22 @@ impl IndexWriter {
     /// Record `id` under `hash`. The caller has written `id`'s entry (published or not: see the
     /// module's note) and has checked, as the one writer, that the key is absent — the index does
     /// not dedup by itself, it cannot read keys.
-    pub fn insert(&mut self, hash: u64, id: u32) -> Result<(), IndexFull> {
+    pub fn insert(&mut self, hash: u64, id: u32) -> Result<(), IndexInsertError> {
         let index = &*self.index;
         if self.occupied >= index.cap / 2 {
-            return Err(IndexFull { cap: index.cap });
+            return Err(IndexInsertError::Full(IndexFull { cap: index.cap }));
         }
         // (the last tier is never half full before the index is)
         if self.in_tier >= self.tier.1 / 2 {
-            let next = index.in_use.fetch_add(1, Ordering::Release);
-            self.tier = tiers(index.cap).nth(next).expect("the last has room");
+            let next = index.in_use.load(Ordering::Relaxed);
+            let tier = tiers(index.cap).nth(next).expect("the last has room");
+            // (its pages must be readable by every prober before any can see the tier)
+            index
+                .region
+                .make_writable((tier.0 + tier.1) * 8)
+                .map_err(|errno| IndexInsertError::Commit { errno })?;
+            index.in_use.store(next + 1, Ordering::Release);
+            self.tier = tier;
             self.in_tier = 0;
         }
         let (at, mask) = (self.tier.0, self.tier.1 - 1);

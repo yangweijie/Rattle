@@ -30,7 +30,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 mod index;
 mod reserve;
 pub mod sha_ni;
-pub use index::{AtomicIndex, IndexFull, IndexWriter};
+pub use index::{AtomicIndex, IndexFull, IndexInsertError, IndexWriter};
 pub use reserve::{ReserveError, address_space_limit};
 
 /// The published length, on a cache line of its own: readers load it (rarely — a [`Reader`]
