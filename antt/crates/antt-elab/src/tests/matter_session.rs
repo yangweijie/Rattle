@@ -267,7 +267,9 @@ fn each_reason_why_a_file_is_no_module_has_its_data() {
     let room = std::env::temp_dir().join(format!("antt-matter-no-module-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&room);
     let put = |at: &str, text: &str| {
-        let path = room.join(at);
+        let path = at
+            .split('/')
+            .fold(room.clone(), |folder, part| folder.join(part));
         std::fs::create_dir_all(path.parent().expect("a folder")).expect("made");
         std::fs::write(&path, text).expect("written");
         path
