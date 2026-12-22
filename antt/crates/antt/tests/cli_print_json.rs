@@ -46,7 +46,13 @@ impl Said {
     fn lines(&self) -> Vec<Value> {
         (self.stdout.lines())
             .map(|line| {
-                serde_json::from_str(line).unwrap_or_else(|e| panic!("no JSON ({e}): {line}"))
+                let mut value: Value =
+                    serde_json::from_str(line).unwrap_or_else(|e| panic!("no JSON ({e}): {line}"));
+                // (a file the command found in a folder is printed with the system's separator)
+                if let Some(Value::String(file)) = value.get_mut("file") {
+                    *file = file.replace(std::path::MAIN_SEPARATOR, "/");
+                }
+                value
             })
             .collect()
     }
@@ -388,7 +394,8 @@ fn the_lines_say_what_a_run_that_loads_the_files_says() {
                 None => continue,
             };
             let said = check.stderr.lines().find(|l| {
-                l.trim_start_matches("./").starts_with(&file)
+                let flat = l.replace(std::path::MAIN_SEPARATOR, "/");
+                flat.trim_start_matches("./").starts_with(&file)
                     && l.contains("unchanged since it was last checked")
             });
             let said = said.unwrap_or_else(|| panic!("no line of {name}:\n{}", check.stderr));
@@ -755,6 +762,8 @@ fn the_run_goes_on_past_a_refused_file() {
 
 /// A folder below the one that was named, which cannot be listed, costs what lies in it and no other file: it has a refused line at its place. (It is nested so deep that its
 /// path is longer than the system takes. The tests run as root on some machines, for whom no folder is closed.)
+/// (Not on Windows: its premise is a path longer than the system takes, and Windows still lists it.)
+#[cfg(not(windows))]
 #[test]
 fn a_subfolder_that_cannot_be_listed_costs_no_other_file() {
     let p = Project::new("deep");
@@ -826,7 +835,9 @@ fn a_reader_that_goes_away_is_no_failure() {
     let p = Project::new("gone");
     let nat = p.file("Nat");
     let mut args = vec!["print", "--json", "-j", "2"];
-    args.extend(std::iter::repeat_n(&nat[..], 3000));
+    // (Windows caps a command line at 32 KiB; 500 copies still fill the pipe many times over)
+    let copies = if cfg!(windows) { 500 } else { 3000 };
+    args.extend(std::iter::repeat_n(&nat[..], copies));
     let run = |out: std::process::Stdio| {
         let mut child = Command::new(common::antt_program())
             .current_dir(&p.0)
