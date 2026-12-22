@@ -8,10 +8,22 @@ mod common;
 
 use std::process::{Command, Output};
 
+/// A path that is absolute on this system and does not exist.
+fn nonexistent(name: &str) -> String {
+    #[cfg(windows)]
+    {
+        format!("C:\\nonexistent\\{name}")
+    }
+    #[cfg(not(windows))]
+    {
+        format!("/nonexistent/{name}")
+    }
+}
+
 /// Runs antt with a cache directory that does not exist, so that the caller's own is not touched.
 fn antt(args: &[&str]) -> Output {
     Command::new(common::antt_program())
-        .env("ANTT_CACHE_DIR", "/nonexistent/antt-cli-flags")
+        .env("ANTT_CACHE_DIR", nonexistent("antt-cli-flags"))
         .args(args)
         .output()
         .expect("antt runs")
@@ -314,9 +326,10 @@ fn each_command_takes_its_own_flags_and_no_others() {
             [false, false, true, false, false, false, false],
         ),
     ];
+    let missing = nonexistent("X.antt");
     for (flag, takes) in flags {
         for (cmd, taken) in COMMANDS.into_iter().zip(takes) {
-            let mut args = vec![cmd, "/nonexistent/X.antt"];
+            let mut args = vec![cmd, missing.as_str()];
             if matches!(cmd, "nf" | "type") {
                 args.push("x");
             }
