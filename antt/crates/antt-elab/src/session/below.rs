@@ -244,7 +244,10 @@ impl Below {
     pub(crate) fn bytes(&self, file: FileBelow<'_>) -> std::io::Result<Vec<u8>> {
         match &self.archive {
             Some(archive) => read_whole(&**archive, file),
-            None => std::fs::read(file.place_in(&self.dir)),
+            None => {
+                let path = file.place_in(&self.dir);
+                std::fs::read(&path).map_err(|e| as_the_way_says(&path, e))
+            }
         }
     }
 
@@ -277,6 +280,32 @@ impl Below {
             }
         }
     }
+}
+
+/// `e` as opening `path` would say on Unix: Windows reports a path under a file that is no folder
+/// as `NotFound` (`ERROR_PATH_NOT_FOUND`), where Unix says `NotADirectory`.
+#[cfg(windows)]
+fn as_the_way_says(path: &std::path::Path, e: std::io::Error) -> std::io::Error {
+    const ERROR_PATH_NOT_FOUND: i32 = 3;
+    if e.kind() == std::io::ErrorKind::NotFound && e.raw_os_error() == Some(ERROR_PATH_NOT_FOUND) {
+        // (a folder on the way is not there, or is some file other than a folder)
+        let mut at = path.parent();
+        while let Some(folder) = at {
+            if let Ok(meta) = std::fs::symlink_metadata(folder) {
+                if !meta.is_dir() {
+                    return std::io::Error::new(std::io::ErrorKind::NotADirectory, e);
+                }
+                break;
+            }
+            at = folder.parent();
+        }
+    }
+    e
+}
+
+#[cfg(not(windows))]
+fn as_the_way_says(_path: &std::path::Path, e: std::io::Error) -> std::io::Error {
+    e
 }
 
 /// The directories below, with an index by library, so that a look for a module does not ask each of them.

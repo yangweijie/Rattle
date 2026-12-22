@@ -121,7 +121,9 @@ pub(super) fn holds(dir: &Path) -> Vec<(PathBuf, Vec<u8>, std::time::SystemTime)
     let (mut all, mut folders) = (Vec::new(), vec![dir.to_path_buf()]);
     while let Some(folder) = folders.pop() {
         for e in std::fs::read_dir(&folder).into_iter().flatten().flatten() {
-            let (path, meta) = (e.path(), e.metadata().expect("metadata"));
+            // (not `e.metadata()`: on Windows that is the folder entry's date as it was when the folder was listed, which can lag behind a link made in it)
+            let path = e.path();
+            let meta = std::fs::symlink_metadata(&path).expect("metadata");
             let bytes = if meta.is_dir() {
                 folders.push(path.clone());
                 Vec::new()

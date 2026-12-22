@@ -452,6 +452,7 @@ fn build_stamp() -> &'static (String, Option<String>) {
 /// a note inside the file ([`build_id_of`]). Read from the file the process was started from:
 /// `/proc/self/exe` opens that file even after a rebuild has put another at its path. `Err`: why
 /// there is none to read, and what to do about it.
+#[cfg(not(windows))]
 fn linker_build_id() -> Result<String, String> {
     let mut exe = std::fs::File::open("/proc/self/exe").map_err(|e| {
         format!("it cannot open its own executable to read the build id (/proc/self/exe: {e}). antt finds its executable through /proc, as on Linux: on a system without it there is no cache")
@@ -461,10 +462,30 @@ fn linker_build_id() -> Result<String, String> {
     })
 }
 
+/// The running executable's build id on Windows, in hex: the GUID and age of the CodeView debug
+/// record that the linker writes into the PE file ([`pe_codeview_id`]), or, when the file has
+/// none, a SHA-256 of its bytes ([`pe_build_id_of`]). Read from the file [`std::env::current_exe`]
+/// names. `Err`: why there is none to read, and what to do about it.
+#[cfg(windows)]
+fn linker_build_id() -> Result<String, String> {
+    let path = std::env::current_exe()
+        .map_err(|e| format!("it cannot name its own executable (current_exe: {e})"))?;
+    let mut exe = std::fs::File::open(&path).map_err(|e| {
+        format!(
+            "it cannot open its own executable to read the build id ({}: {e})",
+            path.display()
+        )
+    })?;
+    pe_build_id_of(&mut exe).ok_or_else(|| {
+        "its executable has no build id that antt can read, which is the one a linker writes into a PE file's CodeView debug record, and its bytes could not be read to hash".to_string()
+    })
+}
+
 /// The GNU build id of a 64-bit little-endian ELF file, in hex; `None` for any other file, for one
 /// linked without a build id, and for one whose headers do not hold together. It is the note
 /// named `GNU` of type 3 in a `PT_NOTE` segment. Three reads where the first such segment holds it:
 /// the file header, the table of program headers, the segment.
+#[cfg(any(not(windows), test))]
 fn build_id_of(file: &mut (impl std::io::Read + std::io::Seek)) -> Option<String> {
     use std::io::SeekFrom;
     let u16_at =
@@ -519,6 +540,7 @@ fn build_id_of(file: &mut (impl std::io::Read + std::io::Seek)) -> Option<String
 
 /// The build id among `notes`. Each note has the lengths of its name and its contents and its type, four bytes each,
 /// then the name and the contents, each followed by padding up to an offset that is a multiple of `to`.
+#[cfg(any(not(windows), test))]
 fn build_id_among(notes: &[u8], to: usize) -> Option<String> {
     const NT_GNU_BUILD_ID: usize = 3;
     let u32_at =
@@ -535,6 +557,125 @@ fn build_id_among(notes: &[u8], to: usize) -> Option<String> {
         }
         p = pad(contents + len)?;
     }
+}
+
+/// Little-endian integers from a slice of a PE file; `None` when the slice is too short.
+#[cfg(windows)]
+fn le16(b: &[u8], at: usize) -> Option<u16> {
+    Some(u16::from_le_bytes(b.get(at..at + 2)?.try_into().ok()?))
+}
+#[cfg(windows)]
+fn le32(b: &[u8], at: usize) -> Option<u32> {
+    Some(u32::from_le_bytes(b.get(at..at + 4)?.try_into().ok()?))
+}
+
+/// Reads exactly `buf.len()` bytes at `offset`; `None` if the file cannot seek or read them.
+#[cfg(windows)]
+fn pe_read_at(
+    file: &mut (impl std::io::Read + std::io::Seek),
+    offset: u64,
+    buf: &mut [u8],
+) -> Option<()> {
+    file.seek(std::io::SeekFrom::Start(offset)).ok()?;
+    file.read_exact(buf).ok()
+}
+
+/// The link's id from a PE file's CodeView debug record: the GUID and age of the `RSDS` record
+/// ([`pe_codeview_id`]), in hex, or `None` when there is no such record.
+#[cfg(windows)]
+fn pe_build_id_of(file: &mut (impl std::io::Read + std::io::Seek)) -> Option<String> {
+    if let Some(id) = pe_codeview_id(file) {
+        return Some(id);
+    }
+    // (no debug record: the bytes themselves tell one build from another)
+    file.seek(std::io::SeekFrom::Start(0)).ok()?;
+    let mut h = antt_text::hash::Sha256::new();
+    let mut buf = vec![0u8; 1 << 20];
+    loop {
+        let n = match file.read(&mut buf) {
+            Ok(0) => break,
+            Ok(n) => n,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(_) => return None,
+        };
+        h.bytes(&buf[..n]);
+    }
+    Some(h.finish().to_hex())
+}
+
+/// The GUID and age of a PE file's CodeView debug record, in hex; `None` for any other file, for
+/// one linked without a CodeView record, and for one whose headers do not hold together. It is
+/// the `RSDS` record of a `IMAGE_DEBUG_TYPE_CODEVIEW` directory entry, found through the PE
+/// header, the optional header's debug data directory and the section that holds it.
+#[cfg(windows)]
+fn pe_codeview_id(file: &mut (impl std::io::Read + std::io::Seek)) -> Option<String> {
+    let mut dos = [0u8; 64];
+    pe_read_at(file, 0, &mut dos)?;
+    if &dos[..2] != b"MZ" {
+        return None;
+    }
+    let pe_at = u64::from(le32(&dos, 0x3c)?);
+    let mut pe = [0u8; 24];
+    pe_read_at(file, pe_at, &mut pe)?;
+    if &pe[..4] != b"PE\0\0" {
+        return None;
+    }
+    let (sections, opt_size) = (usize::from(le16(&pe, 6)?), usize::from(le16(&pe, 20)?));
+    let mut opt = vec![0u8; opt_size];
+    pe_read_at(file, pe_at + 24, &mut opt)?;
+    // where the data directories lie: PE32+ (0x20b) or PE32 (0x10b)
+    let dirs_at = match le16(&opt, 0)? {
+        0x20b => 112,
+        0x10b => 96,
+        _ => return None,
+    };
+    if opt.get(dirs_at - 4..dirs_at).is_none() {
+        return None;
+    }
+    let debug = opt.get(dirs_at + 6 * 8..dirs_at + 7 * 8)?;
+    let (debug_rva, debug_size) = (le32(debug, 0)?, le32(debug, 4)?);
+    if debug_rva == 0 || debug_size < 28 {
+        return None;
+    }
+    let mut headers = vec![0u8; sections.checked_mul(40)?];
+    pe_read_at(file, pe_at + 24 + opt_size as u64, &mut headers)?;
+    let mut debug_at = None;
+    for s in headers.chunks_exact(40) {
+        let (virtual_size, virtual_address) = (le32(s, 8)?, le32(s, 12)?);
+        let (raw_size, raw_at) = (le32(s, 16)?, le32(s, 20)?);
+        let end = virtual_address.checked_add(virtual_size.max(raw_size))?;
+        if debug_rva >= virtual_address && debug_rva.checked_add(28)? <= end {
+            debug_at = Some(u64::from(raw_at) + u64::from(debug_rva - virtual_address));
+            break;
+        }
+    }
+    let debug_at = debug_at?;
+    let entries = usize::try_from(debug_size / 28).ok()?;
+    let mut dirs = vec![0u8; entries * 28];
+    pe_read_at(file, debug_at, &mut dirs)?;
+    for entry in dirs.chunks_exact(28) {
+        const IMAGE_DEBUG_TYPE_CODEVIEW: u32 = 2;
+        if le32(entry, 12)? != IMAGE_DEBUG_TYPE_CODEVIEW {
+            continue;
+        }
+        let size = usize::try_from(le32(entry, 16)?).ok()?;
+        let raw = u64::from(le32(entry, 24)?);
+        if size < 24 || raw == 0 {
+            continue;
+        }
+        let mut cv = vec![0u8; size];
+        pe_read_at(file, raw, &mut cv)?;
+        if &cv[..4] != b"RSDS" {
+            continue;
+        }
+        // (four bytes "RSDS", then the 16-byte GUID and the 4-byte age; after them, the PDB's path)
+        let id = &cv[4..24];
+        if id.iter().all(|&byte| byte == 0) {
+            continue;
+        }
+        return Some(id.iter().map(|byte| format!("{byte:02x}")).collect());
+    }
+    None
 }
 
 /// Whether this process could tell which build it is ([`build_stamp`]). When it could not,
