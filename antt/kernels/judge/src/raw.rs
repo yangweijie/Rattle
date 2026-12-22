@@ -103,6 +103,7 @@ mod win {
     pub const MEM_RESERVE: u32 = 0x0000_2000;
     pub const MEM_RESET: u32 = 0x0008_0000;
     pub const MEM_RELEASE: u32 = 0x0000_8000;
+    pub const PAGE_NOACCESS: u32 = 0x01;
     pub const PAGE_READWRITE: u32 = 0x04;
 
     /// `SYSTEM_INFO`, whose first field is a union of one `DWORD` and a pair of `WORD`s.
@@ -167,6 +168,17 @@ fn map(at: usize, bytes: usize) -> Option<*mut u8> {
 #[cfg(windows)]
 fn map(at: usize, bytes: usize) -> Option<*mut u8> {
     let hint: *mut std::ffi::c_void = std::ptr::without_provenance_mut(at);
+    // An address inside a reservation `reserve_span` made is committed in place first: one
+    // reservation stays whole, so a drop's `VirtualFree(base, 0, MEM_RELEASE)` releases the
+    // grown span too (a separate VirtualAlloc would be a second reservation, and the growth
+    // past the first would outlive the drop and block the next mapping made at that address).
+    if at != 0 {
+        // SAFETY: committing pages inside a reservation of ours; no other memory is touched.
+        let c = unsafe { win::VirtualAlloc(hint, bytes, win::MEM_COMMIT, win::PAGE_READWRITE) };
+        if !c.is_null() && c == hint {
+            return Some(c.cast());
+        }
+    }
     // SAFETY: a fresh private mapping aliases nothing. When an address is demanded (at != 0),
     // Windows may place it elsewhere instead of refusing; that mapping is released again below.
     let p = unsafe {
@@ -183,6 +195,47 @@ fn map(at: usize, bytes: usize) -> Option<*mut u8> {
     if at != 0 && p != hint {
         // SAFETY: it was made just now by this call and nothing else refers to it.
         unsafe { win::VirtualFree(p, 0, win::MEM_RELEASE) };
+        return None;
+    }
+    Some(p.cast())
+}
+
+/// Fresh memory at `at` (or anywhere if 0): `initial` bytes usable now, reserved up to `total`
+/// bytes so that a later `map(at + have, more)` commits in place. On unix a thin wrapper over
+/// `map` (`total` is not needed: one mmap of `initial` already grows in place); on Windows the
+/// whole span is one `MEM_RESERVE` and the first `initial` bytes are committed.
+#[cfg(unix)]
+fn reserve_span(at: usize, initial: usize, _total: usize) -> Option<*mut u8> {
+    map(at, initial)
+}
+
+/// Fresh memory at `at` (or anywhere if 0): `initial` bytes usable now, reserved up to `total`
+/// bytes so that a later `map(at + have, more)` commits in place inside the one reservation.
+#[cfg(windows)]
+fn reserve_span(at: usize, initial: usize, total: usize) -> Option<*mut u8> {
+    let total = total.max(initial);
+    // SAFETY: a fresh reservation at that address (or anywhere), with no access rights yet.
+    let base = unsafe {
+        win::VirtualAlloc(
+            at as *mut std::ffi::c_void,
+            total,
+            win::MEM_RESERVE,
+            win::PAGE_NOACCESS,
+        )
+    };
+    if base.is_null() {
+        return None;
+    }
+    if (at != 0 && base as usize != at) || (base as usize + total) >> 48 != 0 {
+        // SAFETY: it was made just now by this call.
+        unsafe { win::VirtualFree(base, 0, win::MEM_RELEASE) };
+        return None;
+    }
+    // SAFETY: the first `initial` bytes lie inside the reservation just made.
+    let p = unsafe { win::VirtualAlloc(base, initial, win::MEM_COMMIT, win::PAGE_READWRITE) };
+    if p.is_null() {
+        // SAFETY: as above.
+        unsafe { win::VirtualFree(base, 0, win::MEM_RELEASE) };
         return None;
     }
     Some(p.cast())
@@ -304,7 +357,7 @@ impl Words {
 
     fn begin(most: usize, short: bool) -> Words {
         let first = (stack_address() >> 20) * 61;
-        let few = |k: usize| Some((FEW, most, map(roomy(first + k)?, mapped(FEW))?));
+        let few = |k: usize| Some((FEW, most, reserve_span(roomy(first + k)?, mapped(FEW), mapped(most))?));
         let fits = |k: u32| Some((most >> k, most >> k, map(0, mapped(most >> k))?));
         let (len, most, base) = (short.then(|| (0..2048).find_map(few)).flatten())
             .or_else(|| (2 * u32::from(short)..most.ilog2()).find_map(fits))
