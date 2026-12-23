@@ -5334,7 +5334,7 @@ fn every_edit_as_lines(tree: &'static Tree, above: &'static str) -> (String, Str
             edits += found.len();
             kinds += usize::from(!found.is_empty());
             for e in found {
-                let file = ws.rel(&e.file);
+                let file = ws.rel(&e.file).replace(std::path::MAIN_SEPARATOR, "/");
                 let _ = writeln!(
                     lines,
                     "{{\"kind\":{},\"site\":{},\"file\":{},\"start\":{},\"end\":{},\"text\":{}}}",
