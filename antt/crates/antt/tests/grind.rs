@@ -236,9 +236,9 @@ fn run_with(words: &[&str], tag: &str, files: &[(&str, &str)]) -> std::process::
     let at = |p: &str| root.join(p).display().to_string();
     let project = format!(
         r#"{{ "name": "scratch", "src": ".", "native-extensions": ["nat"],
-  "mounts": {{ "native": "{}", "std": "{}" }} }}"#,
-        at("lib/native"),
-        at("lib"),
+  "mounts": {{ "native": {}, "std": {} }} }}"#,
+        serde_json::to_string(&at("lib/native")).unwrap(),
+        serde_json::to_string(&at("lib")).unwrap(),
     );
     std::fs::write(dir.join("antt-project.json"), project).unwrap();
     for (name, text) in files {
