@@ -728,7 +728,13 @@ fn a_check_says_and_writes_the_same_with_a_listener_and_without() {
             (d.counters.elab_micros, d.counters.kernel_micros) = (0, 0);
         }
         let dir = format!("{}", dir.display());
-        let whole = |m: &ModuleReport| format!("{m:?}").replace(&dir, "DIR");
+        // (`Debug` escapes backslashes, so the path in the report is doubled on Windows)
+        let escaped = dir.replace('\\', "\\\\");
+        let whole = |m: &ModuleReport| {
+            format!("{m:?}")
+                .replace(&escaped, "DIR")
+                .replace(&dir, "DIR")
+        };
         c.modules.iter().map(whole).collect()
     };
     let (with, without) = (room.0.join("with"), room.0.join("without"));

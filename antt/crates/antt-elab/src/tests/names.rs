@@ -393,7 +393,8 @@ fn a_format_string_puts_no_brace_right_before_a_name() {
                 .strip_prefix(&src)
                 .expect("under src")
                 .display()
-                .to_string();
+                .to_string()
+                .replace(std::path::MAIN_SEPARATOR, "/");
             (n > 0).then_some((name, n))
         })
         .collect();
@@ -412,7 +413,8 @@ fn a_format_string_puts_no_brace_right_before_a_name() {
                 .strip_prefix(&src)
                 .expect("under src")
                 .display()
-                .to_string();
+                .to_string()
+                .replace(std::path::MAIN_SEPARATOR, "/");
             (n > 0).then_some((name, n))
         })
         .collect();
@@ -425,7 +427,8 @@ fn a_format_string_puts_no_brace_right_before_a_name() {
                 .strip_prefix(&src)
                 .expect("under src")
                 .display()
-                .to_string();
+                .to_string()
+                .replace(std::path::MAIN_SEPARATOR, "/");
             let text = std::fs::read_to_string(f).expect("a source file");
             let n = text.matches("{…").count() + text.matches("{▢").count();
             (name.starts_with("matter") && n > 0).then_some((name, n))
