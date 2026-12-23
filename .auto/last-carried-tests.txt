@@ -1,0 +1,518 @@
+crates\antt-appendvec\src\reserve.rs:134:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:135:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:136:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:137:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:138:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+warning: constant `THERE` is never used
+  --> crates\antt-values\src\raw.rs:63:15
+   |
+63 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> crates\antt-values\src\raw.rs:65:15
+   |
+65 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+  --> crates\antt-values\src\raw.rs:83:13
+   |
+83 |         pub dwOemId: u32,
+   |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+  --> crates\antt-values\src\raw.rs:84:13
+   |
+84 |         pub dwPageSize: u32,
+   |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:85:13
+   |
+85 |         pub lpMinimumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:86:13
+   |
+86 |         pub lpMaximumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+  --> crates\antt-values\src\raw.rs:87:13
+   |
+87 |         pub dwActiveProcessorMask: usize,
+   |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+  --> crates\antt-values\src\raw.rs:88:13
+   |
+88 |         pub dwNumberOfProcessors: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+  --> crates\antt-values\src\raw.rs:89:13
+   |
+89 |         pub dwProcessorType: u32,
+   |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+  --> crates\antt-values\src\raw.rs:90:13
+   |
+90 |         pub dwAllocationGranularity: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+  --> crates\antt-values\src\raw.rs:91:13
+   |
+91 |         pub dwProcessorLevel: u16,
+   |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+  --> crates\antt-values\src\raw.rs:92:13
+   |
+92 |         pub dwProcessorRevision: u16,
+   |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:121:13
+    |
+121 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+crates\antt-elab\src\artifact.rs:425:7: warning: constant `SOURCE_STAMP_CRATES` is never used
+warning: `antt-elab` (lib test) generated 1 warning
+    Finished `test` profile [optimized] target(s) in 0.10s
+     Running unittests src\lib.rs (target\debug\build\antt-elab/6bd3528a714054b8\out\antt_elab-6bd3528a714054b8.exe)
+
+running 292 tests
+test tests::carried::a_carrying_step_passes_by_the_ids_that_hold_nothing ... ok
+test tests::carried::a_check_that_holds_a_part_copies_no_lower_file_into_its_own_directory ... ok
+test tests::carried::a_check_that_holds_no_part_asks_for_no_hash ... ok
+test tests::carried::a_check_under_lower_limits_than_a_lower_steps_cannot_tell ... ok
+test tests::carried::a_dotted_name_goes_down_behind_a_row_to_a_module_that_comes_as_a_part ... ok
+test tests::carried::a_dotted_name_goes_down_to_a_module_that_comes_as_a_part ... ok
+test tests::carried::a_file_with_no_stated_hash_is_taken_over_parts_that_hold_all_that_it_read ... ok
+test tests::carried::a_file_written_over_a_part_is_taken_where_the_module_is_whole ... ok
+test tests::carried::a_file_written_over_parts_is_not_copied_into_the_directory_of_a_check_that_has_all_whole ... ok
+test tests::carried::a_kept_directory_and_an_empty_one_refuse_the_same_mix ... ok
+test tests::carried::a_kept_directory_serves_no_module_for_which_a_lower_step_states_a_hash ... ok
+test tests::carried::a_kept_file_in_part_hides_no_file_for_which_a_lower_step_states_a_hash ... ok
+test tests::carried::a_kept_file_of_another_text_hides_no_path_of_the_file_below ... ok
+test tests::carried::a_kept_file_of_the_checks_own_is_held_to_what_it_read_of_a_part ... ok
+test tests::carried::a_kept_marker_hides_no_file_for_which_a_lower_step_states_a_hash ... ok
+test tests::carried::a_library_at_hand_takes_no_part ... ok
+test tests::carried::a_limit_at_a_declaration_below_is_no_fault_of_what_imports_it ... ok
+test tests::carried::a_limit_below_travels_through_a_sound_module ... ok
+test tests::carried::a_limit_that_is_only_felt_is_told_upward_as_that_limit ... ok
+test tests::carried::a_look_made_ahead_serves_no_other_text ... ok
+test tests::carried::a_lower_module_that_is_made_again_keeps_no_refusal_at_the_step_limit ... antt: a lower step's file of module Bb.Low could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::a_lower_steps_file_is_held_to_what_its_items_rest_on ... ok
+test tests::carried::a_lower_steps_file_says_where_its_paths_led_behind_the_rows_of_a_part ... ok
+test tests::carried::a_marker_that_retired_a_file_below_stays_in_force_where_the_text_can_be_checked ... ok
+test tests::carried::a_module_that_gets_no_file_holds_no_read ... ok
+test tests::carried::a_module_that_gets_no_file_is_reported_and_carried_as_ever ... ok
+test tests::carried::a_module_that_gets_no_file_leaves_no_record ... ok
+test tests::carried::a_module_that_is_at_hand_is_not_taken_from_a_part ... ok
+test tests::carried::a_module_that_is_passed_on_has_a_part_at_every_step ... ok
+test tests::carried::a_module_under_no_plugins_root_is_not_carried ... ok
+test tests::carried::a_mounted_child_is_carried_from_step_to_step ... ok
+test tests::carried::a_part_by_itself_is_what_joining_gives ... ok
+test tests::carried::a_part_is_held_to_what_its_items_rest_on_outside_the_parts ... ok
+test tests::carried::a_part_is_named_by_a_path_alone ... ok
+test tests::carried::a_part_leads_to_the_parts_of_what_its_module_reaches ... ok
+test tests::carried::a_part_of_a_module_that_was_only_seen_keeps_its_bytes ... ok
+test tests::carried::a_part_opens_no_way_to_a_module_that_its_plug_in_can_make ... ok
+test tests::carried::a_part_that_cannot_be_used_stops_its_module ... ok
+test tests::carried::a_part_that_enters_late_is_taken ... ok
+test tests::carried::a_part_that_is_not_needed_is_held_to_what_lies_beneath_it ... ok
+test tests::carried::a_parts_import_line_brings_no_module_that_is_nobodys_child ... ok
+test tests::carried::a_parts_import_lines_are_held_to_no_librarys_dependencies ... ok
+test tests::carried::a_parts_import_lines_are_held_to_no_privacy_on_the_way ... ok
+test tests::carried::a_programs_check_is_not_taken_in_by_a_name_of_two_forms ... ok
+test tests::carried::a_programs_check_takes_files_that_were_written_over_parts_by_their_reads ... ok
+test tests::carried::a_refusal_at_the_step_limit_is_no_error_in_the_step_above ... ok
+test tests::carried::a_refusal_to_write_a_part_comes_before_a_later_panic ... ok
+test tests::carried::a_retiring_marker_that_stays_in_force_moves_no_number ... ok
+test tests::carried::a_sets_members_wait_until_the_set_is_taken_or_handed_on ... ok
+test tests::carried::a_stated_hash_that_cannot_be_read_refuses_the_file ... antt: the hashes of Bb.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::a_stated_import_is_held_to_each_module_that_states_it ... ok
+test tests::carried::a_stated_import_of_a_private_module_is_refused_over_parts_too ... ok
+test tests::carried::a_step_is_handed_the_step_below_and_nothing_beneath_that ... ok
+test tests::carried::a_step_that_only_feels_a_limit_tells_its_host_which ... ok
+test tests::carried::a_step_with_no_record_packs_says_and_writes_all_else_as_ever ... ok
+test tests::carried::a_text_module_over_a_lower_plugins_module_stops_the_carrying ... ok
+test tests::carried::an_error_of_its_own_is_not_excused_by_a_limit_below ... ok
+test tests::carried::at_the_top_past_a_retiring_marker_the_file_below_goes_before_one_at_the_second_place ... ok
+test tests::carried::by_need::a_body_is_carried_only_if_a_step_above_can_unfold_it ... ok
+test tests::carried::by_need::a_body_that_opens_by_another_librarys_name_is_carried ... ok
+test tests::carried::by_need::a_body_that_was_not_carried_is_no_verdict ... ok
+test tests::carried::by_need::a_child_that_a_later_step_gives_a_lower_text_moves_what_the_text_means ... ok
+test tests::carried::by_need::a_cluster_goes_by_its_hash_and_a_part_has_a_seal ... ok
+test tests::carried::by_need::a_cluster_that_cannot_be_read_leaves_no_mark ... antt: a part of module Aa.Top (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::by_need::a_clusters_sum_moves_with_what_lies_beneath_it_and_with_nothing_else ... ok
+test tests::carried::by_need::a_functions_clauses_enter_with_it ... ok
+test tests::carried::by_need::a_kept_file_that_no_step_reaches_comes_by_its_statements ... ok
+test tests::carried::by_need::a_kept_verdict_wants_its_axioms_here ... ok
+test tests::carried::by_need::a_literal_hashed_on_a_thread_holds_in_the_step_above ... ok
+test tests::carried::by_need::a_lower_texts_file_goes_with_the_children_that_it_asked_for ... ok
+test tests::carried::by_need::a_module_that_is_passed_on_is_opened_without_its_imports ... ok
+test tests::carried::by_need::a_module_that_takes_parameters_is_opened_late ... ok
+test tests::carried::by_need::a_part_holds_a_mutual_block_with_all_that_was_derived_for_it ... ok
+test tests::carried::by_need::a_part_holds_a_type_with_the_constant_of_its_unfold_in ... ok
+test tests::carried::by_need::a_part_is_held_to_its_checksums_as_it_is_read ... antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::by_need::a_part_is_held_without_its_clusters ... ok
+test tests::carried::by_need::a_part_is_opened_when_it_is_needed ... ok
+test tests::carried::by_need::a_part_passes_on_a_child_of_an_extensions_module ... ok
+test tests::carried::by_need::a_parts_definition_enters_when_it_is_asked_for ... ok
+test tests::carried::by_need::a_parts_rows_are_read_when_they_are_looked_at ... ok
+test tests::carried::by_need::a_path_into_an_extension_that_is_not_enabled_stops_the_module ... ok
+test tests::carried::by_need::a_program_over_statements_alone_refuses_a_stale_library ... ok
+test tests::carried::by_need::a_row_that_is_passed_on_is_written_as_if_it_were_read ... ok
+test tests::carried::by_need::a_sort_is_held_by_its_own_name ... ok
+test tests::carried::by_need::a_step_that_carries_takes_a_file_in_part ... ok
+test tests::carried::by_need::a_steps_file_with_no_stated_hash_comes_by_its_statements ... ok
+test tests::carried::by_need::a_steps_module_that_enters_late_wants_the_bodies ... ok
+test tests::carried::by_need::a_text_that_is_reached_opens_only_what_it_passes_on ... ok
+test tests::carried::by_need::a_use_of_a_child_that_parts_lack_stops_the_file ... ok
+test tests::carried::by_need::an_axiom_in_a_refused_part_is_not_here ... ok
+test tests::carried::by_need::an_axiom_is_held_where_a_text_is_checked_by_itself ... ok
+test tests::carried::by_need::an_axiom_is_held_whoever_states_it ... ok
+test tests::carried::by_need::an_axiom_on_no_line_comes_in ... ok
+test tests::carried::by_need::an_axiom_under_a_withheld_body_is_held ... ok
+test tests::carried::by_need::an_extension_under_a_body_that_was_left_out_is_stated ... ok
+test tests::carried::by_need::an_extension_under_a_files_own_body_is_stated ... ok
+test tests::carried::by_need::an_own_leave_to_unfold_opens_nothing_above ... ok
+test tests::carried::by_need::kept_clauses_that_a_part_left_out_are_forgiven_where_the_module_is_whole ... ok
+test tests::carried::by_need::statements_of_two_states_do_not_meet ... ok
+test tests::carried::by_need::the_extension_of_a_tactics_call_is_stated_for_the_steps_above ... ok
+test tests::carried::by_need::the_help_on_unfolding_tries_no_body_that_was_not_carried ... ok
+test tests::carried::by_need::the_lines_above_a_part_are_read_off_a_head_that_is_whole ... ok
+test tests::carried::by_need::the_lists_of_what_is_trusted_do_not_go_by_the_road ... ok
+test tests::carried::by_need::the_parts_of_an_interface_serve_no_check_that_takes_none ... ok
+test tests::carried::by_need::two_lists_agree_on_an_item_that_is_not_here ... ok
+test tests::carried::by_need::what_a_child_saw_through_a_shut_body_is_held ... ok
+test tests::carried::by_need::what_a_part_reaches_comes_with_its_bodies ... ok
+test tests::carried::by_need::what_is_carried_does_not_go_by_the_road ... ok
+test tests::carried::every_kind_of_item_is_under_its_modules_hash ... ok
+test tests::carried::filled_modules_come_as_parts_and_are_carried_on ... ok
+test tests::carried::linked::a_check_that_is_not_told_takes_no_part_of_an_interface ... ok
+test tests::carried::linked::a_linked_check_is_refused_if_a_lower_step_runs_meanwhile_or_it_hands_on_plain_parts ... ok
+test tests::carried::linked::an_edit_of_an_abstract_body_moves_nothing_above_and_the_link_holds_the_steps_together ... ok
+test tests::carried::linked::no_hash_ends_in_a_module_that_another_step_checked ... ok
+test tests::carried::linked::two_steps_may_write_the_same ... ok
+test tests::carried::lower_outputs_of_two_states_that_share_nothing_pass ... ok
+test tests::carried::mounted_libraries_are_carried_from_step_to_step ... ok
+test tests::carried::no_part_makes_a_node_of_a_module_whose_text_is_wanting ... ok
+test tests::carried::no_part_stands_in_for_a_module_whose_text_is_wanting ... ok
+test tests::carried::over_parts_a_session_that_is_wanted_holds_its_roots ... ok
+test tests::carried::parts_are_taken_from_an_archive_as_from_a_directory ... antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: the hashes of Bb.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: the hashes of Bb.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::parts_serve_a_check_only_if_each_does ... ok
+test tests::carried::past_a_retiring_marker_and_past_a_folder_the_file_below_is_taken_with_what_it_states ... ok
+test tests::carried::record::a_check_over_many_steps_does_not_start_over ... ok
+test tests::carried::record::a_child_that_parts_tell_as_private_stays_private ... ok
+test tests::carried::record::a_file_in_the_caches_own_directory_comes_before_the_one_below ... ok
+test tests::carried::record::a_file_kept_over_a_part_is_held_to_the_order_of_the_whole ... ok
+test tests::carried::record::a_file_states_nothing_of_a_module_through_which_no_way_goes ... ok
+test tests::carried::record::a_file_that_reaches_other_libraries_than_its_module_is_made_again_over_parts ... ok
+test tests::carried::record::a_kept_file_goes_when_what_is_carried_lifts_a_part ... ok
+test tests::carried::record::a_lent_line_is_held_to_its_reads_over_another_file_of_its_import ... ok
+test tests::carried::record::a_lent_line_over_such_a_file_costs_one_more_attempt ... ok
+test tests::carried::record::a_lent_line_spares_no_read_of_another_part ... ok
+test tests::carried::record::a_line_does_not_stand_over_a_file_further_down_that_came_out_otherwise ... ok
+test tests::carried::record::a_list_that_nothing_names_is_seen_where_lists_are_compared ... ok
+test tests::carried::record::a_lower_module_does_not_stand_over_another_file_of_its_length ... ok
+test tests::carried::record::a_lower_module_holds_only_by_its_reads_and_its_plugins_leave ... ok
+test tests::carried::record::a_lower_module_is_left_unread_by_a_line_that_is_lent ... ok
+test tests::carried::record::a_lower_module_that_is_not_read_keeps_its_table ... ok
+test tests::carried::record::a_lower_module_that_stands_tells_of_the_extensions_beneath_it ... ok
+test tests::carried::record::a_lower_steps_module_that_becomes_a_root_is_visited ... ok
+test tests::carried::record::a_member_that_a_refused_type_gains_unseats_who_read_past_it ... ok
+test tests::carried::record::a_module_does_not_hold_over_a_file_that_goes_and_comes_out_otherwise ... ok
+test tests::carried::record::a_part_that_is_not_read_is_held_to_a_file_that_comes ... ok
+test tests::carried::record::a_part_that_is_read_late_is_held_to_its_line ... ok
+test tests::carried::record::a_part_that_stands_outside_the_graph_enters_for_its_list ... ok
+test tests::carried::record::a_plugin_asks_whether_a_name_was_admitted ... ok
+test tests::carried::record::a_read_ahead_that_fails_is_made_again ... antt: a part of module Aa.Face (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face (timed out) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::record::a_right_text_is_accepted_though_the_lower_steps_run_meanwhile ... ok
+test tests::carried::record::a_root_does_not_stand_by_a_lent_line_over_one_that_stands_as_stopped ... ok
+test tests::carried::record::a_root_does_not_stand_over_a_file_of_which_another_record_speaks ... ok
+test tests::carried::record::a_root_does_not_stand_over_a_file_that_came_out_otherwise ... ok
+test tests::carried::record::a_root_does_not_stand_over_a_module_that_ends_with_no_file ... ok
+test tests::carried::record::a_root_stands_over_parts_while_nothing_that_is_carried_moves ... ok
+test tests::carried::record::a_root_that_was_stopped_is_no_lower_module ... ok
+test tests::carried::record::a_spared_list_that_nothing_opens_is_held_to_a_file_that_comes ... ok
+test tests::carried::record::a_step_that_cannot_list_its_directory_carries_nothing ... ok
+test tests::carried::record::a_step_that_cannot_read_a_mod_line_carries_nothing ... ok
+test tests::carried::record::a_step_that_was_killed_between_two_writes_and_made_again_is_as_if_it_was_not ... ok
+test tests::carried::record::a_table_unseats_a_steps_file_only_where_it_is_no_steps_any_more ... ok
+test tests::carried::record::a_walk_over_a_plain_step_says_what_a_fresh_run_says ... ok
+test tests::carried::record::an_archive_with_no_hashes_goes_by_the_heads_of_its_files ... ok
+test tests::carried::record::an_axiom_beneath_a_part_is_told_though_it_was_a_hole_when_the_file_was_written ... ok
+test tests::carried::record::an_edit_above_a_module_that_is_stopped_again_starts_nothing_over ... ok
+test tests::carried::record::an_unread_file_wants_its_list ... ok
+test tests::carried::record::filled_modules_are_left_unread_over_parts ... ok
+test tests::carried::record::lists_are_held_together_also_beneath_a_root_that_holds_late ... ok
+test tests::carried::record::lists_are_held_together_also_of_what_stands ... ok
+test tests::carried::record::lists_were_held_together_only_for_the_files_of_that_run ... ok
+test tests::carried::record::longer_walks_over_a_plain_step_say_what_a_fresh_run_says ... ignored, it takes minutes of processor time: run it after a change to crates/antt-elab/src/session/standing/above.rs
+test tests::carried::record::no_line_is_made_over_parts_that_came_after_the_key ... ok
+test tests::carried::record::no_part_is_read_from_a_folder_that_came_late ... ok
+test tests::carried::record::nothing_is_loaded_after_a_part_was_refused ... ok
+test tests::carried::record::nothing_stands_over_a_mix_or_without_a_sum ... ok
+test tests::carried::record::nothing_stands_over_another_file_that_no_sum_covers ... antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+antt: a lower step's file of module Dd.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::record::parts_that_cannot_be_read_leave_no_mark ... antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Hid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Kid could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module Aa.Face.Kid could not be read. What this check refuses may be refused for that alone: run it again
+antt: C:\Users\ASUS\AppData\Local\Temp\antt-carried-unread-9944-353\Bb\carried (目录名称无效。 (os error 267)) could not be read. What this check refuses may be refused for that alone: run it again
+antt: C:\Users\ASUS\AppData\Local\Temp\antt-carried-unread-9944-354\Bb\carried (目录名称无效。 (os error 267)) could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::record::the_file_of_a_text_goes_with_its_last_given_child ... ok
+test tests::carried::record::the_list_of_a_file_that_nothing_wants_is_not_read ... ok
+test tests::carried::record::the_plain_record_is_lent_over_parts ... ok
+test tests::carried::record::two_copies_of_an_axiom_on_no_line_unseat_a_kept_file ... ok
+test tests::carried::record::two_outputs_of_one_step_are_refused ... ok
+test tests::carried::record::what_a_lower_file_looked_at_keeps_its_place ... ok
+test tests::carried::record::what_has_held_over_the_same_parts_is_not_asked_of_them_again ... ok
+test tests::carried::record::what_rests_on_the_same_holes_is_not_loaded_over_parts ... ok
+test tests::carried::record::what_stood_is_judged_again_over_parts_that_came_after_the_key ... ok
+test tests::carried::record::what_stood_is_judged_again_over_parts_that_were_laid_in_place ... ok
+test tests::carried::shown::a_damaged_part_does_not_open_a_private_line ... ok
+test tests::carried::shown::a_field_that_a_list_brings_below_a_star_is_no_path ... ok
+test tests::carried::shown::a_file_checked_by_itself_that_probes_a_part_is_stopped ... ok
+test tests::carried::shown::a_file_that_goes_under_a_run_leaves_no_mark_above ... ok
+test tests::carried::shown::a_file_that_went_through_a_parts_table_serves_a_step_that_has_the_module_whole ... ok
+test tests::carried::shown::a_file_with_holes_that_goes_is_told_where_nothing_comes_in_its_place ... ok
+test tests::carried::shown::a_hosts_term_does_not_project_beside_a_child_over_a_part ... ok
+test tests::carried::shown::a_kept_file_that_read_a_field_below_a_star_does_not_hold_once_the_library_is_declared ... ok
+test tests::carried::shown::a_kept_file_that_read_a_field_does_not_hold_once_a_private_child_comes ... ok
+test tests::carried::shown::a_kept_no_does_not_hold_over_a_part_that_shows_no_names ... ok
+test tests::carried::shown::a_library_that_every_step_is_handed_is_not_carried ... ok
+test tests::carried::shown::a_library_that_the_text_may_not_name_is_no_module_below_a_star ... ok
+test tests::carried::shown::a_line_that_one_of_two_parts_states_as_private_is_private ... ok
+test tests::carried::shown::a_lower_file_with_holes_is_not_to_be_made_again ... ok
+test tests::carried::shown::a_module_that_is_passed_on_shows_its_names ... ok
+test tests::carried::shown::a_module_that_is_shown_if_filed_is_left_out_at_a_limit ... ok
+test tests::carried::shown::a_module_that_no_step_carried_is_no_field_below_a_star ... ok
+test tests::carried::shown::a_module_that_was_stopped_below_stops_no_parts ... ok
+test tests::carried::shown::a_module_whose_plugin_applies_a_part_that_shows_no_names_is_stopped ... ok
+test tests::carried::shown::a_module_whose_plugin_goes_behind_a_row_to_a_part_that_shows_no_names_is_stopped ... ok
+test tests::carried::shown::a_module_whose_plugin_probes_a_part_that_shows_no_names_is_stopped ... ok
+test tests::carried::shown::a_module_with_no_file_stops_the_statements ... ok
+test tests::carried::shown::a_mounted_child_beside_a_definition_is_the_child_over_a_part_too ... ok
+test tests::carried::shown::a_name_that_a_part_showed_is_held_where_the_library_is_whole ... ok
+test tests::carried::shown::a_part_that_is_shut_passes_its_names_on_to_the_display ... ok
+test tests::carried::shown::a_part_that_passes_on_a_lemma_states_the_axioms_under_it ... ok
+test tests::carried::shown::a_part_that_passes_on_an_applied_name_brings_its_line ... ok
+test tests::carried::shown::a_part_that_shows_nothing_shows_nothing_when_it_is_passed_on ... ok
+test tests::carried::shown::a_parts_head_goes_by_what_is_carried ... ok
+test tests::carried::shown::a_path_into_a_shown_module_that_was_stopped_stops_the_module ... ok
+test tests::carried::shown::a_path_into_a_stopped_module_stops_the_module ... ok
+test tests::carried::shown::a_path_that_ends_at_a_module_which_no_step_carried_stops_the_module ... ok
+test tests::carried::shown::a_path_through_a_mounted_child_is_read_over_a_part_too ... ok
+test tests::carried::shown::a_path_through_a_private_child_is_barred_over_a_part_too ... ok
+test tests::carried::shown::a_path_through_a_private_line_is_refused_over_parts_too ... ok
+test tests::carried::shown::a_path_to_a_module_that_was_looked_at_is_asked ... ok
+test tests::carried::shown::a_plugin_finds_a_module_by_a_row_of_its_child_made_or_loaded ... ok
+test tests::carried::shown::a_private_line_is_handed_on_from_step_to_step ... ok
+test tests::carried::shown::a_pub_ruleset_beside_a_line_that_names_a_part_is_not_stopped ... ok
+test tests::carried::shown::a_refusal_at_the_stack_is_not_the_plugins_to_drop ... ok
+test tests::carried::shown::a_refusal_that_stops_the_statements_is_named ... ok
+test tests::carried::shown::a_row_for_a_part_that_shows_no_names_stops_nothing_by_itself ... ok
+test tests::carried::shown::a_stated_leaf_names_its_module_by_its_own_path ... ok
+test tests::carried::shown::a_step_hands_on_what_it_would_from_nothing ... ok
+test tests::carried::shown::a_step_leaves_no_file_of_which_it_states_nothing ... ok
+test tests::carried::shown::a_step_that_carries_leaves_no_file_with_holes ... ok
+test tests::carried::shown::an_axiom_is_carried_and_listed ... ok
+test tests::carried::shown::an_entry_that_probes_a_part_that_shows_no_names_is_stopped ... ok
+test tests::carried::shown::an_item_below_a_private_line_is_not_written_by_its_whole_name ... ok
+test tests::carried::shown::an_item_is_not_written_through_a_part_that_shows_nothing ... ok
+test tests::carried::shown::an_item_of_a_private_child_is_written_through_the_part_that_passes_it_on ... ok
+test tests::carried::shown::an_unused_variable_beside_a_part_that_shows_no_names_stops_nothing ... ok
+test tests::carried::shown::no_field_is_read_for_a_root_that_cannot_be_had ... ok
+test tests::carried::shown::so_where_a_job_holds_the_reads ... ok
+test tests::carried::shown::statements_that_a_check_writes_itself_are_those_that_a_second_check_cuts ... ok
+test tests::carried::shown::the_axioms_under_a_body_that_is_left_out_stand_in_one_order ... ok
+test tests::carried::shown::two_parts_that_show_other_names_are_refused ... ok
+test tests::carried::shown::what_is_shown_moves_with_the_pub_names_alone ... ok
+test tests::carried::shown::what_was_admitted_beside_a_refusal_is_carried ... ok
+test tests::carried::so_where_the_part_is_reached_through_another_module ... ok
+test tests::carried::the_file_below_is_taken_with_the_idle_lines_that_it_states ... ok
+test tests::carried::the_help_opens_what_a_body_needs ... ok
+test tests::carried::the_order_of_a_filled_modules_imports_is_no_change_of_its_table ... ok
+test tests::carried::the_step_above_an_edit_writes_the_same_bytes_unless_it_carries_what_moved ... ok
+test tests::carried::those_that_wait_for_a_table_get_each_its_own_view ... ok
+test tests::carried::ties::a_body_is_held_when_it_comes ... ok
+test tests::carried::ties::a_cluster_that_is_refused_part_way_is_noted ... ok
+test tests::carried::ties::a_data_types_and_a_records_hash_goes_by_what_they_declare ... ok
+test tests::carried::ties::a_file_that_is_loaded_whole_is_held_item_by_item ... ok
+test tests::carried::ties::a_file_whose_reads_a_job_held_is_held_to_the_tables ... ok
+test tests::carried::ties::a_file_with_no_stated_hash_enters_whole ... ok
+test tests::carried::ties::a_list_agrees_with_itself ... ok
+test tests::carried::ties::a_list_that_a_job_looked_up_is_held ... ok
+test tests::carried::ties::a_name_that_no_index_has_is_refused_as_on_one_thread ... ok
+test tests::carried::ties::a_part_that_cannot_be_read_is_not_passed_over ... antt: a part of module Aa.Top could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::carried::ties::a_plain_directorys_file_is_no_steps ... ok
+test tests::carried::ties::a_record_goes_by_what_each_directory_may_hold ... ok
+test tests::carried::ties::a_refused_load_admits_nothing ... ok
+test tests::carried::ties::a_run_of_a_list_is_left_out_only_where_nothing_is_asked_of_it ... ok
+test tests::carried::ties::a_stated_extension_is_stated_on ... ok
+test tests::carried::ties::an_axiom_under_a_data_type_is_listed ... ok
+test tests::carried::ties::an_item_of_a_file_is_held_as_it_enters ... ok
+test tests::carried::ties::an_item_of_a_large_load_is_held ... ok
+test tests::carried::ties::an_item_that_is_not_stated_is_refused ... ok
+test tests::carried::ties::copies_join_as_the_whole_list_does ... ok
+test tests::carried::ties::each_sort_of_another_modules_declaration_is_listed ... ok
+test tests::carried::ties::hands_take_the_shares_of_files ... ok
+test tests::carried::ties::hashes_of_another_file_and_two_that_differ_are_refused ... ok
+test tests::carried::ties::one_name_in_two_clusters_is_refused ... ok
+test tests::carried::ties::parts_are_joined_by_their_hashes_and_keep_their_extensions ... ok
+test tests::carried::ties::the_list_of_a_stale_file_is_not_held ... ok
+test tests::carried::ties::what_a_part_is_held_to_by_itself ... ok
+test tests::carried::ties::what_a_statements_hash_covers ... ok
+test tests::carried::two_parts_of_one_module_are_joined ... ok
+test tests::carried::two_parts_that_differ_in_what_both_hold_are_refused ... ok
+test tests::carried::what_a_lower_file_read_of_a_part_is_skipped_only_where_it_is_hashed ... ok
+test tests::carried::what_a_lower_step_wrote_meets_a_limit_and_no_text_is_blamed ... ok
+test tests::carried::what_a_lower_step_wrote_over_a_stopped_import_names_where_it_began ... ok
+test tests::carried::what_a_lower_steps_file_says_of_a_path_is_held_to_a_tree_at_hand ... ok
+test tests::carried::what_counts_as_a_modules_name_is_not_asked_over_parts ... ok
+test tests::carried::what_is_carried_is_the_same_with_any_number_of_helpers ... ok
+test tests::carried::what_is_handed_back_is_what_would_have_been_written ... ok
+test tests::carried::what_is_passed_on_comes_with_what_stands_under_it ... ok
+test tests::carried::what_rests_on_a_module_that_met_the_byte_budget_serves_that_budget_alone ... ok
+test tests::carried::what_rests_on_lem_is_carried_and_followed ... ok
+test tests::carried::with_no_records_no_record_of_what_was_judged_is_begun ... ok
+
+test result: ok. 291 passed; 0 failed; 1 ignored; 0 measured; 6084 filtered out; finished in 273.50s
+

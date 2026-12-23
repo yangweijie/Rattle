@@ -1,0 +1,19 @@
+   Compiling antt-proved-store v0.0.0 (C:\git\c\Rattle\antt\kernels\proved\store)
+    Finished `test` profile [optimized] target(s) in 0.62s
+     Running unittests src\lib.rs (target\debug\build\antt-proved-store/1d712a1b84f2c59f\out\antt_proved_store-1d712a1b84f2c59f.exe)
+
+running 11 tests
+test life::tests::a_lasting_heap_is_not_reset - should panic ... ok
+test life::tests::the_limit_unwinds ... ok
+test raw::tests::cells_serve_one_key_until_they_are_forgotten ... ok
+test raw::tests::a_lasting_node_is_not_made_over_a_tasks ... ok
+test life::tests::a_draft_shares_what_lasts_and_adds_nothing_to_it ... ok
+test raw::tests::a_short_link_reaches_what_age_promises_and_holds_nothing_else ... ok
+test raw::tests::an_arena_is_filled_to_its_last_word_and_no_further ... ok
+test raw::tests::nodes_of_each_shape_read_back_beside_those_of_each_other ... ok
+test raw::tests::threads_read_nodes_while_their_neighbors_and_links_are_written ... ok
+test life::tests::threads_make_equal_trees_as_one_word ... ok
+test life::tests::random_trees_read_back ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.93s
+

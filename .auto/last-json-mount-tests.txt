@@ -1,0 +1,716 @@
+=== formers ===
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 1.40s
+     Running tests\formers.rs (target\debug\build\antt/745d6fcec722d302\out\formers-745d6fcec722d302.exe)
+
+running 1 test
+test nested_types_are_built_on_formers_and_the_controls_are_refused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.32s
+
+formers: 0 failed
+=== grind ===
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 15.62s
+     Running tests\grind.rs (target\debug\build\antt/5750c469cbb8e81f\out\grind-5750c469cbb8e81f.exe)
+
+running 332 tests
+test a_binder_group_that_calls_a_tactic_has_one_type ... ok
+test a_blank_of_a_later_list_bars_no_proof ... ok
+test a_blank_of_a_list_keeps_the_later_tries_of_the_check_around_it ... ok
+test a_bound_that_only_the_goal_tells_is_taken_from_it ... ok
+test a_call_in_a_form_takes_a_part_of_a_let ... ok
+test a_call_in_a_match_proves_what_it_proves_in_a_lemma ... ok
+test a_call_in_a_row_does_what_it_does_alone ... ok
+test a_call_in_a_type_that_is_read_twice_gives_one_term ... ok
+test a_call_in_the_last_argument_has_all_its_steps ... ok
+test a_call_passes_alike_wherever_it_stands ... ok
+test a_call_that_a_later_instance_shows_empty_fits_a_key ... ok
+test a_call_that_finds_no_value_is_made_as_grind_qf ... ok
+test a_call_that_first_of_cannot_make_is_noted ... ok
+test a_call_that_first_of_cannot_make_leaves_the_others_their_turn ... ok
+test a_call_that_nests_too_deep_says_the_way_round ... ok
+test a_call_under_a_face_ends_alike_on_each_side ... ok
+test a_call_under_a_face_is_refused_in_the_words_it_has_under_none ... ok
+test a_call_whose_argument_is_applied_to_fields_is_shown_as_the_call ... ok
+test a_chain_of_aliases_is_cheap ... ok
+test a_chain_of_calls_is_checked_call_by_call ... ok
+test a_chain_of_opened_records_is_tried_in_other_ways ... ok
+test a_chain_of_rw_costs_by_its_links ... ok
+test a_check_that_waited_keeps_no_row_from_going_on ... ok
+test a_clause_keeps_the_family_that_its_body_has_found ... ok
+test a_closed_power_in_an_open_term_is_paid_once ... ok
+test a_comparison_of_functions_that_was_passed_over_is_made_in_the_last_steps ... ok
+test a_computation_brings_no_fact_into_a_proof ... ok
+test a_computed_type_is_written_at_its_own_level ... ok
+test a_crowded_case_is_tried_from_the_goal_outward ... ok
+test a_dear_premise_does_not_make_later_ones_dear ... ok
+test a_fact_is_carried_between_two_dependent_records ... ok
+test a_fact_of_another_search_stops_nothing ... ok
+test a_fact_that_is_not_read_into_parts_serves_whole ... ok
+test a_failed_early_try_leaves_nothing_behind ... ok
+test a_false_goal_is_refuted_at_values_that_the_kernel_has_checked ... ok
+test a_family_of_records_is_found_by_its_fields ... ok
+test a_family_over_a_sort_of_a_block_is_judged_without_the_other_sorts_constants ... ok
+test a_family_that_is_solved_in_part_keeps_its_binder_beside_lets ... ok
+test a_field_moves_along_a_function_by_cases ... ok
+test a_field_that_is_only_named_is_proved ... ok
+test a_form_names_a_let_that_holds_a_proof ... ok
+test a_former_short_of_arguments_tells_a_lemmas_levels ... ok
+test a_found_family_is_its_variable_in_an_equation ... ok
+test a_function_in_a_lemmas_call_is_matched_at_a_variable ... ok
+test a_function_over_a_nested_type_is_written_as_its_call ... ok
+test a_function_that_matches_two_deep_computes_under_equations ... ok
+test a_goal_of_many_arrows_takes_little_memory ... ok
+test a_goal_with_no_well_typed_line_is_refused_in_grinds_words ... ok
+test a_hypothesis_at_a_field_with_arguments_is_the_written_call ... ok
+test a_hypothesis_is_taken_where_a_call_has_the_value_that_it_asks_for ... ok
+test a_hypothesis_is_taken_where_no_term_shows_its_variables ... ok
+test a_key_fits_two_writings_of_one_type ... ok
+test a_key_is_computed_at_a_variable_of_its_own_type ... ok
+test a_key_of_65_places_fits_rightly ... ok
+test a_key_that_holds_suc_stays_within_the_matches ... ok
+test a_key_that_shares_a_part_takes_little_memory ... ok
+test a_lambda_in_a_key_has_the_type_of_its_place ... ok
+test a_large_record_is_left_shut ... ok
+test a_large_repeated_part_of_a_key_is_cheap ... ok
+test a_large_repeated_part_with_many_variables_is_cheap ... ok
+test a_last_attempt_goes_other_ways ... ok
+test a_last_course_leaves_functions_long ... ok
+test a_last_course_leaves_out_deep_instances ... ok
+test a_last_course_reads_on_what_waits_far_down ... ok
+test a_last_course_reads_what_is_stuck_on_a_coercion ... ok
+test a_last_course_stops_deep_tries_at_any_goal ... ok
+test a_last_course_types_the_functions_of_a_call ... ok
+test a_last_field_with_a_long_type_stands_in_place ... ok
+test a_last_try_is_bounded ... ok
+test a_later_argument_moves_along_the_path_of_an_earlier_one ... ok
+test a_later_attempt_follows_a_stated_type_and_enters_binders_first ... ok
+test a_later_attempt_sees_a_recursion_through_its_table ... ok
+test a_later_attempt_takes_values_of_premises_and_equal_functions ... ok
+test a_law_that_regroups_is_followed_along_a_chain ... ok
+test a_lemma_gives_a_pair_at_a_call_that_has_computed ... ok
+test a_lemma_gives_a_pair_however_the_two_are_written ... ok
+test a_lemma_has_more_keys_before_a_refusal ... ok
+test a_lemma_is_not_taken_at_terms_of_another_type ... ok
+test a_lemma_of_many_variables_is_taken ... ok
+test a_lemma_on_a_long_table_is_taken_by_its_call ... ok
+test a_lemmas_levels_are_those_of_the_call_that_it_fits ... ok
+test a_lemmas_levels_are_those_that_its_arguments_types_show ... ok
+test a_let_does_not_tell_the_rest_of_a_family ... ok
+test a_level_that_is_named_in_joins_alone_is_tried ... ok
+test a_listed_constant_may_have_a_level_with_a_bound ... ok
+test a_listed_hypothesis_is_taken_apart_once ... ok
+test a_listed_instance_serves_where_no_term_fits_a_key ... ok
+test a_listed_lemmas_instance_argument_is_looked_up ... ok
+test a_listed_pair_is_read_past_a_refused_call ... ok
+test a_listed_recursive_call_serves_a_side_condition_of_rw ... ok
+test a_literal_is_not_taken_apart ... ok
+test a_long_list_beside_the_goal_leaves_it_its_splits ... ok
+test a_long_match_at_an_atom_leaves_grind_its_turn ... ok
+test a_long_row_of_shared_tests_stays_cheap_for_the_kernel ... ok
+test a_long_term_is_shown_computed ... ok
+test a_long_term_of_a_call_in_a_form_is_not_computed ... ok
+test a_long_type_is_not_written_for_an_unused_name ... ok
+test a_long_value_that_the_proof_only_names_is_not_computed ... ok
+test a_look_for_further_means_leaves_the_look_with_proofs ... ok
+test a_match_counts_by_the_length_of_its_binding ... ok
+test a_match_on_another_sort_is_not_written_as_the_call ... ok
+test a_name_for_a_fields_type_is_not_written_with_its_long_arguments ... ok
+test a_named_proposition_bars_no_guess ... ok
+test a_nested_row_keeps_the_refusal_of_a_call_in_a_listed_term ... ok
+test a_note_tells_that_the_term_is_of_its_course_as_grind_qf ... ok
+test a_number_is_taken_at_a_successor_or_solved_for ... ok
+test a_number_meets_an_element_that_was_not_opened ... ok
+test a_number_or_a_stuck_term_far_down_in_a_literal_is_read ... ok
+test a_number_that_it_gives_is_told ... ok
+test a_pair_that_asks_for_a_value_is_a_premise_like_another ... ok
+test a_path_between_types_lends_no_record_to_the_check_of_values ... ok
+test a_power_is_not_left_out_for_the_limit_of_the_run ... ok
+test a_power_that_is_too_dear_is_not_computed ... ok
+test a_premise_that_failed_follows_once_its_fact_comes ... ok
+test a_premise_that_is_the_goal_is_not_tried_at_last ... ok
+test a_premise_that_was_proved_serves_again ... ok
+test a_premise_tried_in_vain_leaves_terms_for_the_goal ... ok
+test a_private_field_is_neither_written_nor_opened ... ok
+test a_private_field_is_told ... ok
+test a_private_field_stays_shut_for_each_call ... ok
+test a_private_proof_is_not_joined ... ok
+test a_probe_does_not_search_long_without_what_the_proof_used ... ok
+test a_probe_of_grind_offers_the_call_of_grind_qf ... ok
+test a_proof_at_a_field_that_computes_away_is_a_premise ... ok
+test a_proof_names_no_unknown ... ok
+test a_proof_that_does_not_check_is_refused_in_grinds_words ... ok
+test a_quotient_by_an_unknown_follows_its_order ... ok
+test a_record_above_type_0_waits_unless_it_is_only_lifted_there ... ok
+test a_record_at_hand_goes_before_one_that_is_built ... ok
+test a_record_literal_under_a_constructor_keeps_its_own_type ... ok
+test a_record_moves_under_a_type_that_names_its_fields ... ok
+test a_record_of_all_fields_at_another_type_is_another_term ... ok
+test a_record_of_all_fields_inside_a_value_is_another_term ... ok
+test a_record_of_named_fields_still_comes_whole ... ok
+test a_record_that_code_names_counts_last_in_a_later_attempt ... ok
+test a_record_that_waits_under_two_calls_has_the_type_of_its_place ... ok
+test a_record_with_a_private_field_is_a_key ... ok
+test a_recursion_on_data_is_unrolled_once_before_a_refusal ... ok
+test a_recursive_call_counts_in_a_call_that_is_passed_over ... ok
+test a_refusal_at_a_last_trys_ceiling_leaves_a_file ... ok
+test a_refusal_gives_the_goals_own_terms_first_and_counts_long_ones ... ok
+test a_refusal_names_the_call_and_not_its_eliminator ... ok
+test a_refusal_names_the_count_that_cut_the_search ... ok
+test a_refusal_names_the_hypotheses_that_had_no_instance ... ok
+test a_refusal_names_the_limit_that_cut_its_reading ... ok
+test a_refusal_names_the_listed_lemmas_that_it_did_not_use ... ok
+test a_refusal_tells_of_hypotheses_that_are_bound_as_blanks ... ok
+test a_refusal_tells_why_lemmas_were_left_out ... ok
+test a_refuted_choice_is_passed_over_beside_a_cut ... ok
+test a_relation_is_used_by_its_constructors ... ok
+test a_row_is_made_at_the_computed_goal ... ok
+test a_row_of_new_numerals_waits_for_the_splits ... ok
+test a_row_tells_which_call_gave_up ... ok
+test a_row_that_has_waited_goes_past_a_form_as_its_written_twin ... ok
+test a_search_by_name_that_fails_leaves_the_first_attempt_its_steps ... ok
+test a_search_full_of_cases_is_made_again_with_all_its_steps ... ok
+test a_search_that_is_cut_short_is_followed_by_the_one_that_proves ... ok
+test a_search_that_nests_too_deep_says_so ... ok
+test a_search_that_ran_out_of_splits_is_made_again_with_the_needed_ones_first ... ok
+test a_second_let_of_a_hole_leaves_a_sketch ... ok
+test a_shared_record_has_the_type_of_its_places ... ok
+test a_short_name_for_a_long_type_is_written_as_the_name ... ok
+test a_shut_definition_gets_a_trial_run ... ok
+test a_sort_of_a_mutual_declaration_is_split_on ... ok
+test a_split_that_does_not_branch_goes_first ... ok
+test a_statement_is_read_as_it_computes ... ok
+test a_statement_that_is_too_deep_is_told ... ok
+test a_step_that_changes_type_keeps_the_near_proof ... ok
+test a_sum_counts_as_a_factor ... ok
+test a_table_of_tests_is_checked_row_by_row ... ok
+test a_term_is_not_compared_if_a_part_differs ... ok
+test a_term_is_not_written_as_a_call_at_other_types ... ok
+test a_term_keeps_the_call_that_it_was_inside_another ... ok
+test a_test_says_what_the_order_is ... ok
+test a_third_look_that_is_broken_off_costs_its_own_steps_alone ... ok
+test a_truncation_chooses_no_side_and_no_function ... ok
+test a_truncation_gives_no_data_and_its_values_are_checked ... ok
+test a_truncation_gives_one_value_wherever_the_call_stands ... ok
+test a_truncation_is_opened_where_a_proposition_is_proved ... ok
+test a_try_is_not_left_out_for_the_limit_of_the_run ... ok
+test a_try_that_is_read_without_end_is_given_up ... ok
+test a_typed_lambda_tells_a_lemmas_levels ... ok
+test a_value_at_two_types_is_led_by_its_parts ... ok
+test a_value_at_two_types_moves_at_each_by_its_own_way ... ok
+test a_value_is_chosen_from_a_short_list_wherever_the_call_stands ... ok
+test a_value_is_put_in_at_the_type_where_it_is_used ... ok
+test a_value_is_read_off_what_an_equation_joins ... ok
+test a_value_that_a_premise_asks_for_is_solved_for ... ok
+test a_value_that_others_read_turns_on_no_small_count ... ok
+test a_value_that_stands_at_two_types_joins_no_terms_of_them ... ok
+test a_value_turns_neither_on_the_place_nor_on_a_long_computation ... ok
+test a_variable_that_an_application_drops_is_not_hidden ... ok
+test a_wide_record_is_bound_once ... ok
+test a_witness_is_found_in_a_nested_type ... ok
+test a_written_path_is_a_proof_at_two_types ... ok
+test a_written_path_is_not_taken_at_another_type ... ok
+test an_argument_solved_in_part_does_not_take_a_let_for_its_binder ... ok
+test an_early_try_that_runs_on_is_broken_off ... ok
+test an_entry_makes_all_its_attempts_before_the_next ... ok
+test an_entry_stands_at_the_instance_that_is_looked_up ... ok
+test an_idle_bound_on_a_factor_does_not_lose_a_remainder ... ok
+test an_instance_is_looked_up_at_a_constant_family ... ok
+test an_invariant_is_carried_along_calls_by_its_name ... ok
+test an_older_term_has_its_turn_to_be_split ... ok
+test arguments_that_the_equations_make_equal_are_joined ... ok
+test at_a_sum_with_a_side_of_data_it_says_to_write_the_side ... ok
+test at_a_value_it_names_the_call_on_facts_alone ... ok
+test at_an_order_a_side_condition_is_sought_beside_an_open_let ... ok
+test at_an_order_first_of_goes_on_beside_a_blank_of_the_list ... ok
+test cc_ends_soon_beside_a_long_recursion ... ok
+test cc_follows_a_block_of_five_binds ... ok
+test cc_in_a_row_goes_through_a_block_of_binds ... ok
+test cc_joins_a_moved_record_with_itself ... ok
+test code_at_other_levels_is_not_joined ... ok
+test code_far_down_is_read ... ok
+test codes_are_read_over_a_common_code ... ok
+test codes_that_differ_in_their_levels_are_kept_apart ... ok
+test connectives_are_taken_apart ... ok
+test constructors_of_an_indexed_type_are_injective_and_apart ... ok
+test each_tactic_takes_steps ... ok
+test equations_and_numbers_share_what_they_find ... ok
+test facts_about_a_hole_serve_a_call ... ok
+test far_records_are_not_opened_if_the_near_ones_prove_the_goal ... ok
+test fewer_steps_bring_the_other_counts_down ... ok
+test fewer_steps_choose_nothing ... ok
+test fields_move_with_their_record ... ok
+test first_of_goes_on_after_a_call_inside_a_listed_term ... ok
+test first_of_goes_on_after_a_refusal_under_a_bound_path ... ok
+test first_of_makes_the_next_call_where_one_is_refused ... ok
+test first_of_waits_for_a_level ... ok
+test functions_are_compared_at_a_variable ... ok
+test functions_are_compared_at_new_variables_under_three_binders ... ok
+test functions_that_are_compared_in_vain_leave_steps_for_the_next_case ... ok
+test generic_goals_are_proved_from_what_is_at_hand ... ok
+test goals_of_data_and_records_are_proved ... ok
+test goals_of_numbers_are_proved ... ok
+test grind_qf_compares_the_calls_far_from_the_goal_last ... ok
+test grind_qf_decides_from_facts_alone_past_the_counts_of_grind ... ok
+test grind_qf_finds_a_value_under_a_constructor ... ok
+test grind_qf_joins_numbers_before_it_splits_for_the_goal ... ok
+test grind_qf_meets_a_dropped_argument_by_an_element_at_hand ... ok
+test grind_qf_pays_once_for_what_it_asks_of_each_pair ... ok
+test grind_qf_reads_powers_in_the_attempt_on_exponents ... ok
+test grind_qf_splits_once_on_a_sum_that_is_stated_several_times ... ok
+test hlevel_reads_the_arguments_of_a_type_that_a_let_names ... ok
+test idle_laws_do_not_feed_the_search_or_change_a_value ... ok
+test it_ends_in_a_proof_or_in_words_of_its_own ... ok
+test it_proves_under_levels_and_dimensions ... ok
+test keys_fit_more_terms_in_a_later_attempt ... ok
+test keys_that_fit_more_terms_leave_a_later_call_its_turn ... ok
+test late_numbers_are_tried_in_the_order_met ... ok
+test listed_lemmas_are_taken_at_their_instances ... ok
+test long_powers_do_not_use_up_the_steps ... ok
+test long_values_are_compared_to_their_ends ... ok
+test many_data_types_do_no_harm ... ok
+test many_data_types_do_no_harm_over_the_cache ... ok
+test many_lifted_records_of_functions_cost_grind_qf_little_each ... ok
+test many_premises_over_few_facts_are_cheap ... ok
+test many_terms_get_their_instances_and_a_key_waits_for_its_equation ... ok
+test more_is_tried_where_it_would_refuse ... ok
+test more_steps_buy_larger_counts ... ok
+test more_steps_leave_room_for_the_later_searches ... ok
+test more_steps_lose_no_key_over_code ... ok
+test nested_pairs_have_one_try_with_no_fields ... ok
+test no_goal_is_said_to_fail_beside_a_hole ... ok
+test no_goal_that_holds_is_said_to_fail ... ok
+test no_instance_is_made_up ... ok
+test no_late_number_for_a_search_that_is_read_and_no_type ... ok
+test no_record_with_a_private_field_is_made_for_a_lemmas_variable ... ok
+test no_value_is_made_up_from_what_only_the_goal_names ... ok
+test numbers_are_split_on_under_a_goal_above_type_0 ... ok
+test of_two_functions_that_state_the_same_the_first_is_taken ... ok
+test one_computation_does_not_run_far_past_the_steps ... ok
+test one_more_search_reads_cases_that_were_met_too_deep ... ok
+test one_more_search_takes_an_instance_that_a_cut_off_try_refused ... ok
+test opening_many_terms_counts_even_where_it_takes_few_steps ... ok
+test other_values_take_nothing_from_a_later_search ... ok
+test products_and_sums_are_read_further_in_the_second_attempt ... ok
+test products_follow_the_order_of_their_factors ... ok
+test products_of_equal_factors_are_equal_in_any_order ... ok
+test proofs_of_a_proposition_keep_no_terms_apart ... ok
+test reify_reads_a_literal_once ... ok
+test search_asks_grind_before_the_parts ... ok
+test search_asks_grind_early_where_the_goal_is_plainly_a_proposition ... ok
+test search_asks_grind_last ... ok
+test search_follows_a_block_of_five_binds ... ok
+test search_proves_a_goal_with_a_value_at_two_types_within_few_fits ... ok
+test statements_of_other_forms_over_the_same_parts_are_two_hypotheses ... ok
+test steps_pay_for_a_power ... ok
+test terms_of_two_types_are_not_taken_for_each_other ... ok
+test the_attempt_on_exponents_ends_soon_after_its_share ... ok
+test the_attempt_on_exponents_has_the_further_means_only_if_they_were_asked_for ... ok
+test the_cases_of_a_function_are_not_counted_as_terms ... ok
+test the_cases_of_a_match_are_looked_at_only_at_plain_data ... ok
+test the_check_of_values_ends_in_words_beside_a_path_between_data_types ... ok
+test the_check_of_values_takes_nothing_from_a_later_call ... ok
+test the_check_of_values_types_what_it_computes ... ok
+test the_closed_parts_of_a_key_do_not_keep_a_hypothesis_out ... ok
+test the_course_for_functions_of_no_type_has_its_later_searches_and_counts ... ok
+test the_ends_of_slow_fields_are_computed_once ... ok
+test the_last_course_of_all_fits_a_key_to_code_that_the_call_does_not_write ... ok
+test the_last_look_computes_calls_and_steps_powers_and_levels_are_told ... ok
+test the_last_search_is_made_under_a_name_too ... ok
+test the_last_search_takes_nothing_from_a_later_call ... ok
+test the_last_tries_wait_in_a_run_that_has_turned ... ok
+test the_library_that_the_oracle_edits_is_admitted ... ok
+test the_look_at_the_sides_of_a_sum_has_a_share ... ok
+test the_part_that_is_left_is_told_computed ... ok
+test the_search_from_the_goal_outward_is_bounded ... ok
+test the_step_of_an_induction_proves_what_a_lemma_proves ... ok
+test trial_runs_spare_the_other_calls_and_grow_short ... ok
+test two_heads_at_two_levels_each_fit_by_themselves ... ok
+test two_ladders_of_tests_are_compared_without_each_combination ... ok
+test two_pairs_of_one_type_each_give_the_facts_of_their_values ... ok
+test two_writings_of_a_tuple_type_are_joined_at_once ... ok
+test under_a_probe_the_remarks_stand_in_the_goals_block ... ok
+test under_only_a_call_goes_by_its_list_alone ... ok
+test values_are_tried_as_lists_only_at_a_type_of_lists ... ok
+test values_far_down_are_opened_once_comparisons_are_dear ... ok
+test what_a_blank_or_a_dropped_argument_stands_for_is_not_made_up ... ok
+test what_a_call_read_for_a_refusal_holds_the_cached_term ... ok
+test what_a_calls_result_holds_is_taken_beside_an_equation ... ok
+test what_a_record_type_holds_tells_a_value ... ok
+test what_a_signature_states_does_not_turn_on_the_body ... ok
+test what_does_not_unfold_is_named_where_it_was_read ... ok
+test what_is_computed_is_well_typed_and_short ... ok
+test what_is_matched_or_multiplied_is_checked_first ... ok
+test what_is_shared_between_places_fits_each ... ok
+test what_it_says_where_it_does_not_prove ... ok
+test what_one_instance_brings_fits_a_key_though_it_is_empty ... ok
+test wide_records_cost_the_kernel_little_at_any_width ... ok
+test work_that_is_charged_afterward_stays_within_the_steps ... ok
+
+test result: ok. 332 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 304.31s
+
+grind: 0 failed
+=== m_types ===
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 0.64s
+     Running tests\m_types.rs (target\debug\build\antt/d625a39d5b6b2723\out\m_types-d625a39d5b6b2723.exe)
+
+running 1 test
+test clients_go_by_the_interface_alone_and_the_controls_are_refused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
+
+m_types: 0 failed
+=== omega ===
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 5.03s
+     Running tests\omega.rs (target\debug\build\antt/296291dc9f2059fb\out\omega-296291dc9f2059fb.exe)
+
+running 123 tests
+test a_blank_in_an_entry_is_looked_for ... ok
+test a_built_call_without_the_set_is_printed ... ok
+test a_call_needs_no_set ... ok
+test a_call_that_breaks_off_names_the_part ... ok
+test a_call_that_computes_to_a_number_is_not_read_back ... ok
+test a_call_waits_though_it_gave_a_unit_its_element ... ok
+test a_conclusion_may_compute_with_its_premise ... ok
+test a_count_that_is_met_among_such_records_is_told ... ok
+test a_division_by_zero_is_known ... ok
+test a_field_above_type_0_is_not_entered ... ok
+test a_field_above_type_0_takes_nothing_from_the_count ... ok
+test a_function_at_hand_serves_under_the_goals_binders ... ok
+test a_function_that_the_goal_binds_turns_nothing ... ok
+test a_goal_may_be_a_sum ... ok
+test a_goal_that_is_not_determined ... ok
+test a_goal_that_is_not_read_is_shown_as_it_computes ... ok
+test a_goal_that_waits_for_a_definition_is_tried_with_it_unfolded ... ok
+test a_goal_with_parts_is_proved_part_by_part ... ok
+test a_hosts_term_has_the_set_by_a_line_or_a_stated_import ... ok
+test a_large_term_is_read_as_a_small_one_is ... ok
+test a_later_field_may_mention_an_earlier_proof ... ok
+test a_lemma_is_read_late_at_an_atom ... ok
+test a_lemma_is_taken_at_the_argument_that_a_clause_gave_back ... ok
+test a_librarys_own_numbers_are_read_through_its_lemmas ... ok
+test a_line_is_advised_only_where_it_can_serve ... ok
+test a_listed_constructor_serves_as_a_rule ... ok
+test a_listed_implication_is_a_rule ... ok
+test a_listed_record_behind_a_seal ... ok
+test a_long_atom_is_cut_in_a_counterexample ... ok
+test a_long_atom_is_shown_computed ... ok
+test a_long_goal_that_is_not_read_is_shown_computed ... ok
+test a_long_value_is_left_out_of_a_counterexample ... ok
+test a_mismatch_at_a_fact_about_numbers_names_omega ... ok
+test a_monomial_is_not_compared_anew_at_each_reading ... ok
+test a_newcomers_refusal_names_a_cure_that_is_admitted ... ok
+test a_part_that_is_absurd_at_whole_numbers_is_found ... ok
+test a_part_that_is_not_read_is_named ... ok
+test a_path_over_a_line_of_types_is_no_equation_of_numbers ... ok
+test a_power_and_a_predecessor_are_read_however_they_are_spelled ... ok
+test a_premise_is_checked_once ... ok
+test a_private_field_is_not_read ... ok
+test a_record_of_facts_is_entered_in_any_universe ... ok
+test a_record_of_facts_is_entered_in_its_turn ... ok
+test a_record_that_only_wraps_is_not_counted ... ok
+test a_record_with_no_field_is_not_counted ... ok
+test a_recursive_field_beside_a_face_is_passed_over ... ok
+test a_refusal_names_an_entry_that_leaves_fields_open ... ok
+test a_refusal_points_at_an_equation_with_a_flag ... ok
+test a_rule_is_read_late_and_holes_are_terms ... ok
+test a_seal_that_stops_the_walk_is_named ... ok
+test a_second_fit_by_eta_comes_last ... ok
+test a_shut_goal_gets_a_trial_run ... ok
+test a_sum_is_known_by_its_shape ... ok
+test a_sum_is_taken_apart_and_each_case_must_give_the_goal ... ok
+test a_sum_that_gives_nothing_takes_no_room ... ok
+test a_term_that_shares_its_parts_is_not_read_as_a_tree ... ok
+test a_tree_that_is_too_large_is_not_walked ... ok
+test a_variable_may_show_under_a_coercion_alone ... ok
+test an_absurd_part_is_found_behind_many ... ok
+test an_atom_that_is_long_inside_costs_no_more_than_a_variable ... ok
+test an_atoms_argument_is_not_computed ... ok
+test an_atoms_head_form_is_not_computed_anew_at_each_reading ... ok
+test an_empty_group_and_binders_side_by_side ... ok
+test an_entry_that_is_not_read_does_not_hide_the_reason ... ok
+test an_entry_that_is_not_read_stops_no_proof_that_does_without_it ... ok
+test an_entrys_levels_are_found_for_each_instance ... ok
+test an_if_is_named_as_not_split ... ok
+test an_implication_serves_at_each_atom_and_a_closed_goal_is_shown ... ok
+test an_instance_argument_is_looked_up ... ok
+test an_instance_is_a_premise_in_its_place ... ok
+test an_operation_that_is_only_mentioned_is_not_advised_on ... ok
+test atoms_that_are_operations_cost_the_kernel_little ... ok
+test atoms_that_convert_are_one_atom ... ok
+test atoms_that_differ_in_a_literal_are_not_compared ... ok
+test calls_are_shown_under_rw ... ok
+test cc_concludes_nothing_of_a_private_field ... ok
+test cc_names_two_numerals_that_it_could_not_tell_apart ... ok
+test cc_reads_a_numeral_as_a_successor ... ok
+test chains_hard_cases_and_idle_long_numerals ... ok
+test each_refusal_says_why ... ok
+test every_rule_that_fits_is_applied ... ok
+test functions_at_hand_are_taken_as_lemmas ... ok
+test functions_at_hand_leave_the_listed_lemmas_their_bounds ... ok
+test grind_proves_what_the_refusal_names_it_for ... ok
+test instances_that_were_left_out_get_a_turn ... ok
+test it_decides_for_whole_numbers ... ok
+test lemmas_at_an_atom_come_to_an_end ... ok
+test long_numbers_are_read_and_multiplied ... ok
+test many_quotients_and_remainders ... ok
+test matching_the_functions_at_hand_stops_at_their_share ... ok
+test no_rule_turns_an_inner_sum ... ok
+test of_a_product_nothing_is_known_but_what_it_multiplies_out_to ... ok
+test of_many_atoms_those_that_are_not_zero_are_shown ... ok
+test parts_in_any_number_and_at_any_depth ... ok
+test parts_without_number_are_given_up ... ok
+test past_its_counts_it_goes_by_steps ... ok
+test records_with_no_name_are_counted_apart ... ok
+test refusals_as_data ... ok
+test rules_at_the_parts_of_a_goal ... ok
+test rules_at_their_edges ... ok
+test search_does_not_try_again_after_grind ... ok
+test splits_are_made_as_needed ... ok
+test sums_are_split_as_they_are_needed ... ok
+test the_attempt_with_the_products_multiplied_out_stops_in_words ... ok
+test the_hypotheses_in_reach_are_read ... ok
+test the_part_that_fails_is_named ... ok
+test the_parts_of_a_goal_do_not_pay_for_the_lemmas ... ok
+test the_parts_of_a_goal_go_on_while_the_call_has_steps ... ok
+test the_parts_that_were_not_tried_are_counted ... ok
+test the_sides_of_nested_sums_are_not_checked_at_each_split ... ok
+test the_walk_breaks_off_after_its_steps ... ok
+test the_walks_bound_is_told ... ok
+test the_ways_on_at_the_native_integers_pass ... ok
+test two_proofs_of_one_bound_are_told_apart ... ok
+test two_refusals_name_their_bounds ... ok
+test values_beside_an_untied_atom_are_told_so ... ok
+test what_each_refusal_says ... ok
+test what_is_apart_from_the_goal_is_counted_and_not_shown ... ok
+test what_is_bound_to_an_unknown_is_passed_over ... ok
+test what_is_in_reach_is_not_read_back_where_nothing_is_open ... ok
+test what_is_no_rule_is_refused ... ok
+test what_the_goal_does_not_need_stops_nothing ... ok
+test what_was_left_out_does_not_count_as_read ... ok
+
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.49s
+
+omega: 0 failed
+=== search_omega ===
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 1.36s
+     Running tests\search_omega.rs (target\debug\build\antt/28f412684a2cdf09\out\search_omega-28f412684a2cdf09.exe)
+
+running 24 tests
+test a_bundle_that_unfolds_is_read_under_binders ... ok
+test a_field_of_a_value_that_shares_costs_little ... ok
+test a_function_field_gives_its_argument_after_fields_were_left ... ok
+test a_goal_of_arithmetic_is_proved_where_the_list_holds_the_kit ... ok
+test a_goal_that_omega_does_not_read_is_not_read_back ... ok
+test a_goal_that_prints_long_takes_about_as_long_to_prove ... ok
+test a_look_at_a_fact_that_computes_at_length_is_broken_off ... ok
+test a_proof_with_a_private_field_is_not_offered ... ok
+test a_read_back_stops_at_the_share ... ok
+test a_record_that_holds_no_type_is_entered_whatever_its_universe ... ok
+test a_record_value_fits_a_variable_by_its_fields ... ok
+test a_refusal_gives_omegas_own_words ... ok
+test a_search_goes_on_without_an_omega_that_computes_too_long ... ok
+test a_verdict_does_not_turn_on_which_nodes_are_shared ... ok
+test an_attempt_that_takes_long_is_given_up_and_the_searches_go_on ... ok
+test in_a_signature_the_proof_is_told ... ok
+test it_has_the_hypotheses_their_fields_and_the_listed_statements ... ok
+test many_splits_at_the_goal_and_at_a_part ... ok
+test of_a_part_that_is_not_proved_omegas_own_words_are_told ... ok
+test omega_is_asked_at_each_part_of_a_goal_that_is_a_pair_or_a_record ... ok
+test one_more_is_told_from_a_successor ... ok
+test what_omega_came_to_is_data ... ok
+test what_the_search_proves_it_still_proves ... ok
+test without_the_kit_nothing_is_tried_and_nothing_is_said ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.90s
+
+search_omega: 0 failed

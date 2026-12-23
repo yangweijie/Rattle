@@ -1,0 +1,291 @@
+crates\antt-appendvec\src\reserve.rs:134:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:135:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:136:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:137:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:138:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+warning: constant `THERE` is never used
+  --> crates\antt-values\src\raw.rs:63:15
+   |
+63 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> crates\antt-values\src\raw.rs:65:15
+   |
+65 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+  --> crates\antt-values\src\raw.rs:83:13
+   |
+83 |         pub dwOemId: u32,
+   |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+  --> crates\antt-values\src\raw.rs:84:13
+   |
+84 |         pub dwPageSize: u32,
+   |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:85:13
+   |
+85 |         pub lpMinimumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:86:13
+   |
+86 |         pub lpMaximumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+  --> crates\antt-values\src\raw.rs:87:13
+   |
+87 |         pub dwActiveProcessorMask: usize,
+   |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+  --> crates\antt-values\src\raw.rs:88:13
+   |
+88 |         pub dwNumberOfProcessors: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+  --> crates\antt-values\src\raw.rs:89:13
+   |
+89 |         pub dwProcessorType: u32,
+   |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+  --> crates\antt-values\src\raw.rs:90:13
+   |
+90 |         pub dwAllocationGranularity: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+  --> crates\antt-values\src\raw.rs:91:13
+   |
+91 |         pub dwProcessorLevel: u16,
+   |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+  --> crates\antt-values\src\raw.rs:92:13
+   |
+92 |         pub dwProcessorRevision: u16,
+   |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:121:13
+    |
+121 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+crates\antt-elab\src\artifact.rs:425:7: warning: constant `SOURCE_STAMP_CRATES` is never used
+warning: `antt-elab` (lib test) generated 1 warning
+    Finished `test` profile [optimized] target(s) in 0.09s
+     Running unittests src\lib.rs (target\debug\build\antt-elab/6bd3528a714054b8\out\antt_elab-6bd3528a714054b8.exe)
+
+running 116 tests
+test tests::ide::a_binder_shows_the_type_that_its_scope_determines ... ok
+test tests::ide::a_call_in_a_hole_gives_the_signature_of_its_function ... ok
+test tests::ide::a_chosen_stretch_has_the_type_of_its_term ... ok
+test tests::ide::a_clean_file_has_no_syntax_diagnostics_and_is_claimed ... ok
+test tests::ide::a_closed_operator_is_a_pair_of_brackets ... ok
+test tests::ide::a_constructor_in_a_printed_type_leads_to_the_one_that_was_meant ... ok
+test tests::ide::a_diagnostic_carries_the_places_its_message_speaks_of ... ok
+test tests::ide::a_do_block_keeps_its_statements_apart_on_one_line ... ok
+test tests::ide::a_document_nested_deeper_than_the_stack_is_a_diagnostic_not_a_dead_server ... ok
+test tests::ide::a_file_that_is_no_module_is_one_diagnostic_and_keeps_its_tokens ... ok
+test tests::ide::a_full_arena_in_an_editor_analysis_says_what_to_do ... ok
+test tests::ide::a_full_arena_while_an_import_s_cache_file_loads_stops_the_analysis_with_one_diagnostic ... antt: loading p.M19's checked artifact C:\Users\ASUS\AppData\Local\Temp\antt-ide-arena-import-12736\cache\p.M19.oantt met a limit of this run, which ends it. The file is left as it is. If a check without the cache passes under the same limits, something in the cache directory is at fault, not necessarily this file: empty C:\Users\ASUS\AppData\Local\Temp\antt-ide-arena-import-12736\cache
+ok
+test tests::ide::a_glob_joins_a_leaf_of_the_same_thing_alone ... ok
+test tests::ide::a_glob_says_which_leaves_it_joins ... ok
+test tests::ide::a_glob_that_brings_nothing_says_so_and_one_that_is_refused_says_nothing ... ok
+test tests::ide::a_goals_variable_leads_to_its_binder ... ok
+test tests::ide::a_held_session_answers_as_a_new_one ... ok
+test tests::ide::a_held_session_takes_a_set ... ok
+test tests::ide::a_hole_is_filled_with_what_decides_it_or_with_what_a_search_finds ... ok
+test tests::ide::a_hole_is_refined ... ok
+test tests::ide::a_hole_is_split_into_cases ... ok
+test tests::ide::a_hole_is_told_the_parts_that_a_host_wants ... ok
+test tests::ide::a_host_says_which_module_a_text_is_and_no_project_file_is_asked ... ok
+test tests::ide::a_hover_in_a_clause_shows_what_the_text_writes ... ok
+test tests::ide::a_hover_knows_the_record_of_a_functions_result ... ok
+test tests::ide::a_hover_names_a_binder_in_marks_as_a_goal_does ... ok
+test tests::ide::a_hover_names_a_let ... ok
+test tests::ide::a_hover_names_a_let_whose_value_came_through_a_blank ... ok
+test tests::ide::a_hover_names_a_term_that_is_a_lets_definition ... ok
+test tests::ide::a_hover_names_the_lets_that_a_goal_would_name ... ok
+test tests::ide::a_hover_over_a_call_of_a_where_function_draws_no_diagnostic ... ok
+test tests::ide::a_hover_shows_a_closed_number_in_digits ... ok
+test tests::ide::a_hover_shows_a_fields_implicit_arguments_as_a_goal_does ... ok
+test tests::ide::a_hover_shows_a_value_for_the_record_of_its_projections ... ok
+test tests::ide::a_hover_shows_what_its_declaration_goes_on_to_solve ... ok
+test tests::ide::a_label_of_a_record_term_leads_to_its_field ... ok
+test tests::ide::a_limit_met_while_hover_types_are_filled_in_ends_the_recording_alone ... ok
+test tests::ide::a_long_type_binds_its_shared_parts_once ... ok
+test tests::ide::a_long_type_is_cut_for_a_display_and_whole_for_a_program ... ok
+test tests::ide::a_name_that_heads_an_application_shows_its_type_at_that_use ... ok
+test tests::ide::a_nested_action_has_the_type_of_what_it_gave ... ok
+test tests::ide::a_printed_type_places_a_prelude_name_in_the_prelude ... ok
+test tests::ide::a_printed_type_says_where_its_names_are_bound ... ok
+test tests::ide::a_projection_leads_to_its_field ... ok
+test tests::ide::a_quoted_text_keeps_its_blanks_on_one_line ... ok
+test tests::ide::a_reading_that_is_cut_is_still_shown_once ... ok
+test tests::ide::a_recording_run_that_stops_gives_its_room_back ... ok
+test tests::ide::a_refused_recursion_keeps_its_types_beside_a_large_call ... ok
+test tests::ide::a_sealed_definition_in_a_printed_type_leads_to_its_declaration ... ok
+test tests::ide::a_session_that_cannot_be_opened_is_one_diagnostic ... ok
+test tests::ide::a_signature_as_written_keeps_the_callers_bound ... ok
+test tests::ide::a_term_is_computed_where_it_stands ... ok
+test tests::ide::a_term_shows_its_type_in_each_case_and_branch ... ok
+test tests::ide::a_text_in_hand_is_not_kept_for_the_next_check ... ok
+test tests::ide::a_type_that_is_a_small_graph_and_a_huge_tree_is_shown_and_costs_little ... ok
+test tests::ide::a_type_whose_graph_is_too_large_costs_its_own_hover_alone ... ok
+test tests::ide::a_value_that_is_no_record_has_no_fields_listed ... ok
+test tests::ide::an_analysis_loads_by_need_and_reads_the_text_in_hand ... ok
+test tests::ide::an_analysis_names_the_imported_files_that_have_changed_on_disk ... ok
+test tests::ide::an_analysis_names_the_project_file_that_has_changed ... ok
+test tests::ide::an_analysis_near_an_edit_says_where_it_answers ... ok
+test tests::ide::an_analysis_of_a_file_that_no_mod_line_names_sees_the_line_come ... ok
+test tests::ide::an_analysis_sees_a_file_come_or_go_while_it_runs ... ok
+test tests::ide::an_analysis_sees_the_file_of_a_module_come_or_go ... ok
+test tests::ide::an_import_that_is_not_admitted_is_a_diagnostic_of_its_own_kind ... ok
+test tests::ide::an_overloaded_constructor_offers_every_candidate ... ok
+test tests::ide::an_unused_leaf_is_a_warning ... ok
+test tests::ide::at_a_globs_token_an_analysis_says_what_the_glob_brings ... ok
+test tests::ide::definition_from_every_part_of_a_mixfix_application ... ok
+test tests::ide::elaborated_types_and_goals ... ok
+test tests::ide::format_is_the_formatter ... ok
+test tests::ide::hover_at_a_binder_shows_its_type ... ok
+test tests::ide::hover_at_a_refused_name_shows_its_type_at_that_use ... ok
+test tests::ide::hover_information_is_linear_in_the_nesting ... ok
+test tests::ide::hover_over_a_tactic_with_no_list_shows_its_account ... ok
+test tests::ide::hover_shows_the_signature_as_written ... ok
+test tests::ide::implicit_arguments_are_shown_on_demand ... ok
+test tests::ide::imports_resolve_across_files_in_the_editor ... ok
+test tests::ide::live_names_agree_with_a_fresh_replay_everywhere ... ignored, a minute or more: devloop.sh runs it without --landing
+test tests::ide::names_are_offered_nearest_first ... ok
+test tests::ide::nary_extension_types_in_the_editor ... ok
+test tests::ide::past_holes_the_users_of_a_hole_have_goals ... ok
+test tests::ide::prelude_names_resolve_in_the_editor ... ok
+test tests::ide::recording_the_info_tree_never_changes_a_verdict ... ok
+test tests::ide::scope_errors_are_diagnostics_and_the_rest_keeps_its_color ... ok
+test tests::ide::the_alias_of_a_module_leads_to_the_module ... ok
+test tests::ide::the_comparisons_that_wait_for_a_hole_are_listed_at_their_places ... ok
+test tests::ide::the_editor_shows_the_same_of_imports_loaded_from_the_cache ... ok
+test tests::ide::the_editor_writes_the_cache_files_a_check_writes_for_imports ... ok
+test tests::ide::the_fields_of_a_projection_whose_type_computes_are_listed_at_a_hole ... ok
+test tests::ide::the_fields_of_a_variable_are_listed_outside_a_hole ... ok
+test tests::ide::the_heads_behind_a_declaration_are_bounded ... ok
+test tests::ide::the_hover_at_a_hole_says_what_unfolds ... ok
+test tests::ide::the_hover_at_a_hole_shows_each_branchs_goal_under_its_own_lines ... ok
+test tests::ide::the_mark_instance_is_a_keyword_and_the_name_is_not ... ok
+test tests::ide::the_mark_pattern_is_a_keyword_and_the_name_is_not ... ok
+test tests::ide::the_members_of_a_module_a_type_or_a_value_are_listed ... ok
+test tests::ide::the_members_of_a_set_that_is_not_taken_are_found_over_a_cache ... ok
+test tests::ide::the_members_of_an_item_that_is_not_used_yet_are_listed_over_a_cache ... ok
+test tests::ide::the_name_of_a_set_of_lemmas_is_no_definition ... ok
+test tests::ide::the_name_on_a_mod_line_is_a_modules_name_and_leads_to_the_childs_file ... ok
+test tests::ide::the_name_on_a_mod_line_leads_to_a_plug_ins_child_where_the_plug_in_says ... ok
+test tests::ide::the_names_in_the_type_of_an_item_that_is_not_used_yet_are_found_over_a_cache ... ok
+test tests::ide::the_names_in_what_is_shown_lead_to_their_sites ... ok
+test tests::ide::the_unnamed_binders_of_a_type_filled_in_as_a_graph_are_found_in_the_graph ... ok
+test tests::ide::tokens_are_colored_by_resolution ... ok
+test tests::ide::types_are_recorded_within_a_stretch_and_the_rest_is_reused ... ok
+test tests::ide::unsupported_groups_enter_their_names_with_their_kinds ... ok
+test tests::ide::what_a_check_cannot_judge_or_leaves_open_is_not_given ... ok
+test tests::ide::what_a_glob_brings_is_told_alike_over_the_cache ... ok
+test tests::ide::what_a_glob_brings_says_whether_it_comes_unfoldable ... ok
+test tests::ide::what_a_reader_of_proofs_is_shown ... ok
+test tests::ide::what_does_not_parse_is_put_aside ... ok
+test tests::ide::what_the_file_names_itself_is_not_among_what_a_glob_brings ... ok
+test tests::ide::where_a_projection_leads_is_recorded_though_the_types_did_not_fit ... ok
+test tests::ide::whole_types_share_one_room ... ok
+
+test result: ok. 115 passed; 0 failed; 1 ignored; 0 measured; 6260 filtered out; finished in 139.19s
+

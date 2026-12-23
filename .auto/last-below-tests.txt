@@ -1,0 +1,227 @@
+crates\antt-appendvec\src\reserve.rs:134:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:135:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:136:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:137:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:138:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+warning: constant `THERE` is never used
+  --> crates\antt-values\src\raw.rs:63:15
+   |
+63 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> crates\antt-values\src\raw.rs:65:15
+   |
+65 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+  --> crates\antt-values\src\raw.rs:83:13
+   |
+83 |         pub dwOemId: u32,
+   |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+  --> crates\antt-values\src\raw.rs:84:13
+   |
+84 |         pub dwPageSize: u32,
+   |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:85:13
+   |
+85 |         pub lpMinimumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:86:13
+   |
+86 |         pub lpMaximumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+  --> crates\antt-values\src\raw.rs:87:13
+   |
+87 |         pub dwActiveProcessorMask: usize,
+   |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+  --> crates\antt-values\src\raw.rs:88:13
+   |
+88 |         pub dwNumberOfProcessors: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+  --> crates\antt-values\src\raw.rs:89:13
+   |
+89 |         pub dwProcessorType: u32,
+   |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+  --> crates\antt-values\src\raw.rs:90:13
+   |
+90 |         pub dwAllocationGranularity: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+  --> crates\antt-values\src\raw.rs:91:13
+   |
+91 |         pub dwProcessorLevel: u16,
+   |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+  --> crates\antt-values\src\raw.rs:92:13
+   |
+92 |         pub dwProcessorRevision: u16,
+   |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:121:13
+    |
+121 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt-elab v0.0.0 (C:\git\c\Rattle\antt\crates\antt-elab)
+warning: constant `SOURCE_STAMP_CRATES` is never used
+   --> crates\antt-elab\src\artifact.rs:425:7
+    |
+425 | const SOURCE_STAMP_CRATES: &str = env!("ANTT_SOURCE_STAMP_CRATES");
+    |       ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W dead-code`
+
+warning: `antt-elab` (lib test) generated 1 warning
+    Finished `test` profile [optimized] target(s) in 3m 03s
+     Running unittests src\lib.rs (target\debug\build\antt-elab/6bd3528a714054b8\out\antt_elab-6bd3528a714054b8.exe)
+
+running 41 tests
+test tests::below::a_bad_file_below_is_hidden_by_a_marker_in_the_caches_own_directory ... ok
+test tests::below::a_checked_file_in_part_is_not_taken_from_below ... ok
+test tests::below::a_damaged_file_below_that_is_fetched_ahead_is_not_taken ... ok
+test tests::below::a_directory_below_that_does_not_lie_apart_from_the_cache_is_refused ... ok
+test tests::below::a_directory_that_may_hold_prim_lends_the_built_in_modules ... ok
+test tests::below::a_file_below_is_taken_where_it_lies_and_nothing_is_written ... ok
+test tests::below::a_file_below_that_still_holds_is_taken_where_it_lies ... ok
+test tests::below::a_file_below_that_was_made_under_a_larger_step_limit_is_passed_over ... ok
+test tests::below::a_foreign_file_below_is_not_believed ... ok
+test tests::below::a_module_is_taken_only_from_a_directory_that_holds_its_name ... ok
+test tests::below::a_stale_file_below_is_not_believed ... ok
+test tests::below::archive::a_file_that_changes_between_two_openings_is_not_believed ... ok
+test tests::below::archive::a_file_that_is_lacking_and_one_that_cannot_be_read ... ok
+test tests::below::archive::a_folder_of_parts_is_asked_only_for_what_it_lists ... antt: a part of module M.llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll (系统找不到指定的路径。 (os error 3)) could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::below::archive::a_root_stands_over_a_file_of_an_archive ... ok
+test tests::below::archive::an_archive_in_the_caches_own_directory_is_refused ... ok
+test tests::below::archive::an_archive_is_asked_only_for_the_parts_that_it_lists ... ok
+test tests::below::archive::equal_copies_of_a_part_are_folded ... antt: a part of module M.a (out of memory) could not be read. What this check refuses may be refused for that alone: run it again
+antt: a part of module M.a (out of memory) could not be read. What this check refuses may be refused for that alone: run it again
+ok
+test tests::below::archive::what_holds_of_a_directory_holds_of_an_archive ... ok
+test tests::below::both::a_refusal_of_a_built_group_under_the_flag_serves_a_run_without_it ... ok
+test tests::below::every_road_into_a_session_reads_below ... ok
+test tests::below::lent::a_hole_that_is_dug_beneath_a_lent_record_is_told_or_unseats_it ... ok
+test tests::below::lent::a_lent_record_is_held_to_the_order_that_it_read ... ok
+test tests::below::lent::a_lent_record_that_was_not_used_is_not_saved ... ok
+test tests::below::lent::a_panic_over_a_lent_record_leaves_an_empty_pack_of_the_flags_own ... antt: installing `on-f` of module U from its record in C:\Users\ASUS\AppData\Local\Temp\antt-below-lent-panic-true-4644\plain\records\U.decls.oantt panicked. This check only reads that file, and has left it as it is. An empty record file now stands at C:\Users\ASUS\AppData\Local\Temp\antt-below-lent-panic-true-4644\holes\records\U.decls.oantt, so the next check with this cache directory elaborates the module's declarations. Other checks that read C:\Users\ASUS\AppData\Local\Temp\antt-below-lent-panic-true-4644\plain\records\U.decls.oantt will meet the same record: remove that file
+ok
+test tests::below::lent::a_record_that_was_made_while_the_hole_stood_is_missed_or_refused_where_the_flag_matters ... ok
+test tests::below::lent::a_refused_body_that_stands_leaves_the_plain_refusal_in_its_place ... ok
+test tests::below::lent::a_run_under_the_flag_installs_what_a_run_without_it_recorded ... ok
+test tests::below::lent::a_run_without_the_flag_installs_what_a_run_under_it_recorded_beside_it ... ok
+test tests::below::lent::a_run_without_the_flag_records_nothing_that_rests_on_a_hole ... ok
+test tests::below::lent::a_set_that_reaches_a_hole_through_a_constructor_stays_under_the_flags_key ... ok
+test tests::below::lent::above_a_hole_that_is_filled_by_a_refused_term_the_rest_is_installed ... ok
+test tests::below::lent::an_empty_pack_of_the_flags_own_hides_the_pack_below ... ok
+test tests::below::lent::records_are_installed_from_an_archive_as_from_a_directory ... ok
+test tests::below::lent::runs_of_both_kinds_by_turns_say_what_runs_with_no_cache_say ... ok
+test tests::below::lent::the_record_of_a_declaration_that_has_the_name_of_the_hole_is_declined ... ok
+test tests::below::no_cache_no_reading_below_and_a_long_name_is_found ... ok
+test tests::below::of_two_files_the_first_that_is_met_is_the_modules ... ok
+test tests::below::the_place_of_a_file_that_was_read_goes_out_to_the_report_alone ... ok
+test tests::below::the_refreshed_copy_of_a_file_below_goes_into_the_caches_own_directory ... ok
+test tests::below::what_a_file_below_shows_is_read_again_for_a_later_reader ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 6335 filtered out; finished in 27.72s
+

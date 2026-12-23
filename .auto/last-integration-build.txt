@@ -1,0 +1,295 @@
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+crates\antt-export\tests\command.rs:125:9: warning: variable does not need to be mutable
+warning: `antt-export` (test "antt_export_command") generated 1 warning (run `cargo fix --test "antt_export_command" -p antt-export` to apply 1 suggestion)
+    Finished `test` profile [optimized] target(s) in 0.23s
+  Executable unittests src\lib.rs (target\debug\build\antt-export/50c980ffbbb68c38\out\antt_export-50c980ffbbb68c38.exe)
+  Executable unittests src\main.rs (target\debug\build\antt-export/468aca1f22a89ada\out\antt_export-468aca1f22a89ada.exe)
+  Executable tests\command.rs (target\debug\build\antt-export/9f6d87cfaf85185f\out\antt_export_command-9f6d87cfaf85185f.exe)
+  Executable tests\parts.rs (target\debug\build\antt-export/1a58abeeed31d69e\out\antt_export_parts-1a58abeeed31d69e.exe)
+  Executable tests\vectors.rs (target\debug\build\antt-export/14c631fd54e8d8fc\out\antt_export_vectors-14c631fd54e8d8fc.exe)
+  Executable tests\asks_the_kernel.rs (target\debug\build\antt-export/9bd7c327751f29f7\out\asks_the_kernel-9bd7c327751f29f7.exe)
+  Executable tests\digests.rs (target\debug\build\antt-export/40aadc444b68665c\out\digests-40aadc444b68665c.exe)
+  Executable tests\other_sessions.rs (target\debug\build\antt-export/d778896f3c13024b\out\other_sessions-d778896f3c13024b.exe)
+  Executable tests\reads_back.rs (target\debug\build\antt-export/2a10b08b3bc59d4c\out\reads_back-2a10b08b3bc59d4c.exe)
+--- antt-export: exit 0 ---
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 1m 58s
+  Executable unittests src\main.rs (target\debug\build\antt/00523cad2152ef18\out\antt-00523cad2152ef18.exe)
+  Executable tests\a_call_on_a_path_is_remembered.rs (target\debug\build\antt/b6b5381067232980\out\a_call_on_a_path_is_remembered-b6b5381067232980.exe)
+  Executable tests\a_calls_term_in_a_match_is_named_cost.rs (target\debug\build\antt/6d662774b7b322aa\out\a_calls_term_in_a_match_is_named_cost-6d662774b7b322aa.exe)
+  Executable tests\a_chain_of_function_types_cost.rs (target\debug\build\antt/abdb21651a45f77b\out\a_chain_of_function_types_cost-abdb21651a45f77b.exe)
+  Executable tests\a_chain_of_rules_with_blanks_is_cheap.rs (target\debug\build\antt/c63f6fd6ebf73f80\out\a_chain_of_rules_with_blanks_is_cheap-c63f6fd6ebf73f80.exe)
+  Executable tests\a_clause_by_rw_is_confirmed_by_its_arguments.rs (target\debug\build\antt/40ffce8736e5d291\out\a_clause_by_rw_is_confirmed_by_its_arguments-40ffce8736e5d291.exe)
+  Executable tests\a_clause_of_a_recursion_is_proved_by_one_look_at_each_case_cost.rs (target\debug\build\antt/9044f43167136f0d\out\a_clause_of_a_recursion_is_proved_by_one_look_at_each_case_cost-9044f43167136f0d.exe)
+  Executable tests\a_closed_call_against_a_variable_cost.rs (target\debug\build\antt/5eceaffbd06c9213\out\a_closed_call_against_a_variable_cost-5eceaffbd06c9213.exe)
+  Executable tests\a_comparison_begins_again_cost.rs (target\debug\build\antt/8799a25a7880fd9f\out\a_comparison_begins_again_cost-8799a25a7880fd9f.exe)
+  Executable tests\a_constants_arguments_are_taken_apart.rs (target\debug\build\antt/dd925ece1f23c1bb\out\a_constants_arguments_are_taken_apart-dd925ece1f23c1bb.exe)
+  Executable tests\a_constructor_of_the_same_parts_cost.rs (target\debug\build\antt/9a7eea1d056df6fe\out\a_constructor_of_the_same_parts_cost-9a7eea1d056df6fe.exe)
+  Executable tests\a_deep_candidate.rs (target\debug\build\antt/2fe997170c3eebed\out\a_deep_candidate-2fe997170c3eebed.exe)
+  Executable tests\a_literal_under_an_open_implicit_cost.rs (target\debug\build\antt/9a2655618bb16b4f\out\a_literal_under_an_open_implicit_cost-9a2655618bb16b4f.exe)
+  Executable tests\a_long_list_is_admitted.rs (target\debug\build\antt/a9973a5fc4d0623f\out\a_long_list_is_admitted-a9973a5fc4d0623f.exe)
+  Executable tests\a_long_sum_by_nested_patterns_cost.rs (target\debug\build\antt/5052037ac10e3563\out\a_long_sum_by_nested_patterns_cost-5052037ac10e3563.exe)
+  Executable tests\a_match_at_a_computed_type_names_the_call_cost.rs (target\debug\build\antt/e75af2a0778dda71\out\a_match_at_a_computed_type_names_the_call_cost-e75af2a0778dda71.exe)
+  Executable tests\a_match_at_dependent_indices_cost.rs (target\debug\build\antt/4b670ff0f42c0a20\out\a_match_at_dependent_indices_cost-4b670ff0f42c0a20.exe)
+  Executable tests\a_match_at_literal_indices_cost.rs (target\debug\build\antt/b9dc3af2a7dc7123\out\a_match_at_literal_indices_cost-b9dc3af2a7dc7123.exe)
+  Executable tests\a_match_comes_to_its_clause_in_one_layer_cost.rs (target\debug\build\antt/e3797b2970c6ca83\out\a_match_comes_to_its_clause_in_one_layer_cost-e3797b2970c6ca83.exe)
+  Executable tests\a_nest_of_calls_through_a_memo_cost.rs (target\debug\build\antt/cda56d4d17c943f1\out\a_nest_of_calls_through_a_memo_cost-cda56d4d17c943f1.exe)
+  Executable tests\a_normal_form_meets_a_shared_term_once.rs (target\debug\build\antt/6151fbd08ae301b1\out\a_normal_form_meets_a_shared_term_once-6151fbd08ae301b1.exe)
+  Executable tests\a_number_is_shown_as_it_is_read.rs (target\debug\build\antt/8b2b016468b3b50a\out\a_number_is_shown_as_it_is_read-8b2b016468b3b50a.exe)
+  Executable tests\a_one_deep_block_has_no_memo_cost.rs (target\debug\build\antt/cdcad4e5900dfb8b\out\a_one_deep_block_has_no_memo_cost-cdcad4e5900dfb8b.exe)
+  Executable tests\a_recursive_call_named_twice_cost.rs (target\debug\build\antt/7ecb8942c42c87ce\out\a_recursive_call_named_twice_cost-7ecb8942c42c87ce.exe)
+  Executable tests\a_registry_larger_than_a_set.rs (target\debug\build\antt/de03ce67673d5c2c\out\a_registry_larger_than_a_set-de03ce67673d5c2c.exe)
+  Executable tests\a_solution_does_not_go_by_the_order_of_declarations.rs (target\debug\build\antt/3bc7435039b5d219\out\a_solution_does_not_go_by_the_order_of_declarations-3bc7435039b5d219.exe)
+  Executable tests\a_solution_forgets_nothing.rs (target\debug\build\antt/e2ab1fea3160053a\out\a_solution_forgets_nothing-e2ab1fea3160053a.exe)
+  Executable tests\a_split_on_arithmetic_cost.rs (target\debug\build\antt/c757b1fd5dc95e5b\out\a_split_on_arithmetic_cost-c757b1fd5dc95e5b.exe)
+  Executable tests\a_type_is_not_checked_to_solve_a_blank_cost.rs (target\debug\build\antt/1ab13b880c30d06e\out\a_type_is_not_checked_to_solve_a_blank_cost-1ab13b880c30d06e.exe)
+  Executable tests\a_value_as_data.rs (target\debug\build\antt/c1d6fb9116e069cd\out\a_value_as_data-c1d6fb9116e069cd.exe)
+  Executable tests\a_walk_that_cannot_hold_is_refused_at_once.rs (target\debug\build\antt/b534f5e899523daf\out\a_walk_that_cannot_hold_is_refused_at_once-b534f5e899523daf.exe)
+  Executable tests\a_wrong_case_over_a_large_open_type_cost.rs (target\debug\build\antt/9cd91302e80388ed\out\a_wrong_case_over_a_large_open_type_cost-9cd91302e80388ed.exe)
+  Executable tests\a_yes_beside_an_open_blank_cost.rs (target\debug\build\antt/19db8ce95917084d\out\a_yes_beside_an_open_blank_cost-19db8ce95917084d.exe)
+  Executable tests\an_annotation_that_is_no_type.rs (target\debug\build\antt/aff74bcc4bb1c470\out\an_annotation_that_is_no_type-aff74bcc4bb1c470.exe)
+  Executable tests\an_inner_pair_is_unfolded_once.rs (target\debug\build\antt/378eeabfc586f796\out\an_inner_pair_is_unfolded_once-378eeabfc586f796.exe)
+  Executable tests\report.rs (target\debug\build\antt/e1c7748b1f140509\out\antt_report-e1c7748b1f140509.exe)
+  Executable tests\arguments_are_computed_before_the_call_cost.rs (target\debug\build\antt/897c762de21c01c2\out\arguments_are_computed_before_the_call_cost-897c762de21c01c2.exe)
+  Executable tests\artifact_identity_oracle.rs (target\debug\build\antt/001dc19b20e1bf94\out\artifact_identity_oracle-001dc19b20e1bf94.exe)
+  Executable tests\binder_group_hover_cost.rs (target\debug\build\antt/27114047ac83fa18\out\binder_group_hover_cost-27114047ac83fa18.exe)
+  Executable tests\calls_table.rs (target\debug\build\antt/c033babe5610ff31\out\calls_table-c033babe5610ff31.exe)
+  Executable tests\carried_law_cost.rs (target\debug\build\antt/da8ae8cbd092796e\out\carried_law_cost-da8ae8cbd092796e.exe)
+  Executable tests\chain_of_implicits_cost.rs (target\debug\build\antt/e2189065a0524688\out\chain_of_implicits_cost-e2189065a0524688.exe)
+  Executable tests\chain_through_branches_cost.rs (target\debug\build\antt/4e24a0c5920c4a1d\out\chain_through_branches_cost-4e24a0c5920c4a1d.exe)
+  Executable tests\cli_a_call_breaks_off.rs (target\debug\build\antt/9eb5ad06353d82bb\out\cli_a_call_breaks_off-9eb5ad06353d82bb.exe)
+  Executable tests\cli_address_space_limit.rs (target\debug\build\antt/d10155ba2a151b02\out\cli_address_space_limit-d10155ba2a151b02.exe)
+  Executable tests\cli_axioms.rs (target\debug\build\antt/ec360bea7971799f\out\cli_axioms-ec360bea7971799f.exe)
+  Executable tests\cli_cache_on_trust.rs (target\debug\build\antt/522a508c62bc03af\out\cli_cache_on_trust-522a508c62bc03af.exe)
+  Executable tests\cli_clause_reads_cached.rs (target\debug\build\antt/fd8120043a59a762\out\cli_clause_reads_cached-fd8120043a59a762.exe)
+  Executable tests\cli_dir_cache.rs (target\debug\build\antt/b54111a098b76f2a\out\cli_dir_cache-b54111a098b76f2a.exe)
+  Executable tests\cli_feature_edits.rs (target\debug\build\antt/23aeb53ee9581ffc\out\cli_feature_edits-23aeb53ee9581ffc.exe)
+  Executable tests\cli_flags.rs (target\debug\build\antt/fca34e9d70f72df3\out\cli_flags-fca34e9d70f72df3.exe)
+  Executable tests\cli_fmt_deep_nest.rs (target\debug\build\antt/886fdbe76b4d50ea\out\cli_fmt_deep_nest-886fdbe76b4d50ea.exe)
+  Executable tests\cli_fmt_operators.rs (target\debug\build\antt/468ed3e4f6b5a6fa\out\cli_fmt_operators-468ed3e4f6b5a6fa.exe)
+  Executable tests\cli_forged_interface.rs (target\debug\build\antt/1e171e7b75f2177f\out\cli_forged_interface-1e171e7b75f2177f.exe)
+  Executable tests\cli_header_alone.rs (target\debug\build\antt/8c7e035d7066ada9\out\cli_header_alone-8c7e035d7066ada9.exe)
+  Executable tests\cli_holes_cached.rs (target\debug\build\antt/7336322b50f89fd3\out\cli_holes_cached-7336322b50f89fd3.exe)
+  Executable tests\cli_holes_filled.rs (target\debug\build\antt/345007dcdf938e6b\out\cli_holes_filled-345007dcdf938e6b.exe)
+  Executable tests\cli_how_a_path_begins.rs (target\debug\build\antt/9f1a392a09af8516\out\cli_how_a_path_begins-9f1a392a09af8516.exe)
+  Executable tests\cli_import_at_a_limit.rs (target\debug\build\antt/1b5d445a02b98726\out\cli_import_at_a_limit-1b5d445a02b98726.exe)
+  Executable tests\cli_import_order.rs (target\debug\build\antt/baa899da68c23b3d\out\cli_import_order-baa899da68c23b3d.exe)
+  Executable tests\cli_imports.rs (target\debug\build\antt/b7666ee3d81a8407\out\cli_imports-b7666ee3d81a8407.exe)
+  Executable tests\cli_in_part.rs (target\debug\build\antt/41134e9a79e47314\out\cli_in_part-41134e9a79e47314.exe)
+  Executable tests\cli_info_fillings.rs (target\debug\build\antt/1003f933c6bdbd94\out\cli_info_fillings-1003f933c6bdbd94.exe)
+  Executable tests\cli_interface.rs (target\debug\build\antt/a7898efcd3a9e5ae\out\cli_interface-a7898efcd3a9e5ae.exe)
+  Executable tests\cli_jobs_exceptions.rs (target\debug\build\antt/ee7df38d757df7e3\out\cli_jobs_exceptions-ee7df38d757df7e3.exe)
+  Executable tests\cli_last_line.rs (target\debug\build\antt/c107092877e35d91\out\cli_last_line-c107092877e35d91.exe)
+  Executable tests\cli_lib_files.rs (target\debug\build\antt/62a77913e424ebf7\out\cli_lib_files-62a77913e424ebf7.exe)
+  Executable tests\cli_like_a_constructor.rs (target\debug\build\antt/f2131289b1cd6f7a\out\cli_like_a_constructor-f2131289b1cd6f7a.exe)
+  Executable tests\cli_looping_texts.rs (target\debug\build\antt/9e7ffcadf780d70f\out\cli_looping_texts-9e7ffcadf780d70f.exe)
+  Executable tests\cli_many_holes.rs (target\debug\build\antt/ef2c459aabdc207c\out\cli_many_holes-ef2c459aabdc207c.exe)
+  Executable tests\cli_memory_limit.rs (target\debug\build\antt/ce3ebb5814d7285e\out\cli_memory_limit-ce3ebb5814d7285e.exe)
+  Executable tests\cli_module_blocks.rs (target\debug\build\antt/c76a8eab73a69a3e\out\cli_module_blocks-c76a8eab73a69a3e.exe)
+  Executable tests\cli_names.rs (target\debug\build\antt/d84c503f6079b08c\out\cli_names-d84c503f6079b08c.exe)
+  Executable tests\cli_native_flag.rs (target\debug\build\antt/8ec6b97f7f1823b5\out\cli_native_flag-8ec6b97f7f1823b5.exe)
+  Executable tests\cli_nf_shared.rs (target\debug\build\antt/fd3c7916d5e8be43\out\cli_nf_shared-fd3c7916d5e8be43.exe)
+  Executable tests\cli_no_huge_pages.rs (target\debug\build\antt/99a3bd145174cafe\out\cli_no_huge_pages-99a3bd145174cafe.exe)
+  Executable tests\cli_no_module.rs (target\debug\build\antt/f3335bce5099883d\out\cli_no_module-f3335bce5099883d.exe)
+  Executable tests\cli_one_library.rs (target\debug\build\antt/cce4719e021be51d\out\cli_one_library-cce4719e021be51d.exe)
+  Executable tests\cli_opened_field_cache.rs (target\debug\build\antt/7f088f11b8e14861\out\cli_opened_field_cache-7f088f11b8e14861.exe)
+  Executable tests\cli_out_of_room.rs (target\debug\build\antt/dc0d781956daaf83\out\cli_out_of_room-dc0d781956daaf83.exe)
+  Executable tests\cli_print_derived.rs (target\debug\build\antt/ad642d055d5d8d3e\out\cli_print_derived-ad642d055d5d8d3e.exe)
+  Executable tests\cli_print_json.rs (target\debug\build\antt/0be78b30e10ab100\out\cli_print_json-0be78b30e10ab100.exe)
+  Executable tests\cli_print_records.rs (target\debug\build\antt/e32c6d298833f9e7\out\cli_print_records-e32c6d298833f9e7.exe)
+  Executable tests\cli_print_surface.rs (target\debug\build\antt/94991840526630c2\out\cli_print_surface-94991840526630c2.exe)
+  Executable tests\cli_process_memory.rs (target\debug\build\antt/533229eb3652d700\out\cli_process_memory-533229eb3652d700.exe)
+  Executable tests\cli_progress.rs (target\debug\build\antt/139f28e6e16759c5\out\cli_progress-139f28e6e16759c5.exe)
+  Executable tests\cli_project_file_edits.rs (target\debug\build\antt/b0a2dce38a579fdd\out\cli_project_file_edits-b0a2dce38a579fdd.exe)
+  Executable tests\cli_project_of_the_working_directory.rs (target\debug\build\antt/aa0eafdceb4f6b14\out\cli_project_of_the_working_directory-aa0eafdceb4f6b14.exe)
+  Executable tests\cli_report_project.rs (target\debug\build\antt/7f9a5f95a661c076\out\cli_report_project-7f9a5f95a661c076.exe)
+  Executable tests\cli_seeming_paths.rs (target\debug\build\antt/2f225747307a9372\out\cli_seeming_paths-2f225747307a9372.exe)
+  Executable tests\cli_stands_as_judged.rs (target\debug\build\antt/4e5f1e4f8720a55a\out\cli_stands_as_judged-4e5f1e4f8720a55a.exe)
+  Executable tests\cli_streams_that_cannot_be_written.rs (target\debug\build\antt/f7327ca5b24afe23\out\cli_streams_that_cannot_be_written-f7327ca5b24afe23.exe)
+  Executable tests\cli_summary.rs (target\debug\build\antt/aa034085faac4313\out\cli_summary-aa034085faac4313.exe)
+  Executable tests\cli_syntax_import.rs (target\debug\build\antt/69cf131776e62c98\out\cli_syntax_import-69cf131776e62c98.exe)
+  Executable tests\cli_texts_in_types.rs (target\debug\build\antt/dbfbdb33affc6f30\out\cli_texts_in_types-dbfbdb33affc6f30.exe)
+  Executable tests\cli_twin_cache.rs (target\debug\build\antt/3cd337373a76fcc2\out\cli_twin_cache-3cd337373a76fcc2.exe)
+  Executable tests\cli_unused_use.rs (target\debug\build\antt/e1421050842250c3\out\cli_unused_use-e1421050842250c3.exe)
+  Executable tests\cli_visibility.rs (target\debug\build\antt/9d0be02d3a6c859c\out\cli_visibility-9d0be02d3a6c859c.exe)
+  Executable tests\cli_what_antt_says_to_write.rs (target\debug\build\antt/7fda6d64f8831bde\out\cli_what_antt_says_to_write-7fda6d64f8831bde.exe)
+  Executable tests\cli_whole_file_edits.rs (target\debug\build\antt/cef5d006fbbdff4e\out\cli_whole_file_edits-cef5d006fbbdff4e.exe)
+  Executable tests\cli_with_holes.rs (target\debug\build\antt/7c858f41a25dca3d\out\cli_with_holes-7c858f41a25dca3d.exe)
+  Executable tests\composite_inversion_cost.rs (target\debug\build\antt/968e597c92f2bdbc\out\composite_inversion_cost-968e597c92f2bdbc.exe)
+  Executable tests\contexts_share_what_goals_hide_guard.rs (target\debug\build\antt/574c8ecb2c8a9b8b\out\contexts_share_what_goals_hide_guard-574c8ecb2c8a9b8b.exe)
+  Executable tests\conv_alias_into_record_types.rs (target\debug\build\antt/1d5d0efd1d43948a\out\conv_alias_into_record_types-1d5d0efd1d43948a.exe)
+  Executable tests\conv_self_at_kan_types.rs (target\debug\build\antt/8b6b4af0cdda7a44\out\conv_self_at_kan_types-8b6b4af0cdda7a44.exe)
+  Executable tests\conv_self_at_record_types.rs (target\debug\build\antt/1e2fd59ebef6a71b\out\conv_self_at_record_types-1e2fd59ebef6a71b.exe)
+  Executable tests\coverage_second_reading\main.rs (target\debug\build\antt/393b6f70bd1fe97e\out\coverage_second_reading-393b6f70bd1fe97e.exe)
+  Executable tests\crafted_runs_are_refused_in_words.rs (target\debug\build\antt/a9035245e1802170\out\crafted_runs_are_refused_in_words-a9035245e1802170.exe)
+  Executable tests\cured_by_the_new_matches.rs (target\debug\build\antt/49ac12e8eaf204a3\out\cured_by_the_new_matches-49ac12e8eaf204a3.exe)
+  Executable tests\deep_patterns_over_a_higher_inductive_type_guard.rs (target\debug\build\antt/928c25cdcf787002\out\deep_patterns_over_a_higher_inductive_type_guard-928c25cdcf787002.exe)
+  Executable tests\deep_recursion.rs (target\debug\build\antt/35112d5b3e660cd0\out\deep_recursion-35112d5b3e660cd0.exe)
+  Executable tests\descent_second_reading\main.rs (target\debug\build\antt/7644cd9f3fd9d7d8\out\descent_second_reading-7644cd9f3fd9d7d8.exe)
+  Executable tests\elim_expression_check_cost.rs (target\debug\build\antt/24c502ee8e5bcf99\out\elim_expression_check_cost-24c502ee8e5bcf99.exe)
+  Executable tests\elim_known_limit_words.rs (target\debug\build\antt/a05ae3dbbc92e97f\out\elim_known_limit_words-a05ae3dbbc92e97f.exe)
+  Executable tests\elims_after_many_lets_cost.rs (target\debug\build\antt/4699110a43371ca2\out\elims_after_many_lets_cost-4699110a43371ca2.exe)
+  Executable tests\exact_split_confirmation_cost.rs (target\debug\build\antt/38e46092b034e1a3\out\exact_split_confirmation_cost-38e46092b034e1a3.exe)
+  Executable tests\fields_that_wait_follow_from_a_compared_spine.rs (target\debug\build\antt/44095bde6ae9f0c8\out\fields_that_wait_follow_from_a_compared_spine-44095bde6ae9f0c8.exe)
+  Executable tests\fillings_oracle.rs (target\debug\build\antt/ad5423d483f31a42\out\fillings_oracle-ad5423d483f31a42.exe)
+  Executable tests\fixture_gate.rs (target\debug\build\antt/2fc3b4b7290ea087\out\fixture_gate-2fc3b4b7290ea087.exe)
+  Executable tests\flat_record_cost.rs (target\debug\build\antt/40462975857dabbe\out\flat_record_cost-40462975857dabbe.exe)
+  Executable tests\fmt_clean.rs (target\debug\build\antt/a25649a46d6223cc\out\fmt_clean-a25649a46d6223cc.exe)
+  Executable tests\formats_alone.rs (target\debug\build\antt/190222f851d4af70\out\formats_alone-190222f851d4af70.exe)
+  Executable tests\formers.rs (target\debug\build\antt/745d6fcec722d302\out\formers-745d6fcec722d302.exe)
+  Executable tests\front_page.rs (target\debug\build\antt/72f1ff214a8e01db\out\front_page-72f1ff214a8e01db.exe)
+  Executable tests\grind.rs (target\debug\build\antt/5750c469cbb8e81f\out\grind-5750c469cbb8e81f.exe)
+  Executable tests\grw_over_what_is_shared_cost.rs (target\debug\build\antt/3623f853e86e169c\out\grw_over_what_is_shared_cost-3623f853e86e169c.exe)
+  Executable tests\hcom_at_nested_records_and_ground_data_cost.rs (target\debug\build\antt/f61815f98fe1f714\out\hcom_at_nested_records_and_ground_data_cost-f61815f98fe1f714.exe)
+  Executable tests\hit_coe_coherence.rs (target\debug\build\antt/433c7ce6c3c729cb\out\hit_coe_coherence-433c7ce6c3c729cb.exe)
+  Executable tests\holes_beneath_cubes_cost.rs (target\debug\build\antt/a0eb91108bbd70e0\out\holes_beneath_cubes_cost-a0eb91108bbd70e0.exe)
+  Executable tests\incr_file_parts.rs (target\debug\build\antt/3d2ee359cc619ce1\out\incr_file_parts-3d2ee359cc619ce1.exe)
+  Executable tests\incr_recorder_smoke.rs (target\debug\build\antt/b0ffedcd978221e3\out\incr_recorder_smoke-b0ffedcd978221e3.exe)
+  Executable tests\incr_reuse_precision.rs (target\debug\build\antt/384dfad5a015644a\out\incr_reuse_precision-384dfad5a015644a.exe)
+  Executable tests\incr_rule_parts.rs (target\debug\build\antt/515cc2f8dd052239\out\incr_rule_parts-515cc2f8dd052239.exe)
+  Executable tests\incremental_oracle.rs (target\debug\build\antt/2e02042104fe58de\out\incremental_oracle-2e02042104fe58de.exe)
+  Executable tests\inversion_dependent_field_cost.rs (target\debug\build\antt/cb0c71d09c9ac4ce\out\inversion_dependent_field_cost-cb0c71d09c9ac4ce.exe)
+  Executable tests\invisible_characters.rs (target\debug\build\antt/8708011de39bb0b9\out\invisible_characters-8708011de39bb0b9.exe)
+  Executable tests\kept_refusals.rs (target\debug\build\antt/9c57f168f15c3392\out\kept_refusals-9c57f168f15c3392.exe)
+  Executable tests\laws_beside_a_hole_cost.rs (target\debug\build\antt/1b3aa5deb211121e\out\laws_beside_a_hole_cost-1b3aa5deb211121e.exe)
+  Executable tests\library_session_oracle.rs (target\debug\build\antt/d5385f530c3cc8b3\out\library_session_oracle-d5385f530c3cc8b3.exe)
+  Executable tests\literals_near_the_caps.rs (target\debug\build\antt/a3f23f2a7f081b34\out\literals_near_the_caps-a3f23f2a7f081b34.exe)
+  Executable tests\long_runs_are_read_whole.rs (target\debug\build\antt/f1ab2704762834d5\out\long_runs_are_read_whole-f1ab2704762834d5.exe)
+  Executable tests\m_types.rs (target\debug\build\antt/d625a39d5b6b2723\out\m_types-d625a39d5b6b2723.exe)
+  Executable tests\makers_that_take_the_stack_budget.rs (target\debug\build\antt/217cfc01f595f0ad\out\makers_that_take_the_stack_budget-217cfc01f595f0ad.exe)
+  Executable tests\matches_terms.rs (target\debug\build\antt/292e63acb0fa1f79\out\matches_terms-292e63acb0fa1f79.exe)
+  Executable tests\mention_cost_guard.rs (target\debug\build\antt/c2ff5ff3d8d2e74f\out\mention_cost_guard-c2ff5ff3d8d2e74f.exe)
+  Executable tests\mentions_cover_traces.rs (target\debug\build\antt/a159058ef64d285c\out\mentions_cover_traces-a159058ef64d285c.exe)
+  Executable tests\meta_scaling_guard.rs (target\debug\build\antt/6d72f2e3e409b699\out\meta_scaling_guard-6d72f2e3e409b699.exe)
+  Executable tests\mutual_confirmation_cost.rs (target\debug\build\antt/130ef1df056093a8\out\mutual_confirmation_cost-130ef1df056093a8.exe)
+  Executable tests\native_ops_by_number.rs (target\debug\build\antt/c4795b31348131e4\out\native_ops_by_number-c4795b31348131e4.exe)
+  Executable tests\native_ops_large.rs (target\debug\build\antt/34aaea45f54d1974\out\native_ops_large-34aaea45f54d1974.exe)
+  Executable tests\native_ops_law.rs (target\debug\build\antt/869c24864ffa5509\out\native_ops_law-869c24864ffa5509.exe)
+  Executable tests\native_text_law.rs (target\debug\build\antt/f72ec9fa226a9d98\out\native_text_law-f72ec9fa226a9d98.exe)
+  Executable tests\nested_let_readback_cost.rs (target\debug\build\antt/8fe937bb74f1fd0e\out\nested_let_readback_cost-8fe937bb74f1fd0e.exe)
+  Executable tests\nesting_floor_tool.rs (target\debug\build\antt/d637fb4f66e28d89\out\nesting_floor_tool-d637fb4f66e28d89.exe)
+  Executable tests\normal_forms_recheck.rs (target\debug\build\antt/8b0f2094804bffd4\out\normal_forms_recheck-8b0f2094804bffd4.exe)
+  Executable tests\numeral_depth.rs (target\debug\build\antt/3c36c1366e3888d0\out\numeral_depth-3c36c1366e3888d0.exe)
+  Executable tests\occurs_check_cost.rs (target\debug\build\antt/9370b826fc44c879\out\occurs_check_cost-9370b826fc44c879.exe)
+  Executable tests\omega.rs (target\debug\build\antt/296291dc9f2059fb\out\omega-296291dc9f2059fb.exe)
+  Executable tests\one_session_oracle.rs (target\debug\build\antt/a3a117f59abef941\out\one_session_oracle-a3a117f59abef941.exe)
+  Executable tests\one_value_under_one_substitution.rs (target\debug\build\antt/73111232ba4fafd3\out\one_value_under_one_substitution-73111232ba4fafd3.exe)
+  Executable tests\parallel_oracle.rs (target\debug\build\antt/54caef2971db5a53\out\parallel_oracle-54caef2971db5a53.exe)
+  Executable tests\parametrized_clause_check_cost.rs (target\debug\build\antt/fd37fc086a73a03e\out\parametrized_clause_check_cost-fd37fc086a73a03e.exe)
+  Executable tests\places_under_a_tuple_pattern_share_their_paths_guard.rs (target\debug\build\antt/5fa12aad5f2597a3\out\places_under_a_tuple_pattern_share_their_paths_guard-5fa12aad5f2597a3.exe)
+  Executable tests\port_gate.rs (target\debug\build\antt/0a7b10c7ebfb16fc\out\port_gate-0a7b10c7ebfb16fc.exe)
+  Executable tests\primer.rs (target\debug\build\antt/128c526530a90c5f\out\primer-128c526530a90c5f.exe)
+  Executable tests\printed_types_read_back.rs (target\debug\build\antt/43514395aad9c2a3\out\printed_types_read_back-43514395aad9c2a3.exe)
+  Executable tests\probes.rs (target\debug\build\antt/a479cad34e7ccbd6\out\probes-a479cad34e7ccbd6.exe)
+  Executable tests\project_gate.rs (target\debug\build\antt/1761939effd5090a\out\project_gate-1761939effd5090a.exe)
+  Executable tests\record_spelling_coherence.rs (target\debug\build\antt/e1e092d82cc5ccf1\out\record_spelling_coherence-e1e092d82cc5ccf1.exe)
+  Executable tests\recursion_over_shared_data_at_an_indexed_family.rs (target\debug\build\antt/87f78cb8e44fa46e\out\recursion_over_shared_data_at_an_indexed_family-87f78cb8e44fa46e.exe)
+  Executable tests\rw_and_simp_at_a_variable_of_a_doubled_record_type_cost.rs (target\debug\build\antt/f44f742f35c085a8\out\rw_and_simp_at_a_variable_of_a_doubled_record_type_cost-f44f742f35c085a8.exe)
+  Executable tests\rw_and_simp_over_a_tree_of_calls_cost.rs (target\debug\build\antt/dee96c350a0d8ee8\out\rw_and_simp_over_a_tree_of_calls_cost-dee96c350a0d8ee8.exe)
+  Executable tests\rw_closed_numeral_cost.rs (target\debug\build\antt/3ac75d1f3201a7cc\out\rw_closed_numeral_cost-3ac75d1f3201a7cc.exe)
+  Executable tests\schedule_oracle.rs (target\debug\build\antt/d86de2fa6deb4c16\out\schedule_oracle-d86de2fa6deb4c16.exe)
+  Executable tests\sealed_constants.rs (target\debug\build\antt/3caf0edcf732b0a4\out\sealed_constants-3caf0edcf732b0a4.exe)
+  Executable tests\search_omega.rs (target\debug\build\antt/28f412684a2cdf09\out\search_omega-28f412684a2cdf09.exe)
+  Executable tests\shared_lets_beneath_a_path_case_cost.rs (target\debug\build\antt/33f489f3fce7dc32\out\shared_lets_beneath_a_path_case_cost-33f489f3fce7dc32.exe)
+  Executable tests\shared_solutions_cost.rs (target\debug\build\antt/8b56fa428b8629ec\out\shared_solutions_cost-8b56fa428b8629ec.exe)
+  Executable tests\simp_order_and_the_librarys_name.rs (target\debug\build\antt/7398179c8fec60d1\out\simp_order_and_the_librarys_name-7398179c8fec60d1.exe)
+  Executable tests\simp_over_a_list_of_statements_cost.rs (target\debug\build\antt/4a9832da98b9cda2\out\simp_over_a_list_of_statements_cost-4a9832da98b9cda2.exe)
+  Executable tests\small_texts.rs (target\debug\build\antt/00aac80be88dd6e4\out\small_texts-00aac80be88dd6e4.exe)
+  Executable tests\solution_met_once_in_a_compiled_case_cost.rs (target\debug\build\antt/38ff8af91374c66f\out\solution_met_once_in_a_compiled_case_cost-38ff8af91374c66f.exe)
+  Executable tests\solving_is_stable.rs (target\debug\build\antt/8aa019c8ffb35d29\out\solving_is_stable-8aa019c8ffb35d29.exe)
+  Executable tests\spent_attempts_go_to_head_forms.rs (target\debug\build\antt/42b8824e0e52ad75\out\spent_attempts_go_to_head_forms-42b8824e0e52ad75.exe)
+  Executable tests\splits_on_a_long_spine_cost.rs (target\debug\build\antt/8c1c465108976146\out\splits_on_a_long_spine_cost-8c1c465108976146.exe)
+  Executable tests\steps_bound_time_surface_guard.rs (target\debug\build\antt/417faf40fd916bf9\out\steps_bound_time_surface_guard-417faf40fd916bf9.exe)
+  Executable tests\stuck_calls_are_walked_once_a_comparison_cost.rs (target\debug\build\antt/43c689c5c63268ee\out\stuck_calls_are_walked_once_a_comparison_cost-43c689c5c63268ee.exe)
+  Executable tests\surface_steps_oracle.rs (target\debug\build\antt/6b65653b2c693a18\out\surface_steps_oracle-6b65653b2c693a18.exe)
+  Executable tests\telescope_bound_again_cost.rs (target\debug\build\antt/7c07b005eee774a5\out\telescope_bound_again_cost-7c07b005eee774a5.exe)
+  Executable tests\the_copy_prints_what_the_plain_printer_prints.rs (target\debug\build\antt/2711eb83e143fb50\out\the_copy_prints_what_the_plain_printer_prints-2711eb83e143fb50.exe)
+  Executable tests\the_stack_budget_has_no_default.rs (target\debug\build\antt/0544231f99b8f630\out\the_stack_budget_has_no_default-0544231f99b8f630.exe)
+  Executable tests\theory_index.rs (target\debug\build\antt/ba1a74c15ab43f05\out\theory_index-ba1a74c15ab43f05.exe)
+  Executable tests\time_follows_steps.rs (target\debug\build\antt/0d08216f5f35d3dc\out\time_follows_steps-0d08216f5f35d3dc.exe)
+  Executable tests\two_fields_are_compared_as_functions_cost.rs (target\debug\build\antt/df8116038bf7e3d4\out\two_fields_are_compared_as_functions_cost-df8116038bf7e3d4.exe)
+  Executable tests\unifier_rules.rs (target\debug\build\antt/ed093034cee06db7\out\unifier_rules-ed093034cee06db7.exe)
+  Executable tests\universe_coherence.rs (target\debug\build\antt/3a876dbdbb9ced14\out\universe_coherence-3a876dbdbb9ced14.exe)
+  Executable tests\unused_oracle.rs (target\debug\build\antt/17abf323b035db94\out\unused_oracle-17abf323b035db94.exe)
+  Executable tests\walks_oracle.rs (target\debug\build\antt/b1f7214bc2ea392c\out\walks_oracle-b1f7214bc2ea392c.exe)
+  Executable tests\what_conversion_unfolds_first_cost.rs (target\debug\build\antt/d28fb2bcea52b3bc\out\what_conversion_unfolds_first_cost-d28fb2bcea52b3bc.exe)
+  Executable tests\what_is_derived_is_the_kernels.rs (target\debug\build\antt/ca71e99c13e0a023\out\what_is_derived_is_the_kernels-ca71e99c13e0a023.exe)
+  Executable tests\what_no_text_can_do.rs (target\debug\build\antt/e27041eefb6915ca\out\what_no_text_can_do-e27041eefb6915ca.exe)
+  Executable tests\what_the_author_wrote_keeps_its_lets_cost.rs (target\debug\build\antt/f2680c0b97053ba9\out\what_the_author_wrote_keeps_its_lets_cost-f2680c0b97053ba9.exe)
+  Executable tests\what_the_cache_brings_goes_in_whole_or_not_at_all.rs (target\debug\build\antt/7d2c244d8c4aee2b\out\what_the_cache_brings_goes_in_whole_or_not_at_all-7d2c244d8c4aee2b.exe)
+  Executable tests\where_block_check_cost.rs (target\debug\build\antt/0c0a0abe3f9fb784\out\where_block_check_cost-0c0a0abe3f9fb784.exe)
+  Executable tests\wide_constructor_clause_check_cost.rs (target\debug\build\antt/509cf03469f47a00\out\wide_constructor_clause_check_cost-509cf03469f47a00.exe)
+--- antt: exit 0 ---

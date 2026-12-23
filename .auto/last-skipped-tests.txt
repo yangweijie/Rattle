@@ -1,0 +1,70 @@
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+crates\antt-elab\src\tests\modules.rs:16071:9: warning: variable does not need to be mutable
+crates\antt-elab\src\artifact.rs:425:7: warning: constant `SOURCE_STAMP_CRATES` is never used
+warning: `antt-elab` (lib test) generated 2 warnings (run `cargo fix --lib -p antt-elab --tests` to apply 1 suggestion)
+    Finished `test` profile [optimized] target(s) in 0.23s
+     Running unittests src\lib.rs (target\debug\build\antt-elab/6bd3528a714054b8\out\antt_elab-6bd3528a714054b8.exe)
+
+running 23 tests
+test tests::skipped_for_anothers_sake::a_block_on_one_data_type_rests_on_what_is_derived_for_it ... ok
+test tests::skipped_for_anothers_sake::a_constructors_field_wants_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_fault_that_was_found_first_stands ... ok
+test tests::skipped_for_anothers_sake::a_hole_before_the_name_that_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_later_attempt_stops_at_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_limit_after_a_refusal_for_want_of_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_limit_in_a_block_is_told_of_its_first_member ... ok
+test tests::skipped_for_anothers_sake::a_limit_in_a_further_run_for_a_recursion_is_told_as_a_limit ... ok
+test tests::skipped_for_anothers_sake::a_limit_in_a_recursive_function_is_no_refusal ... ok
+test tests::skipped_for_anothers_sake::a_limit_in_the_cases_inside_cases_is_told_as_a_limit ... ok
+test tests::skipped_for_anothers_sake::a_probe_that_a_limit_left_unjudged_is_not_saved ... ok
+test tests::skipped_for_anothers_sake::a_probe_whose_run_could_not_tell_is_not_judged ... ok
+test tests::skipped_for_anothers_sake::a_records_field_wants_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_recursive_calls_argument_names_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::a_sketch_is_skipped_for_what_the_first_constructors_clause_names ... ok
+test tests::skipped_for_anothers_sake::a_sketch_that_names_what_a_limit_stopped_is_skipped_for_it ... ok
+test tests::skipped_for_anothers_sake::a_tactics_list_names_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::an_opened_value_wants_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::the_clause_compiler_wants_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::the_goal_that_was_met_before_a_limit_is_told_with_the_limit ... ok
+test tests::skipped_for_anothers_sake::the_header_over_an_open_wants_what_a_limit_stopped ... ok
+test tests::skipped_for_anothers_sake::the_run_that_reads_names_through_is_stopped ... ok
+test tests::skipped_for_anothers_sake::what_a_limit_leaves_standing_is_read_as_by_default ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 6353 filtered out; finished in 109.37s
+

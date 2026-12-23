@@ -1,0 +1,114 @@
+   Compiling antt-judge v0.0.0 (C:\git\c\Rattle\antt\kernels\judge)
+warning: method `zeros_unwritten` is never used
+    --> kernels\judge\src\machine.rs:1009:19
+     |
+ 327 | impl<'h> Machine<'h> {
+     | -------------------- method in this implementation
+...
+1009 |     pub(crate) fn zeros_unwritten(&mut self, n: usize) {
+     |                   ^^^^^^^^^^^^^^^
+     |
+     = note: requested on the command line with `-W dead-code`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:111:13
+    |
+111 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-judge` (lib test) generated 13 warnings
+    Finished `test` profile [optimized] target(s) in 9.49s
+     Running unittests src\lib.rs (target\debug\build\antt-judge/2b0ee15db6b79530\out\antt_judge-2b0ee15db6b79530.exe)
+
+running 20 tests
+test raw::tests::a_window_begins_in_its_room - should panic ... ok
+test raw::tests::a_draft_is_mended_taken_back_and_written_again ... ok
+test raw::tests::a_window_reaches_past_the_last_cell ... ok
+test raw::tests::chunks_lie_apart_and_end ... ok
+test raw::tests::what_lies_before_the_mark_is_not_mended - should panic ... ok
+test held::tests::no_number_of_a_symbol_is_given_twice ... ok
+test conv::tests::a_full_room_begins_the_other_runs_if_it_is_the_last ... ok
+test raw::tests::threads_find_what_others_wrote ... ok
+test raw::tests::threads_give_back_beside_readers ... ok
+test load::tests::no_count_passes_its_bits ... ok
+test raw::tests::what_is_released_is_zero_and_no_more ... ok
+test raw::tests::words_read_as_written_and_any_place_is_mapped ... ok
+test raw::tests::a_machine_outlives_all_other_holders_of_its_tables ... ok
+test door::tests::the_built_in_definitions_are_typed ... ok
+test term::tests::a_draft_that_comes_again_takes_no_more_room ... ok
+test term::tests::threads_find_one_id_while_the_table_grows ... ok
+test term::tests::the_room_of_a_dropped_draft_serves_all ... ok
+test native::tests::parts_of_texts_agree_with_copies ... ok
+test native::tests::the_limbs_agree_with_the_library ... ok
+test limit::tests::no_list_passes_32_bits ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+

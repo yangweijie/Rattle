@@ -1,0 +1,77 @@
+   Compiling libc v0.2.189
+   Compiling autocfg v1.5.0
+   Compiling find-msvc-tools v0.1.11
+   Compiling shlex v2.0.1
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling antt-matches v0.0.0 (C:\git\c\Rattle\antt\crates\antt-matches)
+   Compiling antt-proved-store v0.0.0 (C:\git\c\Rattle\antt\kernels\proved\store)
+   Compiling antt-meter v0.0.0 (C:\git\c\Rattle\antt\crates\antt-meter)
+   Compiling antt-elab v0.0.0 (C:\git\c\Rattle\antt\crates\antt-elab)
+   Compiling antt-core v0.0.0 (C:\git\c\Rattle\antt\crates\antt-core)
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+   Compiling num-traits v0.2.19
+   Compiling cc v1.4.3
+   Compiling antt-appendvec v0.0.0 (C:\git\c\Rattle\antt\crates\antt-appendvec)
+   Compiling antt-process-sys v0.0.0 (C:\git\c\Rattle\antt\crates\antt-process-sys)
+crates\antt-appendvec\src\reserve.rs:134:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:135:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:136:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:137:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:138:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+   Compiling antt-bytes v0.0.0 (C:\git\c\Rattle\antt\crates\antt-bytes)
+   Compiling antt-terms v0.0.0 (C:\git\c\Rattle\antt\crates\antt-terms)
+warning: `antt-appendvec` (lib) generated 10 warnings
+   Compiling antt-ide v0.0.0 (C:\git\c\Rattle\antt\crates\antt-ide)
+   Compiling libmimalloc-sys v0.1.49
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.6
+   Compiling antt-values v0.0.0 (C:\git\c\Rattle\antt\crates\antt-values)
+   Compiling antt-judge v0.0.0 (C:\git\c\Rattle\antt\kernels\judge)
+   Compiling antt-proved-wide v0.0.0 (C:\git\c\Rattle\antt\kernels\proved\wide)
+   Compiling antt-proved-kernel v0.0.0 (C:\git\c\Rattle\antt\kernels\proved\kernel)
+   Compiling antt-formats v0.0.0 (C:\git\c\Rattle\antt\crates\antt-formats)
+   Compiling antt-lsp v0.0.0 (C:\git\c\Rattle\antt\crates\antt-lsp)
+   Compiling antt-text v0.0.0 (C:\git\c\Rattle\antt\crates\antt-text)
+   Compiling mimalloc v0.1.52
+   Compiling antt-tree v0.0.0 (C:\git\c\Rattle\antt\crates\antt-tree)
+   Compiling antt-proved v0.0.0 (C:\git\c\Rattle\antt\kernels\proved)
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+   Compiling antt-refiner v0.0.0 (C:\git\c\Rattle\antt\crates\antt-refiner)
+   Compiling antt-native v0.0.0 (C:\git\c\Rattle\antt\crates\antt-native)
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt-tactics v0.0.0 (C:\git\c\Rattle\antt\crates\antt-tactics)
+warning: `antt-values` (lib) generated 12 warnings
+   Compiling antt-cli v0.0.0 (C:\git\c\Rattle\antt\crates\antt-cli)
+    Finished `release` profile [optimized] target(s) in 13m 07s
