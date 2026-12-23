@@ -1,0 +1,99 @@
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-judge` (lib) generated 12 warnings
+warning: `antt-values` (lib) generated 12 warnings
+   Compiling antt-core v0.0.0 (C:\git\c\Rattle\antt\crates\antt-core)
+    Finished `test` profile [optimized] target(s) in 1.63s
+     Running tests\core\main.rs (target\debug\build\antt-core/fc2ddad214873102\out\antt_core_alone-fc2ddad214873102.exe)
+
+running 37 tests
+test forged::a_body_that_meets_a_limit_is_named_and_the_rest_is_checked ... ok
+test forged::a_damaged_file_is_not_passed_over ... ok
+test forged::a_false_body_under_a_seal_is_refused ... ok
+test forged::a_false_item_is_refused_in_every_form ... ok
+test forged::a_large_body_is_left_out_only_if_no_other_check_used_it ... ok
+test forged::an_axiom_that_is_too_large_to_print_is_a_limit ... ok
+test forged::no_axiom_hides_behind_its_name ... ok
+test forged::no_input_declares_a_name_under_prim ... ok
+test forged::what_lies_beside_whole_files_is_counted_and_passed_over ... ok
+test forged::what_only_a_session_takes_is_refused ... ok
+test honest::a_built_in_axiom_counts_at_any_depth ... ok
+test honest::a_composite_of_constructors_computes_at_a_field_that_is_a_function ... ok
+test honest::a_costly_declaration_passes_in_either_order ... ok
+test honest::a_face_may_apply_a_wide_head ... ok
+test honest::a_library_is_checked_again_and_a_theorem_is_shown ... ok
+test honest::a_long_chain_of_constructors_is_compared_to_its_end ... ok
+test honest::a_long_comparison_that_holds_is_made_in_the_second_run ... ok
+test honest::a_long_name_of_a_symbol_takes_little_memory ... ok
+test honest::a_wrong_call_ends_with_2 ... ok
+test honest::an_argument_of_a_sealed_function_is_not_computed ... ok
+test honest::an_axiom_is_printed_and_must_be_allowed ... ok
+test honest::each_face_of_an_extension_type_must_be_able_to_hold ... ok
+test honest::each_limit_ends_with_3 ... ok
+test honest::inputs_follow_those_that_they_use ... ok
+test honest::native_code_answers_only_where_it_is_enabled ... ok
+test honest::the_built_in_texts_are_the_print_of_what_the_kernel_holds ... ok
+test honest::the_kernel_that_was_asked_for_checks ... ok
+test honest::the_proved_kernel_compares_a_shared_tail_once ... ok
+test honest::the_stack_is_as_large_as_was_asked ... ok
+test literals::a_body_that_fills_a_table_is_named_and_the_rest_is_checked ... ok
+test literals::a_literal_is_read_as_it_is_printed ... ok
+test literals::native_code_agrees_with_the_built_in_definitions ... ok
+test literals::what_is_no_literal_is_refused ... ok
+test mixed::files_of_two_states_do_not_prove_false ... ok
+test shown::a_constructor_whose_name_another_shares_is_shown_with_its_sort ... ok
+test shown::a_file_is_shown_as_its_text_is ... ok
+test shown::a_statement_comes_after_all_that_it_mentions ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 59.20s
+
+     Running tests\with_elab\main.rs (target\debug\build\antt-core/443f6dbddb5e3276\out\antt_core_with_elab-443f6dbddb5e3276.exe)
+
+running 11 tests
+test made::the_built_in_items_are_the_elaborators ... ok
+test made::the_format_is_the_elaborators ... ok
+test made::the_kernels_have_the_built_in_definitions_as_the_session_writes_them ... ok
+test made::the_kernels_type_all_built_in_definitions ... ok
+test written::a_part_and_a_file_with_no_reads_are_sealed_as_the_elaborator_seals_them ... ok
+test written::a_print_with_literals_reads_back_as_the_same_trees ... ok
+test written::a_statement_that_is_too_long_as_a_tree_is_not_shown ... ok
+test written::libraries_are_checked_again ... ok
+test written::the_type_of_a_body_that_is_opened_is_checked_apart ... ok
+test written::two_calls_on_much_fuel_are_computed ... ok
+test written::what_a_check_left_unfinished_is_told_as_missing ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.44s
+

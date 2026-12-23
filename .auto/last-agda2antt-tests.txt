@@ -1,0 +1,8 @@
+   Compiling agda2antt v0.0.0 (C:\git\c\Rattle\antt\tools\agda2antt)
+    Finished `test` profile [optimized] target(s) in 0.23s
+     Running tests\the_project_file_first.rs (target\debug\build\agda2antt/c269d355af6795a0\out\the_project_file_first-c269d355af6795a0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

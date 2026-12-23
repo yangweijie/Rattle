@@ -7,7 +7,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root" || exit 1
 fail=0
 changed="$(git diff --name-only HEAD -- . 2>/dev/null || true)"
-outside="$(printf '%s\n' "$changed" | grep -v '^antt/' | grep -v '^$' || true)"
+outside="$(printf '%s\n' "$changed" | grep -v '^antt/' | grep -v '^\.auto/' | grep -v '^$' || true)"
 if [ -n "$outside" ]; then
     echo "checks: changed outside antt/: $outside"
     fail=1

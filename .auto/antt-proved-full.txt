@@ -1,0 +1,57 @@
+   Compiling antt-proved v0.0.0 (C:\git\c\Rattle\antt\kernels\proved)
+    Finished `test` profile [optimized] target(s) in 0.65s
+     Running unittests src\lib.rs (target\debug\build\antt-proved/38454a3841452ef2\out\antt_proved-38454a3841452ef2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\far.rs (target\debug\build\antt-proved/46d73b3ec5cba763\out\antt_proved_far-46d73b3ec5cba763.exe)
+
+running 8 tests
+test a_dimension_never_passes_as_a_term ... ok
+test a_parameter_is_tested_after_a_text_that_holds_it ... ok
+test a_shared_text_is_tested_under_its_second_scope ... ok
+test a_text_under_terms_alone_is_walked_again_once ... ok
+test closed_fields_of_a_record_type_count_as_steps ... ok
+test dimensions_count_as_steps_at_each_face ... ok
+test equal_texts_are_walked_as_one ... ok
+test wide_parameters_stay_within_the_least_limit_of_bytes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.60s
+
+     Running tests\sessions.rs (target\debug\build\antt-proved/e22b656231820f3c\out\antt_proved_sessions-e22b656231820f3c.exe)
+
+running 6 tests
+test a_large_body_comes_back_for_a_task_that_does_not_name_it ... ok
+test long_lists_that_many_nodes_copy_meet_a_limit ... ok
+test many_sessions_at_once ... ok
+test the_census_counts_what_came_on_trust ... ok
+test the_census_finds_a_body_that_never_came ... ok
+test threads_shelve_bodies_and_take_them_back ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.05s
+
+     Running tests\threads.rs (target\debug\build\antt-proved/b287e302c14f0a55\out\antt_proved_threads-b287e302c14f0a55.exe)
+
+running 5 tests
+test a_symbol_entails_the_closure_of_its_wide_bound ... ok
+test threads_cannot_close_a_circle_of_gifts ... ok
+test threads_find_equal_terms_equal ... ok
+test threads_give_one_id_one_body ... ok
+test threads_read_trees_that_outlast_a_shut_door ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.63s
+
+     Running tests\ulimit.rs (target\debug\build\antt-proved/421d5aee701f23cb\out\antt_proved_ulimit-421d5aee701f23cb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests antt_proved
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
