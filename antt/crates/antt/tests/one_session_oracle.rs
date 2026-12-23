@@ -543,7 +543,9 @@ fn both_ways(root: &Path, stack: Stack, natives: NativeSet) -> (usize, Vec<Strin
                 differs_from_fresh(&fresh, &copied),
             );
             let modules_files = |mut all: BTreeMap<String, Vec<u8>>| {
-                all.retain(|name, _| !name.starts_with("records/"));
+                all.retain(|name, _| {
+                    !name.replace(std::path::MAIN_SEPARATOR, "/").starts_with("records/")
+                });
                 all
             };
             let before = modules_files(files.clone());
