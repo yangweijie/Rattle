@@ -154,14 +154,19 @@ fn each_limit_ends_with_3() {
     ends(&[&wide], 0, &[]);
     ends(&["--memory-limit", "1MiB", &wide], 3, &[]);
     ends(&["--arena-nodes", "65536", &wide], 3, &["--arena-nodes"]);
-    ends(
-        &["--process-memory", "1MiB", &wide],
-        3,
-        &["--process-memory"],
-    );
+    if cfg!(unix) {
+        // (--process-memory is Linux only; elsewhere the flag is not a running limit)
+        ends(
+            &["--process-memory", "1MiB", &wide],
+            3,
+            &["--process-memory"],
+        );
+    }
 }
 
 #[test]
+#[cfg(unix)]
+// (Unix only: --process-memory ends the process on Linux; elsewhere the flag does not watch memory.)
 fn a_stop_for_memory_names_what_was_being_checked() {
     let (nat, add) = ("\"Prim.Native.Nat.ℕ\"", "\"Prim.Native.Nat.◌+◌\"");
     let deep =
@@ -449,10 +454,13 @@ fn a_wrong_call_ends_with_2() {
     ends(&["-j", "1", "-j", "2", "x"], 2, &["given twice"]);
     ends(&[&dir.at("nothing")], 2, &["nothing"]);
     ends(&[&dir.at("")], 1, &["hold no item"]);
-    ends(&[&dir.put("\u{1b}", "")], 2, &["\\u{1b}\" is no folder"]);
     ends(&["-j", "\u{1b}"], 2, &["\\u{1b}"]);
-    let pipe = dir.at("pipe.core.antt");
-    let made = std::process::Command::new("mkfifo").arg(&pipe).status();
-    assert!(made.expect("it runs").success());
-    ends(&[&pipe], 2, &["not a regular file"]);
+    if cfg!(unix) {
+        // (Windows filenames cannot hold control characters, and has no mkfifo)
+        ends(&[&dir.put("\u{1b}", "")], 2, &["\\u{1b}\" is no folder"]);
+        let pipe = dir.at("pipe.core.antt");
+        let made = std::process::Command::new("mkfifo").arg(&pipe).status();
+        assert!(made.expect("it runs").success());
+        ends(&[&pipe], 2, &["not a regular file"]);
+    }
 }

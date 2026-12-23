@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! The test runs again in a process of its own, under a limit of 1 GiB.
-#![cfg(not(miri))]
+//! (Unix only: Windows has no `ulimit -v`/`-d`, and its `sh` cannot set one.)
+#![cfg(all(not(miri), unix))]
 
 fn is_limited(test: &str) -> bool {
     let inner = std::env::var("LIMITED").is_ok();

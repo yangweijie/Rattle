@@ -229,13 +229,16 @@ fn no_axiom_hides_behind_its_name() {
         &["two level parameters of one name"],
     );
     // (a line end, an escape and a change of direction, in an item's name and in a file's)
-    let odd = "axiom \"a\\u{a}\\u{1b}\\u{202e}\" : Type 0\n";
-    let (status, said) = core(&[&dir.put("\u{1b}\u{202e}.core.antt", odd)]);
-    assert_eq!(status, 1);
-    assert!(said.contains("a\\u{a}\\u{1b}\\u{202e}"), "{said}");
-    dir.put("\u{1b}\n/\u{202e}.oantt", forged("N", FALSE, ""));
-    let said = said + &core(&[&dir.at("\u{1b}\n")]).1;
-    assert!(!said.contains(['\u{1b}', '\u{202e}']), "{said:?}");
+    // (Windows filenames cannot hold control characters or a plain slash)
+    if cfg!(unix) {
+        let odd = "axiom \"a\\u{a}\\u{1b}\\u{202e}\" : Type 0\n";
+        let (status, said) = core(&[&dir.put("\u{1b}\u{202e}.core.antt", odd)]);
+        assert_eq!(status, 1);
+        assert!(said.contains("a\\u{a}\\u{1b}\\u{202e}"), "{said}");
+        dir.put("\u{1b}\n/\u{202e}.oantt", forged("N", FALSE, ""));
+        let said = said + &core(&[&dir.at("\u{1b}\n")]).1;
+        assert!(!said.contains(['\u{1b}', '\u{202e}']), "{said:?}");
+    }
 }
 
 #[test]

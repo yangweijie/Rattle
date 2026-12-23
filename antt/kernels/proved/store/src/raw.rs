@@ -146,16 +146,22 @@ fn map(at: usize, len: usize) -> Option<usize> {
 }
 
 /// Fresh memory at that address, or anywhere if it is 0. It replaces no mapping.
+#[cfg(unix)]
+fn reserve_span(at: usize, len: usize) -> Option<usize> {
+    map(at, len)
+}
+
+/// Reserves `len` bytes at `at`, or anywhere if it is 0, without committing them. The
+/// reservation is committed in pieces by [`commit`], as [`grow`] asks for room.
 #[cfg(windows)]
-fn map(at: usize, len: usize) -> Option<usize> {
-    // read and write; reserved and committed whole
+fn reserve_span(at: usize, len: usize) -> Option<usize> {
     // SAFETY: the address is a reservation request, so nothing that is mapped moves, and a
     // VirtualAlloc at an address that is not free fails rather than replacing it.
     let base = unsafe {
         win::VirtualAlloc(
             at as *mut std::ffi::c_void,
             len,
-            win::MEM_RESERVE | win::MEM_COMMIT,
+            win::MEM_RESERVE,
             win::PAGE_READWRITE,
         )
     } as usize;
@@ -164,6 +170,24 @@ fn map(at: usize, len: usize) -> Option<usize> {
         return None;
     }
     (base != 0).then_some(base)
+}
+
+/// Commits `len` bytes that already lie inside a reservation made by [`reserve_span`].
+#[cfg(windows)]
+fn commit(at: usize, len: usize) -> bool {
+    if len == 0 {
+        return true;
+    }
+    // SAFETY: the range lies inside this arena's reservation, which no other mapping shares.
+    let done = unsafe {
+        win::VirtualAlloc(
+            at as *mut std::ffi::c_void,
+            len,
+            win::MEM_COMMIT,
+            win::PAGE_READWRITE,
+        )
+    };
+    !done.is_null()
 }
 
 /// Asks for large pages past the first 8 MiB.
@@ -181,11 +205,25 @@ fn large_pages(_a: &Arena) {}
 /// # Safety
 /// No node of the arena may be read after `reset` or its drop.
 pub unsafe fn reserve(lasting: bool, bytes: usize) -> (Arena, Cells) {
-    let found = hint::places(bytes).find_map(|(at, size)| Some((map(at, size)?, size, at != 0)));
-    let Some((base, size, grows)) = found else {
+    let found = hint::places(bytes).find_map(|(at, size)| Some((reserve_span(at, size)?, size, at != 0)));
+    let Some((base, reserved, grows)) = found else {
         hint::no_room()
     };
-    let most = if grows { bytes } else { size };
+    let most = if grows { bytes } else { reserved };
+    // On Windows a 128 GiB heap is reserved whole and committed only as it grows: committing
+    // the whole at once would exhaust the commit limit (Linux maps it lazily with MAP_NORESERVE).
+    #[cfg(windows)]
+    let size = {
+        const FIRST: usize = 1 << 21;
+        let first = reserved.min(FIRST);
+        if !commit(base, first) {
+            unmap(base, reserved);
+            hint::no_room()
+        }
+        first
+    };
+    #[cfg(not(windows))]
+    let size = reserved;
     let arena = Arena {
         base,
         next: base,
@@ -217,8 +255,19 @@ fn grow(a: &mut Arena, next: usize) {
     let size = (need + need / 4).next_multiple_of(1 << 21).min(a.most);
     // (the tables that go with the nodes have to fit too)
     hint::want_room(size - a.size + if a.task == 0 { size / 4 } else { size });
-    map(a.base + a.size, size - a.size).unwrap_or_else(|| hint::no_room());
-    (a.size, a.end) = (size, a.base + size.min(a.limit));
+    #[cfg(windows)]
+    {
+        let size = size.max(a.size);
+        if !commit(a.base + a.size, size - a.size) {
+            hint::no_room();
+        }
+        (a.size, a.end) = (size, a.base + size.min(a.limit));
+    }
+    #[cfg(not(windows))]
+    {
+        map(a.base + a.size, size - a.size).unwrap_or_else(|| hint::no_room());
+        (a.size, a.end) = (size, a.base + size.min(a.limit));
+    }
     large_pages(a);
 }
 

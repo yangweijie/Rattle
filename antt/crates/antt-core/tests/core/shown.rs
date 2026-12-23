@@ -197,6 +197,8 @@ fn a_constructor_whose_name_another_shares_is_shown_with_its_sort() {
 }
 
 #[test]
+#[cfg(unix)]
+// (Unix only: /dev/full rejects writes with ENOSPC.)
 fn a_print_that_cannot_be_written_is_no_yes() {
     let dir = Scratch::new("full");
     let run = std::process::Command::new(env!("CARGO_BIN_EXE_antt-core"))
