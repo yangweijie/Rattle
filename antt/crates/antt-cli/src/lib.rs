@@ -162,7 +162,7 @@ fn usage_text(registry: NativeRegistry) -> String {
          a step is a term node evaluated, a definition unfolded, a rule applied, a comparison taken up, a value node read back, or a node or binder that the elaborator takes up or its substitution visits,\n\
          and a task that goes past either limit is refused with [ResourceLimit] (but a declaration whose fault antt had found, and was putting into words when the limit came, is refused with that fault's kind). Each step of the limit also allows 32 parts of very large terms (arguments on one head, dimensions or faces of one extension type, definitions of one chain in which each unfolds to the next, fields or parameters of one record or data type, levels of one reference, entries of one context beneath which something is left to be filled in) to be copied or read again, work that steps do not count; a task past that is refused the same way, and --step-limit raises both. In an item's check, values past the first 512 MiB count as steps too. SIZE is a whole number with its unit, MiB or GiB: 16GiB, 512MiB. N threads (-j N) can hold N tasks' values at once. The cache stays on under both:\n\
          a cached module states the two limits it was checked under, and the room of the term arena (--arena-nodes), and a run uses it when it has that step limit and at least that memory and room (that very memory, if the module's check met it): so the first run under another step limit checks again all that it imports. When one of the two limits is not the default, `antt check` says so on its summary line and `antt report` under \"trust\"; a rejected core file, a file that does not parse or is no module of its library, `nf`, `type` and `print` do not\n\
-         --process-memory SIZE (every command takes it): the most memory that the process may hold, all told (default: nine tenths of the machine's memory, or of the container's). antt looks at least once a second, and every 10 ms near SIZE. Past SIZE it says so in one line and ends at once with exit status 3: no verdict, no report, nothing more saved. SIZE limits the whole run, not any one declaration, so the cache does not record it: a run over the cache holds less, and can pass where --no-cache is stopped. On Linux only\n\
+         --process-memory SIZE (every command takes it): the most memory that the process may hold, all told (default: nine tenths of the machine's memory, or of the container's). antt looks at least once a second, and every 10 ms near SIZE. Past SIZE it says so in one line and ends at once with exit status 3: no verdict, no report, nothing more saved. SIZE limits the whole run, not any one declaration, so the cache does not record it: a run over the cache holds less, and can pass where --no-cache is stopped.\n\
          -j N: up to N threads at work (default: the CPUs available, at most 8). They share the kernel's check of a core file's items (.core.antt); `antt check DIR` also reads cached files ahead on as many. What is said here of `antt check DIR` holds of `antt report DIR`.\n\
          From -j 2 on `antt check DIR` also elaborates up to N modules of the project side by side, on threads; `antt check FILE`, nf, type and print do the same with the modules that FILE's imports reach. Each thread has --memory-limit to itself for a task, and up to as much again for each tactic's call that runs inside it. When some of the N are idle, they check the bodies of a long file's abstract definitions.\n\
          Verdicts and printed lines do not depend on N, except times, `antt report DIR`'s \"arena\", --timings' last line, the counts of what was opened of the cache, and a run in which the term arena fills (it takes an arena far below the default): that can end with another exit status than at -j 1, at another module and with other lines, and -j N can be refused where -j 1 passes (docs/parallelism.md, \"The exceptions\"). (docs/parallelism.md, \"Known edges\", lists three rarer differences, each met only at a memory or stack limit or where a folder of the cache cannot be written.)\n\
@@ -334,7 +334,7 @@ const FLAGS: [(&str, &str); 25] = [
     ),
     (
         "--process-memory",
-        "the most memory that the whole run may hold; past it antt says so in one line and ends with exit status 3 (Linux only)",
+        "the most memory that the whole run may hold; past it antt says so in one line and ends with exit status 3",
     ),
 ];
 
@@ -5227,7 +5227,11 @@ fn lsp(registry: NativeRegistry, kernel: Option<kernel::Given>) -> ExitCode {
 fn process_memory() -> Result<u64, ExitCode> {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let given = take_process_memory(&mut args)?;
-    Ok(given.or_else(antt_meter::default_limit).unwrap_or(u64::MAX))
+    #[cfg(windows)]
+    let default = || antt_process_sys::total_phys().map(|most| most / 10 * 9);
+    #[cfg(not(windows))]
+    let default = antt_meter::default_limit;
+    Ok(given.or_else(default).unwrap_or(u64::MAX))
 }
 
 /// What is done when the process holds more than `limit` bytes: one line on
@@ -5291,9 +5295,13 @@ fn on_kernel_stack_holding(
     let thread = std::thread::Builder::new()
         .name("antt-terms".into())
         .stack_size(stack);
-    // (`run` has refused a SIZE that cannot be read)
+    // (`run_with` has refused a SIZE that cannot be read)
     let limit = process_memory().unwrap_or(u64::MAX);
-    let ended = antt_meter::run(thread, limit, out_of_room(limit), move |hold| {
+    #[cfg(windows)]
+    let resident = || antt_process_sys::working_set().unwrap_or(0);
+    #[cfg(not(windows))]
+    let resident = || antt_meter::resident().unwrap_or(0);
+    let ended = antt_meter::run_with(thread, limit, resident, out_of_room(limit), move |hold| {
         f(antt_terms::StackBudget::at_thread_entry(stack), hold)
     });
     match ended {
@@ -6930,7 +6938,14 @@ fn quiet_resource_limit_unwinds() {
     }));
 }
 
-/// Peak resident set size of this process in MB (Linux `VmHWM`), 0 where unavailable.
+/// Peak resident set size of this process in MB (Linux `VmHWM`; Windows the peak
+/// working set), 0 where unavailable.
+#[cfg(windows)]
+fn peak_rss_mb() -> u64 {
+    antt_process_sys::peak_working_set().map_or(0, |bytes| bytes >> 20)
+}
+
+#[cfg(not(windows))]
 fn peak_rss_mb() -> u64 {
     std::fs::read_to_string("/proc/self/status")
         .ok()

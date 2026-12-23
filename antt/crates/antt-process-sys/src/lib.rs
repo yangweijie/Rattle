@@ -170,3 +170,119 @@ pub fn pid_alive(pid: u32) -> bool {
         GetLastError() == ERROR_ACCESS_DENIED
     }
 }
+
+/// The memory of this process and of the machine, on Windows: the working set and its
+/// peak, the committed bytes (`PageFileUsage`), and the physical memory total and
+/// available. `None` where the system call fails.
+#[cfg(windows)]
+pub fn memory() -> Option<(u64, u64, u64, u64, u64)> {
+    #[repr(C)]
+    struct Counters {
+        cb: u32,
+        page_fault_count: u32,
+        peak_working_set: usize,
+        working_set: usize,
+        quota_peak_paged_pool: usize,
+        quota_paged_pool: usize,
+        quota_peak_nonpaged_pool: usize,
+        quota_nonpaged_pool: usize,
+        pagefile_usage: usize,
+        peak_pagefile_usage: usize,
+    }
+    #[repr(C)]
+    struct Status {
+        dw_length: u32,
+        dw_memory_load: u32,
+        total_phys: u64,
+        avail_phys: u64,
+        total_pagefile: u64,
+        avail_pagefile: u64,
+        total_virtual: u64,
+        avail_virtual: u64,
+        avail_extended_virtual: u64,
+    }
+    #[link(name = "psapi")]
+    unsafe extern "system" {
+        fn GetProcessMemoryInfo(
+            process: *mut core::ffi::c_void,
+            counters: *mut Counters,
+            size: u32,
+        ) -> i32;
+    }
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetCurrentProcess() -> *mut core::ffi::c_void;
+        fn GlobalMemoryStatusEx(status: *mut Status) -> i32;
+    }
+    // SAFETY: the two calls only read this process's and the machine's figures; each
+    // struct is written by the call, with its size first, and read after the call says
+    // it succeeded.
+    unsafe {
+        let mut counters = Counters {
+            cb: core::mem::size_of::<Counters>() as u32,
+            page_fault_count: 0,
+            peak_working_set: 0,
+            working_set: 0,
+            quota_peak_paged_pool: 0,
+            quota_paged_pool: 0,
+            quota_peak_nonpaged_pool: 0,
+            quota_nonpaged_pool: 0,
+            pagefile_usage: 0,
+            peak_pagefile_usage: 0,
+        };
+        let asked = GetProcessMemoryInfo(
+            GetCurrentProcess(),
+            &mut counters,
+            core::mem::size_of::<Counters>() as u32,
+        );
+        if asked == 0 {
+            return None;
+        }
+        let mut status = Status {
+            dw_length: core::mem::size_of::<Status>() as u32,
+            dw_memory_load: 0,
+            total_phys: 0,
+            avail_phys: 0,
+            total_pagefile: 0,
+            avail_pagefile: 0,
+            total_virtual: 0,
+            avail_virtual: 0,
+            avail_extended_virtual: 0,
+        };
+        if GlobalMemoryStatusEx(&mut status) == 0 {
+            return None;
+        }
+        Some((
+            counters.working_set as u64,
+            counters.peak_working_set as u64,
+            counters.pagefile_usage as u64,
+            status.total_phys,
+            status.avail_phys,
+        ))
+    }
+}
+
+/// This process's resident bytes (`WorkingSetSize`), on Windows.
+#[cfg(windows)]
+pub fn working_set() -> Option<u64> {
+    memory().map(|(working_set, _, _, _, _)| working_set)
+}
+
+/// This process's peak resident bytes, on Windows.
+#[cfg(windows)]
+pub fn peak_working_set() -> Option<u64> {
+    memory().map(|(_, peak, _, _, _)| peak)
+}
+
+/// The machine's total physical memory, on Windows.
+#[cfg(windows)]
+pub fn total_phys() -> Option<u64> {
+    memory().map(|(_, _, _, total, _)| total)
+}
+
+/// The machine's available physical memory, on Windows.
+#[cfg(windows)]
+pub fn avail_phys() -> Option<u64> {
+    memory().map(|(_, _, _, _, avail)| avail)
+}
+

@@ -14,7 +14,7 @@
 //! A program that links antt and runs its work by `antt_terms::with_large_stack` calls [`run`] in its
 //! place.
 //!
-//! Linux alone ([`resident`]): elsewhere nothing is watched.
+//! Linux alone ([`resident`]); a Windows host passes its own reading to [`run_with`].
 #![forbid(unsafe_code)]
 
 use std::fs::File;
@@ -280,13 +280,16 @@ impl Drop for Wake {
 }
 
 /// Runs `work` on a new thread made by `thread` and waits for it, as `spawn` and `join` do. While
-/// it waits, this thread looks at what the process holds. Once that is more than `limit` bytes it calls `over` with the figure, which
+/// it waits, this thread looks at what the process holds, by `resident` — [`resident`] itself on
+/// Linux, or a host's own on Windows, where std has no safe reading. Once that is more than `limit`
+/// bytes it calls `over` with the figure, which
 /// is to end the process. (If `over` returns, the work is waited for and nothing more is looked at.)
 ///
 /// Until then this thread allocates nothing and takes no lock, so a host's work may `fork`.
-pub fn run<T: Send + 'static>(
+pub fn run_with<T: Send + 'static>(
     thread: Builder,
     limit: u64,
+    resident: impl Fn() -> u64,
     over: impl FnOnce(u64),
     work: impl FnOnce(Hold) -> T + Send + 'static,
 ) -> std::io::Result<std::thread::Result<T>> {
@@ -297,7 +300,7 @@ pub fn run<T: Send + 'static>(
         work(hold)
     })?;
     while !ended.load(Ordering::Acquire) {
-        let held = resident().unwrap_or(0);
+        let held = resident();
         if held > limit {
             held_off.during(|| over(held));
             break;
@@ -305,6 +308,16 @@ pub fn run<T: Send + 'static>(
         std::thread::park_timeout(rest(held, limit));
     }
     Ok(working.join())
+}
+
+/// [`run_with`] with [`resident`], which says what this process holds on Linux.
+pub fn run<T: Send + 'static>(
+    thread: Builder,
+    limit: u64,
+    over: impl FnOnce(u64),
+    work: impl FnOnce(Hold) -> T + Send + 'static,
+) -> std::io::Result<std::thread::Result<T>> {
+    run_with(thread, limit, || resident().unwrap_or(0), over, work)
 }
 
 #[cfg(test)]

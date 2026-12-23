@@ -488,16 +488,13 @@ fn what_else_the_document_says() {
         limits["arena_nodes"].as_u64().is_some_and(|n| n > 0),
         "{limits}"
     );
-    // (a default process-memory limit is read from Linux's memory figures; Windows has none)
-    #[cfg(not(windows))]
+    // (a default process-memory limit is read from the machine's memory figures)
     assert!(
         limits["process_memory_bytes"]
             .as_u64()
             .is_some_and(|n| n > 0),
         "{limits}"
     );
-    #[cfg(windows)]
-    assert_eq!(limits["process_memory_bytes"], Value::Null, "{limits}");
     // (and how full the arena is: four tables; the nodes' room is the limit's, and so is each run table's)
     let arena = in_order["arena"].as_object().expect("an object");
     assert_eq!(arena.len(), 4, "{arena:?}");
