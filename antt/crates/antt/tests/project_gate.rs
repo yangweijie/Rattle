@@ -203,7 +203,8 @@ fn every_project_is_held_to_something() {
         let folder = file.parent().expect("a file lies in a folder");
         let shown = (folder.strip_prefix(&root).expect("found below it"))
             .display()
-            .to_string();
+            .to_string()
+            .replace(std::path::MAIN_SEPARATOR, "/");
         let listed = ELSEWHERE.iter().position(|(entry, _, _)| {
             *entry == shown || (entry.ends_with('/') && shown.starts_with(entry))
         });
