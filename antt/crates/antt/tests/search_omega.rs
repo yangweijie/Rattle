@@ -564,26 +564,22 @@ fn a_goal_that_prints_long_takes_about_as_long_to_prove() {
              {above}abbrev Need : ℕ → Type 0\nNeed n = Holds ({goal}) → {goal}\n{below}{calls}"
         );
         let (dir, cache) = project(tag, &text);
-        let run = format!(
-            "'{}' check '{}' > /dev/null; echo $?; times",
-            common::antt_program(),
-            dir.join("Lib.antt").display()
-        );
-        let out = (Command::new("sh").args(["-c", &run]))
-            .env("ANTT_CACHE_DIR", cache)
-            .env("LC_ALL", "C")
+        let started = std::time::Instant::now();
+        let out = Command::new(common::antt_program())
+            .env("ANTT_CACHE_DIR", &cache)
+            .arg("check")
+            .arg(dir.join("Lib.antt"))
             .output()
-            .expect("sh runs");
+            .expect("antt runs");
+        let seconds = started.elapsed().as_secs_f64();
         let _ = std::fs::remove_dir_all(&dir);
-        let said = String::from_utf8_lossy(&out.stdout).into_owned();
-        let lines: Vec<&str> = said.lines().collect();
-        assert_eq!(lines[0], "0", "{}", String::from_utf8_lossy(&out.stderr));
-        // (the children's line, `0m1.23s 0m0.04s`: in user code, in the system)
-        let of = |t: &str| {
-            let (m, s) = (t.trim_end_matches('s').split_once('m')).expect("minutes and seconds");
-            m.parse::<f64>().expect("minutes") * 60.0 + s.parse::<f64>().expect("seconds")
-        };
-        lines[2].split_whitespace().map(of).sum::<f64>()
+        assert_eq!(
+            out.status.code(),
+            Some(0),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        seconds
     };
     // (the first run fills the cache with the libraries)
     seconds("libraries", false);
