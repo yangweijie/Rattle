@@ -1,0 +1,7 @@
+Release antt CLI smoke on ant/docs/primer (Windows x86-64, cachedir /tmp/antt-release-cli):
+- antt check --no-cache --allow-holes .                              -> exit 0 (90 modules, 2334 declarations admitted, 0 not, 0.95 s)
+- antt report --no-cache --allow-holes src/Toy.antt                  -> exit 0 (79718 bytes JSON)
+- antt info --no-cache --json src/Toy.antt                           -> exit 0 (50690 bytes JSON)
+- antt fmt --check src/Toy.antt                                      -> exit 0
+- antt tokens --no-cache src/Toy.antt                                -> exit 0 (413772 bytes JSON)
+- antt nf --no-cache src/Toy.antt tri_meet                           -> exit 0 (normal form printed)
