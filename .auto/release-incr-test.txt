@@ -1,0 +1,230 @@
+15:57:16
+warning: structure field `dwOemId` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:139:13
+    |
+139 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:140:13
+    |
+140 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:141:13
+    |
+141 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:142:13
+    |
+142 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:143:13
+    |
+143 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:144:13
+    |
+144 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:145:13
+    |
+145 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:146:13
+    |
+146 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:147:13
+    |
+147 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:148:13
+    |
+148 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-appendvec` (lib) generated 10 warnings
+warning: constant `THERE` is never used
+  --> crates\antt-values\src\raw.rs:63:15
+   |
+63 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> crates\antt-values\src\raw.rs:65:15
+   |
+65 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+  --> crates\antt-values\src\raw.rs:83:13
+   |
+83 |         pub dwOemId: u32,
+   |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+  --> crates\antt-values\src\raw.rs:84:13
+   |
+84 |         pub dwPageSize: u32,
+   |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:85:13
+   |
+85 |         pub lpMinimumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:86:13
+   |
+86 |         pub lpMaximumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+  --> crates\antt-values\src\raw.rs:87:13
+   |
+87 |         pub dwActiveProcessorMask: usize,
+   |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+  --> crates\antt-values\src\raw.rs:88:13
+   |
+88 |         pub dwNumberOfProcessors: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+  --> crates\antt-values\src\raw.rs:89:13
+   |
+89 |         pub dwProcessorType: u32,
+   |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+  --> crates\antt-values\src\raw.rs:90:13
+   |
+90 |         pub dwAllocationGranularity: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+  --> crates\antt-values\src\raw.rs:91:13
+   |
+91 |         pub dwProcessorLevel: u16,
+   |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+  --> crates\antt-values\src\raw.rs:92:13
+   |
+92 |         pub dwProcessorRevision: u16,
+   |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:121:13
+    |
+121 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+    Finished `release` profile [optimized] target(s) in 0.09s
+     Running tests\incremental_oracle.rs (target\release\build\antt/80b976f0492f723e\out\incremental_oracle-80b976f0492f723e.exe)
+
+running 1 test
+test incremental_oracle_every_edit_of_the_fixture ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1417.02s
+
+rc=0
+16:20:53
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1417.02s
+DONE

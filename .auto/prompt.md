@@ -250,7 +250,7 @@ Segment 36 (metric `written_edits_failures` = incremental_oracle 的 written-dow
 - 修法（仅测试）：`every_edit_as_lines` 的 `file` 用 `MAIN_SEPARATOR`→`/` 归一化后再 strip_prefix/写 JSONL（commit c6a94a1）
 - (keep 0) 1 → 0；checks exit 0
 
-全量回归（未入账）：antt-elab lib 全量单线程 `6331 passed, 0 failed, 43 ignored`（3763.81 s，exit 0，日志 `.auto/full-elab.txt`）；workspace lib 除 antt-elab 全量单线程 773 passed / 0 failed / 1 ignored（exit 0，日志 `.auto/workspace-lib.txt`）；集成测试全量逐目标运行 202 个目标：200 个 0 失败、incremental_oracle 1800 s 超时（仅 `every_edit_of_the_fixture` 未完整跑完）、`report` 目标名无效（补跑 `antt_report` 19/19 通过，日志 `.auto/full-integration.txt`、`.auto/antt-report-full.txt`）。
+全量回归（未入账）：antt-elab lib 全量单线程 `6331 passed, 0 failed, 43 ignored`（3763.81 s，exit 0，日志 `.auto/full-elab.txt`）；workspace lib 除 antt-elab 全量单线程 773 passed / 0 failed / 1 ignored（exit 0，日志 `.auto/workspace-lib.txt`）；集成测试全量逐目标运行 202 个目标：200 个 0 失败、incremental_oracle 1800 s 超时（仅 `every_edit_of_the_fixture` 未完整跑完）、`report` 目标名无效（补跑 `antt_report` 19/19 通过，日志 `.auto/full-integration.txt`、`.auto/antt-report-full.txt`）。release 补跑 `incremental_oracle_every_edit_of_the_fixture`：1 passed / 0 failed（1417.02 s，日志 `.auto/release-incr-test.txt`）。至此 202 个集成目标全部通过；上游 `ignored` 的 `every_edit_of_lib` 仍跳过。
 
 Segment 37 (metric `faults_failures` = elab faults 组失败测试数，lower):
 - 重计算 elab 组抽样：faults 71 passed / 1 failed（`every_catch_of_a_panic_in_this_crate_is_known`，期望源文件名 `/` 而 Windows 扫描得 `\`）；filled 23 passed / 7 ignored；tactics 62 passed / 0 failed
