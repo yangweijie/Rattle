@@ -1,0 +1,7 @@
+Release smoke after enabling the proved kernel on Windows (Windows x86-64):
+- cargo build --release -p antt -p antt-core: Finished release profile in 56.59s, rc=0
+- target/release/antt.exe check --no-cache --allow-holes docs/primer:
+  .\antt-project.json: 2 libraries checked together: 90 module(s), 2334 declaration(s) admitted, 0 not, in 0.80 s
+  exit status 0
+- target/release/antt-core.exe --help / usage: prints kernel proved|new|both (exit 0)
+(antt-core has no check/--allow-holes flags; it takes compiled core inputs, whose integration tests passed.)
