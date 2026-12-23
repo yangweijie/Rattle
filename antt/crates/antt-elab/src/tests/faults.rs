@@ -1197,7 +1197,8 @@ fn every_catch_of_a_panic_in_this_crate_is_known() {
                 .strip_prefix(&src)
                 .expect("under src")
                 .display()
-                .to_string();
+                .to_string()
+                .replace(std::path::MAIN_SEPARATOR, "/");
             (n > 0).then_some((name, n))
         })
         .collect();
