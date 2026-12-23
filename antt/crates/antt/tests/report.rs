@@ -48,6 +48,25 @@ fn normalized(mut doc: serde_json::Value) -> serde_json::Value {
         }
     }
     zero(&mut doc, false);
+    // (goldens spell relative paths with `/`; Windows reports them with `\`)
+    fn slashes(v: &mut serde_json::Value) {
+        match v {
+            serde_json::Value::Object(m) => {
+                for (k, x) in m.iter_mut() {
+                    if k == "file" {
+                        if let Some(s) = x.as_str() {
+                            *x = serde_json::json!(s.replace(std::path::MAIN_SEPARATOR, "/"));
+                        }
+                    } else {
+                        slashes(x);
+                    }
+                }
+            }
+            serde_json::Value::Array(a) => a.iter_mut().for_each(slashes),
+            _ => {}
+        }
+    }
+    slashes(&mut doc);
     // (a declaration's `kernel` hashes move with every change to what it elaborates to, and its
     // `depends_on` with the prelude's names: `a_report_carries_the_kernels_view_of_each_declaration`
     // pins what they must satisfy, no golden holds them)
@@ -1558,7 +1577,9 @@ fn a_report_carries_an_imported_modules_diagnostics() {
     };
     let in_file = |span: &serde_json::Value, tail: &str| {
         assert!(
-            span["file"].as_str().is_some_and(|f| f.ends_with(tail)),
+            span["file"]
+                .as_str()
+                .is_some_and(|f| f.replace(std::path::MAIN_SEPARATOR, "/").ends_with(tail)),
             "{span}"
         );
     };
