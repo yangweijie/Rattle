@@ -1,0 +1,144 @@
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt-export v0.0.0 (C:\git\c\Rattle\antt\crates\antt-export)
+warning: variable does not need to be mutable
+   --> crates\antt-export\tests\command.rs:125:9
+    |
+125 |     let mut cases: Vec<(&str, Make, &str, &str)> = vec![
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antt-export` (test "antt_export_command") generated 1 warning (run `cargo fix --test "antt_export_command" -p antt-export` to apply 1 suggestion)
+    Finished `test` profile [optimized] target(s) in 4.13s
+     Running unittests src\lib.rs (target\debug\build\antt-export/50c980ffbbb68c38\out\antt_export-50c980ffbbb68c38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\antt-export/468aca1f22a89ada\out\antt_export-468aca1f22a89ada.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\command.rs (target\debug\build\antt-export/9f6d87cfaf85185f\out\antt_export_command-9f6d87cfaf85185f.exe)
+
+running 10 tests
+test a_dependencys_modules_are_in_the_file ... ok
+test a_directory_that_cannot_be_exported_is_said_in_words ... ok
+test a_library_is_given_by_its_source_root ... ok
+test a_part_has_the_marks_of_signatures ... ok
+test a_session_with_an_axiom_is_written_and_says_so ... ok
+test its_own_output_is_replaced ... ok
+test natives_go_by_the_flag ... ok
+test nothing_is_replaced_that_the_command_did_not_write ... ok
+test the_exit_statuses_are_as_the_page_says ... ok
+test the_header_names_what_is_unfoldable ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s
+
+     Running tests\parts.rs (target\debug\build\antt-export/1a58abeeed31d69e\out\antt_export_parts-1a58abeeed31d69e.exe)
+
+running 6 tests
+test a_librarys_part_is_the_same_on_threads_and_over_a_cache ... ok
+test a_part_has_the_sessions_digests ... ok
+test a_part_holds_its_items_and_names_what_they_mention ... ok
+test a_parts_bytes_go_by_names_and_terms_alone ... ok
+test a_whole_item_has_its_binders_names ... ok
+test a_withheld_body_can_only_be_named ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.98s
+
+     Running tests\vectors.rs (target\debug\build\antt-export/14c631fd54e8d8fc\out\antt_export_vectors-14c631fd54e8d8fc.exe)
+
+running 2 tests
+test the_messages_are_as_pinned ... ok
+test the_whole_file_is_as_pinned ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\asks_the_kernel.rs (target\debug\build\antt-export/9bd7c327751f29f7\out\asks_the_kernel-9bd7c327751f29f7.exe)
+
+running 4 tests
+test and_of_a_library_elaborated_from_source ... ok
+test and_of_a_session_with_numbers_that_hold_nothing ... ok
+test and_of_items_that_were_not_checked ... ok
+test what_the_file_says_of_a_name_is_what_the_kernel_says ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.65s
+
+     Running tests\digests.rs (target\debug\build\antt-export/40aadc444b68665c\out\digests-40aadc444b68665c.exe)
+
+running 3 tests
+test every_message_hashes_to_the_kernels_digest ... ok
+test every_subterm_of_a_definition_hashes_as_the_kernel_hashes_it ... ok
+test the_list_is_whole_and_in_an_order_that_puts_an_item_after_what_it_mentions ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.63s
+
+     Running tests\other_sessions.rs (target\debug\build\antt-export/d778896f3c13024b\out\other_sessions-d778896f3c13024b.exe)
+
+running 5 tests
+test a_native_literal_is_written_as_the_kernel_hashes_it ... ok
+test a_session_with_an_extension_enabled_is_not_clean ... ok
+test an_admitted_item_with_a_literal_mentions_the_literals_sort ... ok
+test an_assumed_definition_is_said_to_be_one ... ok
+test items_on_trust_are_said_to_be ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\reads_back.rs (target\debug\build\antt-export/2a10b08b3bc59d4c\out\reads_back-2a10b08b3bc59d4c.exe)
+
+running 4 tests
+test a_printed_library_reads_back_as_the_same_trees ... ok
+test a_printed_session_reads_back_as_the_same_trees ... ok
+test a_reader_written_from_the_description_takes_every_file_to_pieces ... ok
+test a_term_put_under_further_variables_is_the_kernels_shift_of_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.25s
+
+   Doc-tests antt_export
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
