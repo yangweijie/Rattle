@@ -1,0 +1,1216 @@
+   Compiling antt-meter v0.0.0 (C:\git\c\Rattle\antt\crates\antt-meter)
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: structure field `dwOemId` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:139:13
+    |
+139 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:140:13
+    |
+140 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:141:13
+    |
+141 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:142:13
+    |
+142 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:143:13
+    |
+143 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:144:13
+    |
+144 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:145:13
+    |
+145 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:146:13
+    |
+146 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:147:13
+    |
+147 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> crates\antt-appendvec\src\reserve.rs:148:13
+    |
+148 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+   Compiling antt-process-sys v0.0.0 (C:\git\c\Rattle\antt\crates\antt-process-sys)
+warning: `antt-appendvec` (lib) generated 10 warnings
+warning: `antt-appendvec` (lib test) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: method `zeros_unwritten` is never used
+    --> kernels\judge\src\machine.rs:1009:19
+     |
+ 327 | impl<'h> Machine<'h> {
+     | -------------------- method in this implementation
+...
+1009 |     pub(crate) fn zeros_unwritten(&mut self, n: usize) {
+     |                   ^^^^^^^^^^^^^^^
+     |
+     = note: requested on the command line with `-W dead-code`
+
+warning: constant `THERE` is never used
+  --> kernels\judge\src\raw.rs:92:15
+   |
+92 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+
+warning: constant `AHEAD` is never used
+  --> kernels\judge\src\raw.rs:94:15
+   |
+94 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+   --> kernels\judge\src\raw.rs:112:13
+    |
+112 |         pub dwOemId: u32,
+    |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+   --> kernels\judge\src\raw.rs:113:13
+    |
+113 |         pub dwPageSize: u32,
+    |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:114:13
+    |
+114 |         pub lpMinimumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+   --> kernels\judge\src\raw.rs:115:13
+    |
+115 |         pub lpMaximumApplicationAddress: *mut c_void,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+   --> kernels\judge\src\raw.rs:116:13
+    |
+116 |         pub dwActiveProcessorMask: usize,
+    |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+   --> kernels\judge\src\raw.rs:117:13
+    |
+117 |         pub dwNumberOfProcessors: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+   --> kernels\judge\src\raw.rs:118:13
+    |
+118 |         pub dwProcessorType: u32,
+    |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+   --> kernels\judge\src\raw.rs:119:13
+    |
+119 |         pub dwAllocationGranularity: u32,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+   --> kernels\judge\src\raw.rs:120:13
+    |
+120 |         pub dwProcessorLevel: u16,
+    |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+   --> kernels\judge\src\raw.rs:121:13
+    |
+121 |         pub dwProcessorRevision: u16,
+    |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+warning: `antt-judge` (lib test) generated 13 warnings
+warning: constant `THERE` is never used
+  --> crates\antt-values\src\raw.rs:63:15
+   |
+63 |     pub const THERE: i32 = 0;
+   |               ^^^^^
+   |
+   = note: requested on the command line with `-W dead-code`
+
+warning: constant `AHEAD` is never used
+  --> crates\antt-values\src\raw.rs:65:15
+   |
+65 |     pub const AHEAD: Option<i32> = None;
+   |               ^^^^^
+
+warning: structure field `dwOemId` should have a snake case name
+  --> crates\antt-values\src\raw.rs:83:13
+   |
+83 |         pub dwOemId: u32,
+   |             ^^^^^^^ help: convert the identifier to snake case: `dw_oem_id`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: structure field `dwPageSize` should have a snake case name
+  --> crates\antt-values\src\raw.rs:84:13
+   |
+84 |         pub dwPageSize: u32,
+   |             ^^^^^^^^^^ help: convert the identifier to snake case: `dw_page_size`
+
+warning: structure field `lpMinimumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:85:13
+   |
+85 |         pub lpMinimumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_minimum_application_address`
+
+warning: structure field `lpMaximumApplicationAddress` should have a snake case name
+  --> crates\antt-values\src\raw.rs:86:13
+   |
+86 |         pub lpMaximumApplicationAddress: *mut c_void,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `lp_maximum_application_address`
+
+warning: structure field `dwActiveProcessorMask` should have a snake case name
+  --> crates\antt-values\src\raw.rs:87:13
+   |
+87 |         pub dwActiveProcessorMask: usize,
+   |             ^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_active_processor_mask`
+
+warning: structure field `dwNumberOfProcessors` should have a snake case name
+  --> crates\antt-values\src\raw.rs:88:13
+   |
+88 |         pub dwNumberOfProcessors: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_number_of_processors`
+
+warning: structure field `dwProcessorType` should have a snake case name
+  --> crates\antt-values\src\raw.rs:89:13
+   |
+89 |         pub dwProcessorType: u32,
+   |             ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_type`
+
+warning: structure field `dwAllocationGranularity` should have a snake case name
+  --> crates\antt-values\src\raw.rs:90:13
+   |
+90 |         pub dwAllocationGranularity: u32,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_allocation_granularity`
+
+warning: structure field `dwProcessorLevel` should have a snake case name
+  --> crates\antt-values\src\raw.rs:91:13
+   |
+91 |         pub dwProcessorLevel: u16,
+   |             ^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_level`
+
+warning: structure field `dwProcessorRevision` should have a snake case name
+  --> crates\antt-values\src\raw.rs:92:13
+   |
+92 |         pub dwProcessorRevision: u16,
+   |             ^^^^^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `dw_processor_revision`
+
+warning: `antt-values` (lib test) generated 12 warnings
+   Compiling antt-core v0.0.0 (C:\git\c\Rattle\antt\crates\antt-core)
+   Compiling antt-cli v0.0.0 (C:\git\c\Rattle\antt\crates\antt-cli)
+    Finished `test` profile [optimized] target(s) in 3.43s
+     Running unittests src\lib.rs (target\debug\build\antt-appendvec/204e7421d8e9554e\out\antt_appendvec-204e7421d8e9554e.exe)
+
+running 17 tests
+test sha_ni::tests::a_cpu_that_has_the_instructions_is_used ... ok
+test sha_ni::tests::nist_vectors ... ok
+test sha_ni::tests::no_block_changes_nothing ... ok
+test tests::a_large_reservation_costs_nothing_until_written ... ok
+test tests::a_live_reader_reads_what_has_been_published_since ... ok
+test tests::a_reader_that_takes_the_node_length_first_can_read_whatever_a_visible_node_names ... ok
+test tests::a_reservation_above_isize_max_bytes_is_refused ... ok
+test tests::a_slot_written_before_its_entry_is_published_is_invisible_until_it_is ... ok
+test tests::an_index_probed_while_written_never_yields_an_unpublished_id ... ok
+test tests::capacity_is_a_refusal_not_growth ... ok
+test tests::push_publish_get_truncate ... ok
+test tests::readers_chasing_a_publishing_writer_see_only_written_values ... ok
+test tests::reading_past_the_published_length_panics - should panic ... ok
+test tests::the_index_finds_what_was_inserted_and_confirms_candidates ... ok
+test tests::the_writer_moves_between_threads_and_stays_the_only_one ... ok
+test tests::truncating_below_the_published_length_panics - should panic ... ok
+test tests::writing_across_a_chunk_boundary_commits_the_next_chunk ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src\lib.rs (target\debug\build\antt-bytes/2b05cc806e908d91\out\antt_bytes-2b05cc806e908d91.exe)
+
+running 12 tests
+test atoms::tests::a_name_splits_into_atoms_and_holes_in_one_way ... ok
+test atoms::tests::one_atom_has_one_spelling ... ok
+test checksum::tests::the_pieces_do_not_show ... ok
+test checksum::tests::the_sums_are_those_of_the_reference ... ok
+test hash::tests::nist_vectors ... ok
+test hash::tests::padding_boundaries_and_incremental_agreement ... ok
+test hash::tests::the_cpus_instructions_and_the_portable_code_agree ... ok
+test hash::tests::the_portable_code_meets_the_vectors ... ok
+test span::tests::a_span_holds_in_a_text_on_character_boundaries_only ... ok
+test span::tests::a_ticket_is_no_range_of_a_text ... ok
+test span::tests::line_col_counts_and_a_test_build_refuses_what_is_no_position ... ok
+test span::tests::line_col_on_a_long_line_counts_as_from_the_lines_start ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src\lib.rs (target\debug\build\antt-cli/5079a7691b0fd6d0\out\antt_cli-5079a7691b0fd6d0.exe)
+
+running 10 tests
+test cache_dir_tests::an_empty_or_relative_cache_variable_names_no_directory ... ok
+test caught_lines_tests::a_run_that_caught_something_says_so ... ok
+test fillings_caught_tests::what_the_fillings_caught_is_told ... ok
+test help_tests::a_command_takes_the_flags_that_its_synopses_name ... ok
+test help_tests::no_line_of_a_commands_help_is_long ... ok
+test help_tests::the_flags_of_a_synopsis ... ok
+test help_tests::the_short_help_keeps_step_with_the_usage_text ... ok
+test notes_json_tests::a_note_carries_the_name_of_its_kind_if_that_has_one ... ok
+test notes_json_tests::in_a_projects_report_every_note_has_its_kind ... ok
+test progress::tests::the_line_counts_the_modules_and_names_the_oldest_that_is_open ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-core/c7896de606bd092f\out\antt_core-c7896de606bd092f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-export/50c980ffbbb68c38\out\antt_export-50c980ffbbb68c38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-formats/7e7dec57e4b65143\out\antt_formats-7e7dec57e4b65143.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-ide/e98c65061b525ef3\out\antt_ide-e98c65061b525ef3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-judge/2b0ee15db6b79530\out\antt_judge-2b0ee15db6b79530.exe)
+
+running 20 tests
+test conv::tests::a_full_room_begins_the_other_runs_if_it_is_the_last ... ok
+test door::tests::the_built_in_definitions_are_typed ... ok
+test held::tests::no_number_of_a_symbol_is_given_twice ... ok
+test limit::tests::no_list_passes_32_bits ... ok
+test load::tests::no_count_passes_its_bits ... ok
+test native::tests::parts_of_texts_agree_with_copies ... ok
+test native::tests::the_limbs_agree_with_the_library ... ok
+test raw::tests::a_draft_is_mended_taken_back_and_written_again ... ok
+test raw::tests::a_machine_outlives_all_other_holders_of_its_tables ... ok
+test raw::tests::a_window_begins_in_its_room - should panic ... ok
+test raw::tests::a_window_reaches_past_the_last_cell ... ok
+test raw::tests::chunks_lie_apart_and_end ... ok
+test raw::tests::threads_find_what_others_wrote ... ok
+test raw::tests::threads_give_back_beside_readers ... ok
+test raw::tests::what_is_released_is_zero_and_no_more ... ok
+test raw::tests::what_lies_before_the_mark_is_not_mended - should panic ... ok
+test raw::tests::words_read_as_written_and_any_place_is_mapped ... ok
+test term::tests::a_draft_that_comes_again_takes_no_more_room ... ok
+test term::tests::the_room_of_a_dropped_draft_serves_all ... ok
+test term::tests::threads_find_one_id_while_the_table_grows ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s
+
+     Running unittests src\lib.rs (target\debug\build\antt-lsp/41fda96075470aaa\out\antt_lsp-41fda96075470aaa.exe)
+
+running 27 tests
+test tests::a_built_in_names_place_is_for_the_command_line_alone ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::a_cut_text_says_so_beside_it_for_a_program_and_after_it_for_a_person ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::a_diagnostic_without_places_has_no_related_information ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::a_host_gives_the_texts_in_which_places_are_counted ... ok
+test tests::a_panic_while_a_notification_is_handled_is_shown ... antt lsp: /tmp/t.antt: stub front end
+antt lsp: internal error (panic): the stub exploded
+ok
+test tests::a_place_far_from_the_edit_is_analyzed_when_it_is_asked_about ... antt lsp: /tmp/t.antt: lines front end
+ok
+test tests::a_project_file_that_has_changed_has_an_entry_of_its_own_until_the_document_is_saved ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::a_scripted_session ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::a_site_says_what_it_lies_in_and_the_keys_read_back ... ok
+test tests::an_import_changed_on_disk_is_reported_once_and_withdrawn_when_it_changes_back ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::each_word_of_an_answer_reads_back_as_what_it_was_written_for ... ok
+test tests::formatting_replaces_the_whole_document_or_does_nothing ... antt lsp: /tmp/t.antt: stub front end
+antt lsp: /tmp/canonical.antt: stub front end
+antt lsp: /tmp/broken.antt: stub front end
+antt lsp: /tmp/notes.txt: no front end reads this file
+antt lsp: /tmp/refused.antt: stub front end
+ok
+test tests::framing_round_trips_and_skips_other_headers ... ok
+test tests::info_renders_the_same_answers_for_the_command_line ... ok
+test tests::lifecycle_after_shutdown_and_crlf_lines ... ok
+test tests::modules_reached_through_others_share_one_entry_and_a_vanished_file_is_said_to_be_gone ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::multi_line_tokens_are_split_per_line ... antt lsp: /tmp/t.antt: block front end
+ok
+test tests::positions_convert_both_ways_in_utf16_units ... ok
+test tests::requests_before_initialize_and_on_unknown_documents ... antt lsp: /tmp/notes.txt: no front end reads this file
+ok
+test tests::the_files_are_checked_no_more_often_than_asked_except_after_a_save ... antt lsp: /tmp/t.antt: stub front end
+antt lsp: /tmp/other.antt: stub front end
+ok
+test tests::the_save_of_an_edited_document_analyses_it_again_only_if_a_file_it_read_has_changed ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::the_save_of_an_unedited_document_analyses_it_again_and_the_save_of_an_edited_one_does_not ... antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::uris_and_paths ... ok
+test tests::what_a_declaration_was_made_from_has_a_key_of_its_own ... ok
+test tests::what_a_glob_brings_has_a_key_of_its_own ... ok
+test tests::what_the_front_end_caught_is_a_diagnostic ... antt lsp: /tmp/t.antt: stub front end
+antt lsp: /tmp/t.antt: stub front end
+ok
+test tests::what_the_front_end_caught_is_told_by_info_and_tokens ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\lib.rs (target\debug\build\antt-matches/740e846ae9404535\out\antt_matches-740e846ae9404535.exe)
+
+running 378 tests
+test elim::tests::a_blank_for_the_hypothesis_is_read_as_the_field_alone ... ok
+test elim::tests::a_blank_is_found_among_the_parameters_of_a_declared_record_type ... ok
+test elim::tests::a_blank_is_found_beneath_a_constructor_and_not_beneath_a_neutral ... ok
+test elim::tests::a_blank_is_found_up_to_eta_at_a_function_and_at_a_record ... ok
+test elim::tests::a_blank_that_is_a_type_is_found_bare_and_as_the_domain_of_a_function_type ... ok
+test elim::tests::a_blank_that_is_met_twice_keeps_its_first_value_and_the_closing_conversion_says_no ... ok
+test elim::tests::a_blank_whose_type_has_one_element_wants_no_value_from_the_match ... ok
+test elim::tests::a_case_under_a_written_motive_is_held_to_its_constructors_declaration ... ok
+test elim::tests::a_goal_that_is_no_function_over_a_data_type_is_refused ... ok
+test elim::tests::a_leaf_tells_a_hypothesiss_name_from_a_patterns_variable ... ok
+test elim::tests::a_name_on_an_infinitary_field_is_a_function_of_the_fields_binders ... ok
+test elim::tests::a_name_stands_on_a_recursive_field_of_the_cases_own_constructor ... ok
+test elim::tests::a_name_whose_fields_type_is_no_instance_of_the_scrutinees_is_refused_used_or_not ... ok
+test elim::tests::a_named_hypothesis_at_an_index_that_is_no_variable_the_goal_over_x ... ok
+test elim::tests::a_nested_pattern_under_a_written_motive_is_a_split_of_the_cases_own_field ... ok
+test elim::tests::a_written_motive_gives_the_kernels_methods_and_its_hypothesis ... ok
+test elim::tests::an_absurd_case_that_names_a_hypothesis_asks_nothing_of_a_check ... ok
+test elim::tests::at_a_mutual_family_a_motive_for_each_type_has_a_case_for_each_constructor_of_each ... ok
+test elim::tests::at_a_mutual_family_one_motive_has_the_cases_of_the_scrutinees_type_alone ... ok
+test elim::tests::the_form_opens_the_implicit_binders_of_its_expected_type ... ok
+test elim::tests::the_lambda_form_is_ind_where_a_case_names_a_hypothesis ... ok
+test elim::tests::under_a_written_motive_a_name_may_stand_on_a_field_whose_pattern_is_a_constructors ... ok
+test elim::tests::under_a_written_motive_no_case_can_be_left_out ... ok
+test elim::tests::under_a_written_motive_too_implicit_fields_are_named_in_the_types_order ... ok
+test elim::tests::with_no_expected_type_the_two_forms_are_refused ... ok
+test elim::tests::with_no_motive_a_leaf_hands_the_name_over_with_its_value_and_its_type ... ok
+test elim::tests::with_no_motive_a_name_on_a_field_of_another_sort_of_a_mutual_family_is_refused ... ok
+test elim::tests::with_no_motive_a_scrutinee_at_no_data_type_is_told_of_the_scrutinee ... ok
+test elim::tests::with_no_motive_the_form_is_the_lambda_form_at_the_scrutinee ... ok
+test faces::fixtures::each_text_ends_as_under_the_real_judge ... ok
+test faces::laws::a_cofibration_of_gamma_in_the_type_of_an_entry_that_stays ... ok
+test faces::laws::a_hypothesis_at_a_cofibration_of_gamma_is_refused_at_the_base_and_at_each_instance ... ok
+test faces::laws::at_a_record_type_for_a_type_of_gamma_the_verdict_and_the_term_are_kept ... ok
+test faces::laws::the_comparison_can_say_no ... ok
+test faces::laws::the_copy_at_a_node_and_the_order_of_a_calls_columns_at_a_type_of_gamma ... ok
+test faces::laws::the_copy_at_a_node_at_a_function_of_gamma ... ok
+test faces::laws::the_pool_at_two_dimensions_of_gamma ... ok
+test faces::laws::two_dimensions_of_gamma_in_a_body_a_parameter_and_an_index ... ok
+test judge::map::tests::each_datum_goes_by_its_own_kind ... ok
+test lower::tests::a_cycle ... ok
+test lower::tests::a_position_is_carried_only_along_those_on_which_it_rests ... ok
+test lower::tests::a_position_rests_on_what_those_that_it_names_rest_on ... ok
+test lower::tests::a_position_that_is_not_plain_is_carried_and_the_motive_takes_the_later_ones ... ok
+test lower::tests::a_variable_at_a_record_type_is_solved_by_one_j ... ok
+test lower::tests::an_opening_in_the_equations ... ok
+test lower::tests::keep ... ok
+test lower::tests::last_where_the_pattern_names_an_implicit_field_and_the_call_leaves_it_out ... ok
+test lower::tests::law_2_where_a_goal_stops_depending ... ok
+test lower::tests::law_2_where_a_side_becomes_a_variable ... ok
+test lower::tests::no_confusion_is_padded_at_a_type_that_is_not_declared_in_type_zero ... ok
+test lower::tests::one_element ... ok
+test lower::tests::one_index_is_carried_by_one_j ... ok
+test lower::tests::record ... ok
+test lower::tests::tail ... ok
+test lower::tests::the_nights_fixtures ... ignored, wants the fixtures' folder; run by name
+test lower::tests::tr12_keep ... ok
+test lower::tests::tr1_tail ... ok
+test lower::tests::tr20_zip_an_ind_node_with_a_reach ... ok
+test lower::tests::tr25_le_trans_two_indices_and_a_reach_of_three ... ok
+test lower::tests::tr8_a_dependent_index ... ok
+test lower::tests::two_plain_indices_are_nested_the_first_equation_outermost ... ok
+test model::fixtures::the_fixtures ... ok
+test model::tests::a_calls_text_that_nests_deep_is_copied_and_freed_on_a_small_stack ... ok
+test model::tests::a_crossing_in_the_other_order ... ok
+test model::tests::a_cubical_subtype_is_a_pretype_with_its_boundary ... ok
+test model::tests::a_declared_target_that_nests_deep_is_read_copied_and_freed_on_a_small_stack ... ok
+test model::tests::a_definition_at_the_margin_ends_the_module ... ok
+test model::tests::a_face_that_is_not_met_is_refused ... ok
+test model::tests::a_field_that_is_opened_deep_is_read_changed_copied_and_freed_on_a_small_stack ... ok
+test model::tests::a_function_on_the_circle_is_compiled ... ok
+test model::tests::a_limit_is_a_stop ... ok
+test model::tests::a_mutual_block_of_functions_is_read_compiled_and_computes ... ok
+test model::tests::a_mutual_signature_is_declared_and_its_eliminator_computes ... ok
+test model::tests::a_path_constructor_as_a_head ... ok
+test model::tests::a_path_constructor_computes_where_a_face_holds ... ok
+test model::tests::a_pattern_that_nests_deep_is_copied_and_freed_on_a_small_stack ... ok
+test model::tests::a_records_value_in_a_declared_target_is_a_record_of_places ... ok
+test model::tests::a_solution_takes_w_and_q_out_and_puts_what_it_bound_again_last ... ok
+test model::tests::a_stuck_no_confusion_at_an_extension_type_meets_the_boundary ... ok
+test model::tests::a_target_place_with_a_long_path_is_read_copied_and_freed_on_a_small_stack ... ok
+test model::tests::a_term_that_names_a_binder_of_the_crates_that_nothing_above_binds_is_told ... ok
+test model::tests::a_term_written_by_hand_is_read_and_its_clauses_hold_by_refl ... ok
+test model::tests::a_types_head_form_is_kept_and_none_blocked_on_gamma_is_not ... ok
+test model::tests::a_value_is_a_variable_up_to_eta_and_a_variable_of_gamma_is_other ... ok
+test model::tests::a_wait_aside_is_forgotten_and_told ... ok
+test model::tests::a_wrong_level_of_an_eliminators_motive_is_seen - should panic ... ok
+test model::tests::a_wrong_level_of_an_id_is_seen - should panic ... ok
+test model::tests::a_wrong_level_of_js_motive_is_seen - should panic ... ok
+test model::tests::a_wrong_level_of_js_type_is_seen - should panic ... ok
+test model::tests::after_the_first_stop_every_question_stops_and_finish_tells_the_first ... ok
+test model::tests::an_emitted_eliminator_computes_and_a_stuck_one_converts_with_itself ... ok
+test model::tests::an_extension_type_has_its_boundary_and_eta ... ok
+test model::tests::at_a_type_with_one_element_no_head_form_is_asked ... ok
+test model::tests::clauses_are_read_to_the_crates_own_text ... ok
+test model::tests::clauses_of_two_lengths_or_too_long_are_refused ... ok
+test model::tests::faces_are_simplified ... ok
+test model::tests::law_2_a_body_that_names_a_dimension_of_gamma ... ok
+test model::tests::law_2_a_hypothesis_among_the_binders_is_refused_at_the_base_and_at_both_ends ... ok
+test model::tests::law_2_a_parameter_and_an_index_that_compute_on_a_dimension_of_gamma ... ok
+test model::tests::law_2_a_type_that_computes_on_a_dimension_of_gamma_is_refused_at_the_base ... ok
+test model::tests::law_2s_comparison_can_say_no ... ok
+test model::tests::lives_before_though_the_read_back_names_n ... ok
+test model::tests::one_element ... ok
+test model::tests::other_and_a_failed_conversion_are_turned_by_an_instance ... ok
+test model::tests::places_and_the_block ... ok
+test model::tests::section_15_from_text ... ok
+test model::tests::sorts_and_levels ... ok
+test model::tests::the_derived_definitions_compute ... ok
+test model::tests::the_eliminator_at_a_path_constructor ... ok
+test model::tests::the_identity_on_the_circle ... ok
+test model::tests::the_initial_state_has_the_binders_that_the_clauses_fill ... ok
+test model::tests::the_pages_example ... ok
+test model::tests::the_right_levels_pass ... ok
+test model::tests::the_witness_of_a_type_and_of_a_value_at_a_type_with_one_element ... ok
+test model::tests::what_is_at_a_pretype_stays ... ok
+test model::tests::what_is_declared_of_a_path_constructor ... ok
+test model::tests::what_is_printed_reads_back_to_what_converts ... ok
+test model::tests::what_is_stuck_on_a_metavariable_waits ... ok
+test rec::fixtures::a_block_with_no_tuple_is_refused_for_the_reason_that_holds_where_it_holds ... ok
+test rec::fixtures::a_late_fault_is_found_without_going_through_the_earlier_members_choices ... ok
+test rec::fixtures::the_compilers_term_converts_with_the_term_written_by_hand ... ok
+test rec::fixtures::two_data_types_in_one_block_are_told_at_the_member_that_differs ... ok
+test rec::fixtures::what_the_rules_refuse_is_refused_by_its_own_premise ... ok
+test rec::from_text::a_cases_own_call_that_varies_the_inner_cubes_dimension_draws_the_reach_over_the_cube ... ok
+test rec::from_text::a_constructors_implicit_fields_are_named_in_the_types_order ... ok
+test rec::from_text::a_later_argument_is_recursed_on_beneath_two_splits_at_higher_inductive_types ... ok
+test rec::from_text::a_refusal_says_that_the_entry_at_which_a_call_starts_the_reach_has_one_element ... ok
+test rec::from_text::cases_whose_calls_differ_at_a_later_place_do_not_meet_their_faces ... ok
+test rec::from_text::no_later_candidate_is_taken_at_a_node_on_a_field_of_the_inner_splits_case ... ok
+test rec::tests::a_blank_inside_a_constructor_is_whatever_the_pattern_writes_there ... ok
+test rec::tests::a_call_that_descends_at_its_own_cases_field_is_left_out_of_the_pool ... ok
+test rec::tests::a_call_that_is_left_beneath_a_case_with_no_hypothesis_is_not_counted ... ok
+test rec::tests::a_call_that_waits_on_a_metavariable_stops_and_is_not_refused ... ok
+test rec::tests::a_call_whose_value_lacks_the_paths_constructor_is_refused ... ok
+test rec::tests::a_call_with_another_constructor_at_a_kept_argument ... ok
+test rec::tests::a_candidate_that_is_not_the_split_variable_is_passed_over_where_its_type_has_no_below ... ok
+test rec::tests::a_candidate_whose_type_has_no_head_form_is_refused ... ok
+test rec::tests::a_column_that_the_node_left_in_place_is_compared ... ok
+test rec::tests::a_difference_seen_late ... ok
+test rec::tests::a_later_candidate_wants_a_clause_alive_that_writes_a_constructor_there ... ok
+test rec::tests::a_neutral_index_over_the_functions_own_argument_is_refused ... ok
+test rec::tests::a_pooled_call_at_a_constructor_of_another_data_type_is_not_read ... ok
+test rec::tests::a_pooled_call_at_an_overloaded_name_is_not_read_where_by_ys_type_it_does_neither ... ok
+test rec::tests::a_refl_that_fails_refuses_the_call ... ok
+test rec::tests::a_variable_at_an_index_whose_type_gets_one_element_no_longer_counts ... ok
+test rec::tests::an_entry_after_y_that_stays_and_is_typed_over_the_reach_is_refused ... ok
+test rec::tests::an_entry_at_a_pretype_in_the_reach_is_refused ... ok
+test rec::tests::an_implicit_that_the_call_leaves_out_matches_whether_or_not_the_pattern_names_it ... ok
+test rec::tests::an_index_at_a_type_with_one_element_names_nothing_however_it_is_spelled ... ok
+test rec::tests::an_index_is_read_down_through_a_constructor ... ok
+test rec::tests::an_index_over_gamma_names_nothing ... ok
+test rec::tests::an_index_variable_on_which_ps_depends_too_is_refused_at_premise_1 ... ok
+test rec::tests::an_overloaded_name_is_picked_by_the_type_and_an_implicit_field_goes_by_its_name ... ok
+test rec::tests::at_a_cases_own_field_the_cases_own_calls_alone_are_read ... ok
+test rec::tests::at_an_instance_of_gamma_the_search_says_the_same ... ok
+test rec::tests::at_its_instances_the_neutral_index_is_fixed_or_a_variable ... ok
+test rec::tests::at_the_split_variable_of_a_type_with_no_below_the_node_is_ind_and_a_deeper_call_is_refused ... ok
+test rec::tests::beneath_a_pool_a_case_places_the_node_that_its_neighbors_calls_ask_for ... ok
+test rec::tests::block::a_block_with_no_call_and_a_member_with_no_eligible_column_is_refused_and_an_empty_block_is_empty ... ok
+test rec::tests::block::a_call_that_hands_another_type_to_a_parameter_column_is_refused ... ok
+test rec::tests::block::a_parameter_at_a_type_with_one_element_is_fixed_however_it_is_spelled ... ok
+test rec::tests::block::a_parameter_column_at_two_positions_and_a_reach_four_clauses_by_refl ... ok
+test rec::tests::block::a_parameter_column_that_a_later_arguments_index_names_is_solved_beneath_the_step ... ok
+test rec::tests::block::a_parameter_column_whose_declared_type_names_a_position_of_kind_a_stands_at_its_witness ... ok
+test rec::tests::block::a_siblings_call_that_descends_nowhere_refuses_the_block ... ok
+test rec::tests::block::an_argument_that_is_handed_on_is_generalized_the_smallest_pair ... ok
+test rec::tests::block::even_and_odd_four_clauses_by_refl ... ok
+test rec::tests::course_of_values_sibling_neutral ... ok
+test rec::tests::e4l_rec_on_a_variable_that_is_not_the_split_variable_with_a_reach ... ok
+test rec::tests::e4l_the_call_is_h_1_0_k_refl_false ... ok
+test rec::tests::length_the_index_and_not_the_text_tells_the_two_blanks_apart ... ok
+test rec::tests::n2l_in_suc_the_inner_node_is_ind_on_the_copy_and_binds_nothing_again ... ok
+test rec::tests::n2l_the_root_is_ind_on_column_2_and_the_call_that_is_left_starts_the_reach ... ok
+test rec::tests::n2l_the_three_calls ... ok
+test rec::tests::the_later_part_of_the_path_restricts_the_pool_and_a_later_node_takes_out_of_it ... ok
+test rec::tests::the_reach_does_not_hang_on_what_ps_depends_on ... ok
+test rec::tests::whole::e4l_four_clauses_by_refl ... ok
+test rec::tests::whole::law_2_e4l_at_an_instance_the_term_is_the_bases_at_the_instance ... ok
+test rec::tests::whole::length_two_clauses_by_refl ... ok
+test rec::tests::whole::n2l_three_clauses_by_refl ... ok
+test rec::tests::whole::the_one_exception_the_verdict_falls_at_a_call_that_leaves_a_varying_argument_unwritten ... ok
+test rec::tests::whole::two_rec_nodes_at_one_tree_node_six_clauses_by_refl ... ok
+test rec::tests::whole::what_a_served_term_takes_of_the_calls_own_arguments ... ok
+test rec::tests::whole::what_the_indices_name_is_not_taken_by_the_calls_choice ... ok
+test rec::tests::with_no_call_nothing_is_placed ... ok
+test rec::together::tests::the_first_choice_is_the_first_of_all_that_have_no_clash ... ok
+test statement::tests::a_binder_before_the_scrutinee_is_solved ... ok
+test statement::tests::a_function_with_no_index_is_stated_clause_by_clause ... ok
+test statement::tests::a_later_column_gets_a_copy_at_the_constructor ... ok
+test statement::tests::a_recursive_function_is_stated_with_its_calls_opaque ... ok
+test statement::tests::a_second_text_at_which_the_statement_passes_a_crossing_at_a_reach ... ok
+test statement::tests::a_solution_that_spells_its_own_variable_needs_no_witness ... ok
+test statement::tests::a_verdict_does_not_hang_on_how_an_index_is_spelled ... ok
+test statement::tests::a_walk_whose_lambda_grows_too_long_is_given_up ... ok
+test statement::tests::an_absurd_clause_is_walked_and_states_nothing ... ok
+test statement::tests::at_a_pretype_goal_both_sides_are_applied ... ok
+test statement::tests::at_a_reach_the_statement_passes_a_crossing_where_the_side_hangs_on_the_later_entry ... ok
+test statement::tests::at_an_instance_of_the_outer_variables_the_statement_has_the_same_shape ... ok
+test statement::tests::beneath_a_reach_the_bridge_holds ... ok
+test statement::tests::dimensions_are_binders_that_are_never_solved ... ok
+test statement::tests::local::a_nested_case_with_the_motive_left_out_and_with_the_match_moved_into_the_body ... ok
+test statement::tests::local::the_cases_of_the_lambda_form_are_the_clauses_of_the_function_that_it_defines ... ok
+test statement::tests::local::under_a_written_motive_a_flat_case_states_nothing_and_of_a_nested_one_the_method_is_stated ... ok
+test statement::tests::local::under_a_written_motive_a_named_hypothesis_reads_as_its_binder ... ok
+test statement::tests::met_from_right_to_left_lambda_doubles ... ok
+test statement::tests::records_and_tuples ... ok
+test statement::tests::the_dimensions_of_the_declared_types_own_extension_type_are_columns ... ok
+test statement::tests::the_sections_worked_example ... ok
+test statement::tests::the_walk_goes_in_the_trees_order ... ok
+test statement::tests::what_the_two_checks_cost_beside_the_compile ... ok
+test tree::tests::a_case_that_no_clause_reaches_and_that_is_not_refuted_is_missing_until_the_absurd_clause_is_written ... ok
+test tree::tests::a_clause_at_a_refuted_case_is_unreachable ... ok
+test tree::tests::a_clause_goes_to_the_case_of_its_constructor_and_to_no_other ... ok
+test tree::tests::a_clause_that_is_lost_is_a_panic - should panic ... ok
+test tree::tests::a_column_is_opened_when_some_clause_writes_a_tuple_and_the_others_a_name ... ok
+test tree::tests::a_column_whose_type_has_no_head_form_is_refused_though_a_later_column_qualifies ... ok
+test tree::tests::a_pattern_is_held_to_the_declaration_before_the_split_is_made ... ok
+test tree::tests::a_tuple_at_a_type_that_a_later_column_would_show_is_refused_and_admitted_with_that_column_first ... ok
+test tree::tests::a_variable_occurs_once_and_a_clause_names_no_hypothesis ... ok
+test tree::tests::a_written_tuple_pattern_at_a_declared_record_is_refused_at_a_direct_slot ... ok
+test tree::tests::a_written_tuple_pattern_at_a_declared_record_is_refused_at_an_indirect_slot ... ok
+test tree::tests::an_absurd_clause_is_an_absurd_split_at_a_direct_slot_and_a_leaf_at_an_indirect_one ... ok
+test tree::tests::an_opening_puts_the_components_where_the_variable_stood ... ok
+test tree::tests::at_a_type_with_no_head_form_a_tuple_is_told_as_no_record_and_a_constructor_as_no_data ... ok
+test tree::tests::at_row_4_a_constructor_of_another_type_is_told_as_at_a_split ... ok
+test tree::tests::at_the_root_every_clause_is_alive_with_a_constraint_for_each_argument ... ok
+test tree::tests::nested_tuples_are_opened_one_node_each ... ok
+test tree::tests::no_case_is_closed_by_a_search_for_an_empty_type ... ok
+test tree::tests::row_1_a_tuple_reads_projections_and_opens_nothing_also_at_a_live_variable ... ok
+test tree::tests::row_2_a_tuple_at_no_record_type_or_of_another_arity_is_refused ... ok
+test tree::tests::row_4_another_constructor_drops_the_clause_which_then_reaches_no_leaf ... ok
+test tree::tests::row_5_a_variable_with_no_slot_takes_the_leftmost_slot_with_such_a_pattern_in_either_order ... ok
+test tree::tests::row_5_asks_no_slot_at_which_no_clause_has_a_pattern ... ok
+test tree::tests::row_5_sends_a_pattern_to_a_column_at_which_another_clause_writes_its_own ... ok
+test tree::tests::row_5_takes_the_same_slot_at_the_base_and_at_an_instance ... ok
+test tree::tests::row_6_a_constructor_at_a_component_asks_for_the_opening ... ok
+test tree::tests::row_7_anything_else_is_inaccessible_and_an_instance_may_admit_it ... ok
+test tree::tests::rows_3_and_5_a_constructor_goes_on_to_the_fields_and_a_variable_to_its_own_slot ... ok
+test tree::tests::the_leftmost_column_at_which_every_clause_has_a_constructor_is_split ... ok
+test tree::tests::the_three_clauses_compile_in_any_order_to_terms_that_convert ... ok
+test tree::tests::two_clauses_alive_and_solved_overlap ... ok
+test tree::tests::two_constraints_on_one_slot_must_name_one_constructor ... ok
+test tree::tests::two_patterns_on_one_slot_are_admitted_if_they_agree_and_unreachable_if_they_do_not ... ok
+test tree::tests::what_the_clauses_owe_beneath_a_case ... ok
+test tree::tests::what_the_rider_brought_in_is_live_at_a_leaf_and_left_out_of_what_a_goal_lists ... ok
+test tree::tests::with_no_column_of_constructors_the_first_clause_names_the_column ... ok
+test tree::texts::a_call_in_a_body_moves_the_column_and_the_verdict ... ok
+test tree::texts::a_column_at_which_no_call_can_descend_is_not_asked_for_its_type ... ok
+test tree::texts::a_family_of_types_by_clauses ... ok
+test tree::texts::a_name_beside_a_tuple_reads_the_record ... ok
+test tree::texts::a_tuple_and_a_constructor_on_one_slot_lose_no_clause ... ok
+test tree::texts::a_tuple_at_a_type_with_no_head_form_is_refused_and_its_two_remedies_are_admitted ... ok
+test tree::texts::a_tuple_at_a_type_with_no_head_form_is_refused_at_a_direct_slot_and_at_an_indirect_one ... ok
+test tree::texts::absurd_clauses ... ok
+test tree::texts::columns_whose_types_a_later_column_would_show ... ok
+test tree::texts::law_2_at_a_tuple_pattern_whose_slot_becomes_a_live_variable_at_the_instance ... ok
+test tree::texts::law_2_where_a_slot_further_left_becomes_the_variable_that_row_5_seeks_a_slot_for ... ok
+test tree::texts::one_set_of_clauses_in_two_orders_gives_terms_that_convert ... ok
+test tree::texts::patterns_that_row_5_sends_on ... ok
+test tree::texts::row_6_a_constructor_pattern_at_a_component_opens_the_variable ... ok
+test tree::texts::row_6_holds_at_an_open_variable ... ok
+test tree::texts::the_cycles_search_passes_over_another_live_variable ... ok
+test tree::texts::the_worked_example_of_section_4 ... ok
+test tree::texts::what_the_text_owes_at_a_tuple_and_at_a_split ... ok
+test unify::tests::a_bare_field_against_a_copy_goes_to_binder_by_position ... ok
+test unify::tests::a_bare_field_against_a_later_variable_passes_to_binder ... ok
+test unify::tests::a_bare_field_against_a_repeated_index_is_solved_by_the_copy ... ok
+test unify::tests::a_bare_field_at_a_record_type_is_solved_whole ... ok
+test unify::tests::a_blocks_field_typed_over_w_cannot_be_left_out ... ok
+test unify::tests::a_blocks_field_typed_over_w_passes_on_too ... ok
+test unify::tests::a_component_of_a_dependent_record_is_solved_once_its_variable_is_opened ... ok
+test unify::tests::a_crossing_is_stuck ... ok
+test unify::tests::a_cycle_after_a_binder_and_a_field ... ok
+test unify::tests::a_cycle_at_a_live_variable_refutes ... ok
+test unify::tests::a_cycle_is_refuted_though_an_entry_that_stays_is_typed_over_its_variable ... ok
+test unify::tests::a_field_against_itself_is_deletion_too ... ok
+test unify::tests::a_field_at_a_record_type_is_opened_where_a_bare_place_holds_its_component ... ok
+test unify::tests::a_field_on_the_scrutinees_side_is_a_candidate ... ok
+test unify::tests::a_field_on_the_targets_side_at_a_place_that_is_not_bare_counts_as_shut ... ok
+test unify::tests::a_field_on_the_targets_side_is_no_candidate_though_the_side_becomes_it ... ok
+test unify::tests::a_field_over_a_copy_is_solved_with_the_copies_left_out ... ok
+test unify::tests::a_field_that_is_none_of_the_four_kinds_ends_the_search ... ok
+test unify::tests::a_field_that_is_searched_and_holds_nothing_is_followed_by_the_next ... ok
+test unify::tests::a_field_that_one_element_has_left_is_bound_again_by_a_later_binder ... ok
+test unify::tests::a_hypothesis_stands_in_what_is_bound_again ... ok
+test unify::tests::a_leaf_that_names_an_entry_between_a_copy_and_the_field_is_stuck_at_field ... ok
+test unify::tests::a_limit_is_told_as_a_limit ... ok
+test unify::tests::a_member_typed_over_a_later_find_through_a_head_of_gamma ... ok
+test unify::tests::a_member_whose_type_hangs_on_w_is_a_true_cycle ... ok
+test unify::tests::a_method_at_an_outer_type_is_not_read ... ok
+test unify::tests::a_neutral_on_a_variable_of_delta_is_read_head_and_spine ... ok
+test unify::tests::a_neutral_over_a_copy_and_a_field_typed_over_it_is_stuck_at_field ... ok
+test unify::tests::a_neutral_over_a_copy_is_a_no ... ok
+test unify::tests::a_numeral_costs_one_question_on_either_side_of_the_entry ... ok
+test unify::tests::a_part_at_a_type_that_is_not_firm_hangs_too ... ok
+test unify::tests::a_part_at_a_type_that_is_not_firm_is_not_read ... ok
+test unify::tests::a_part_of_a_side_that_waits_on_a_metavariable_makes_the_match_wait ... ok
+test unify::tests::a_part_that_waits_on_a_metavariable_makes_the_match_wait ... ok
+test unify::tests::a_place_that_held_a_solved_field_holds_a_solved_field ... ok
+test unify::tests::a_reachs_copy_can_be_left_alone_at_an_ordinary_step ... ok
+test unify::tests::a_rec_nodes_bare_index_solves_the_copy ... ok
+test unify::tests::a_rec_nodes_constructor_form_solves_the_index_variable_with_the_copies_left_out ... ok
+test unify::tests::a_rec_nodes_index_at_a_record_type_is_solved_whole ... ok
+test unify::tests::a_record_of_three_fields_takes_one_field_and_the_rest_twice ... ok
+test unify::tests::a_record_of_two_fields_goes_field_by_field ... ok
+test unify::tests::a_refusal_in_8_2_says_that_it_arose_at_an_opening ... ok
+test unify::tests::a_refusal_tells_what_the_earlier_equations_solved_whole ... ok
+test unify::tests::a_side_is_a_variable_up_to_eta ... ok
+test unify::tests::a_side_that_also_names_an_entry_through_a_head_of_gamma_is_stuck ... ok
+test unify::tests::a_side_that_could_be_a_variable_at_an_instance_is_stuck ... ok
+test unify::tests::a_side_that_hangs_on_the_entry_through_a_head_of_gamma_is_refused ... ok
+test unify::tests::a_side_that_hangs_on_w_itself_passes_on ... ok
+test unify::tests::a_side_that_waits_on_a_metavariable_makes_the_match_wait ... ok
+test unify::tests::a_solution_that_spells_its_variable_goes_in_as_its_witness ... ok
+test unify::tests::a_solved_fields_solution_is_not_in_the_block_and_is_left_alone_all_the_same ... ok
+test unify::tests::a_variable_against_a_tuple_of_three_fields_is_solved_whole ... ok
+test unify::tests::a_variable_at_a_nested_record_type_is_found_at_once ... ok
+test unify::tests::a_variable_that_no_part_hangs_on_is_ruled_out_wherever_it_stands ... ok
+test unify::tests::a_whole_side_that_is_a_copy_before_the_field_is_case_2 ... ok
+test unify::tests::a_whole_solution_that_hangs_on_what_stands_later_passes_on_to_record ... ok
+test unify::tests::all_the_rest_is_bound_again_and_stands_last ... ok
+test unify::tests::an_entry_at_an_outer_type_is_refused_at_the_open_end ... ok
+test unify::tests::an_entry_that_stands_only_in_a_method_is_read_as_a_value ... ok
+test unify::tests::an_equation_at_a_bare_place_whose_field_is_opened_goes_by_record ... ok
+test unify::tests::an_equation_at_a_dependent_index_is_homogeneous_when_it_comes_in_hand ... ok
+test unify::tests::an_opening_goes_along_a_path_of_two_and_opens_nothing_off_it ... ok
+test unify::tests::an_opening_that_went_before_the_pass_on_stays ... ok
+test unify::tests::at_a_component_of_a_field_that_fields_other_components_are_bound_again ... ok
+test unify::tests::at_a_function_type_a_crossing_stays_refused ... ok
+test unify::tests::at_a_record_type_a_crossing_passes_on_to_record ... ok
+test unify::tests::at_an_inert_type_the_rule_fires_and_at_an_outer_type_it_does_not ... ok
+test unify::tests::beneath_a_binder_whose_type_hangs_on_what_is_copied ... ok
+test unify::tests::binders_premises_on_the_block_are_asked_of_p_before_it_is_opened ... ok
+test unify::tests::d_is_closed_under_what_its_members_types_hang_on ... ok
+test unify::tests::field_fires_on_its_bare_place_at_the_base_and_at_the_instance ... ok
+test unify::tests::field_leaves_d_alone_too ... ok
+test unify::tests::heads_at_an_indexed_family_go_if_the_constructor_is_invertible ... ok
+test unify::tests::how_each_part_of_a_side_reads ... ok
+test unify::tests::keep_cons_leaves_the_block_out ... ok
+test unify::tests::keep_nil_solves_the_index_and_binds_b_again ... ok
+test unify::tests::law_2_at_a_pass_on ... ok
+test unify::tests::law_2_at_a_step_that_leaves_d_alone ... ok
+test unify::tests::law_2_under_an_outer_type_at_one_element ... ok
+test unify::tests::law_2_where_a_free_part_lives_before_the_variable_that_is_named ... ok
+test unify::tests::le_trans_inner_split ... ok
+test unify::tests::no_other_direction_is_tried ... ok
+test unify::tests::on_the_targets_side_it_goes_by_the_other_j ... ok
+test unify::tests::one_d_in_two_neighboring_cases_so_the_face_holds ... ok
+test unify::tests::one_element_discharges_and_solves_nothing ... ok
+test unify::tests::one_variable_on_both_sides_is_deletion_which_is_not_taken ... ok
+test unify::tests::only_a_variable_at_a_record_type_or_at_no_head_form_is_in_question ... ok
+test unify::tests::section_8s_worked_example ... ok
+test unify::tests::tail_cons_goes_by_heads_and_field ... ok
+test unify::tests::tail_nil_is_refuted_by_a_conflict ... ok
+test unify::tests::the_opening_asks_what_stays_under_the_copy_of_all_that_it_binds_again ... ok
+test unify::tests::the_other_side_is_read_down_through_a_constructor_and_a_record ... ok
+test unify::tests::the_pass_on_asks_that_the_other_side_hangs_past_w ... ok
+test unify::tests::the_pass_on_asks_that_the_other_side_is_shut ... ok
+test unify::tests::the_rest_of_a_longer_record_is_asked_nothing ... ok
+test unify::tests::the_search_passes_over_what_lives_before_x ... ok
+test unify::tests::the_three_crossings_cut_down_from_the_lean_cores_text ... ok
+test unify::tests::the_walk_of_the_parts_ends_at_the_first_rigid_one ... ok
+test unify::tests::the_wall_is_stuck_at_a_record_type_too ... ok
+test unify::tests::three_members_in_a_chain ... ok
+test unify::tests::two_equations_whose_ds_overlap ... ok
+test unify::tests::two_variables_at_a_record_type_take_one_step_whatever_the_fields ... ok
+test unify::tests::under_an_outer_type_the_law_holds_by_refl_at_one_element ... ok
+test unify::tests::what_rules_a_variable_out ... ok
+test unify::tests::what_stays_and_does_not_depend_keeps_its_place ... ok
+test unify::tests::what_stays_over_the_solved_variable_is_stuck ... ok
+test unify::tests::what_the_other_side_hangs_on_is_left_alone ... ok
+test unify::tests::where_an_outer_type_becomes_a_record_type_the_law_holds_by_refl ... ok
+test unify::tests::where_the_copies_are_left_out_nothing_passes_on ... ok
+test unify::tests::which_types_are_firm ... ok
+test unify::tests::whole_functions_at_a_record_type ... ok
+test unify::tests::with_the_components_as_arguments_of_their_own_it_goes_apart ... ok
+test unify::tests::with_the_height_first_the_rotation_is_admitted ... ok
+test unify::tests::zip_cons_solves_the_copy_and_leaves_fields_and_hypothesis_alone ... ok
+
+test result: ok. 377 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.30s
+
+     Running unittests src\lib.rs (target\debug\build\antt-meter/dc5aa8f5b5de65d8\out\antt_meter-dc5aa8f5b5de65d8.exe)
+
+running 7 tests
+test tests::a_group_gives_up_its_files_and_the_caches_of_them ... ok
+test tests::a_hold_is_had_by_one_at_a_time_and_outlasts_a_panic ... ok
+test tests::a_number_is_read_after_its_key_at_the_start_of_a_line ... ok
+test tests::groups_are_kept_open_and_read_again ... ok
+test tests::the_end_of_the_work_is_seen_at_once ... ok
+test tests::the_nearer_the_limit_the_shorter_the_rest ... ok
+test tests::the_work_is_waited_for_and_its_result_or_its_panic_handed_on ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\lib.rs (target\debug\build\antt-native/c7abd006dea3fd3e\out\antt_native-c7abd006dea3fd3e.exe)
+
+running 20 tests
+test char::tests::a_surrogate_is_not_constructed - should panic ... ok
+test char::tests::the_payloads_are_the_scalar_values_and_peel_and_construct_are_inverse ... ok
+test char::tests::what_is_no_payload ... ok
+test nat::tests::a_power_past_the_bound_panics_before_it_is_computed - should panic ... ok
+test nat::tests::a_shift_is_charged_by_its_result_and_computes_no_power ... ok
+test nat::tests::a_wrong_answer_to_a_known_calculation_panics_in_words - should panic ... ok
+test nat::tests::construct_outside_the_shape_panics - should panic ... ok
+test nat::tests::peel_and_construct_are_mutually_inverse_within_the_shape ... ok
+test nat::tests::power_agrees_with_an_integer_reference_and_is_charged_by_its_result ... ok
+test nat::tests::print_and_parse_are_mutually_inverse_and_parse_refuses_non_numerals ... ok
+test nat::tests::reduce_agrees_with_an_integer_reference_across_the_word_boundary ... ok
+test nat::tests::shifts_and_masks_agree_with_the_library_and_are_charged_by_their_operands ... ok
+test nat::tests::the_encoding_is_canonical_and_injective ... ok
+test nat::tests::the_known_answers_are_given ... ok
+test nat::tests::words_cross_as_bytes_do ... ok
+test string::tests::a_character_or_a_short_slice_of_a_long_text_does_not_read_the_text ... ok
+test string::tests::peel_and_construct_are_inverse_and_the_expansion_is_the_list_of_characters ... ok
+test string::tests::slice_and_find_are_the_modules_clauses_and_rusts_where_rust_answers ... ok
+test string::tests::the_operations_are_the_modules_clauses ... ok
+test tests::the_shipped_list_is_a_valid_registry ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running unittests src\lib.rs (target\debug\build\antt-process-sys/c3a51c8ba0065cc5\out\antt_process_sys-c3a51c8ba0065cc5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-proved/38454a3841452ef2\out\antt_proved-38454a3841452ef2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-proved-kernel/e50a2edccb3cfafe\out\antt_proved_kernel-e50a2edccb3cfafe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-proved-store/1d712a1b84f2c59f\out\antt_proved_store-1d712a1b84f2c59f.exe)
+
+running 11 tests
+test life::tests::a_draft_shares_what_lasts_and_adds_nothing_to_it ... ok
+test life::tests::a_lasting_heap_is_not_reset - should panic ... ok
+test life::tests::random_trees_read_back ... ok
+test life::tests::the_limit_unwinds ... ok
+test life::tests::threads_make_equal_trees_as_one_word ... ok
+test raw::tests::a_lasting_node_is_not_made_over_a_tasks ... ok
+test raw::tests::a_short_link_reaches_what_age_promises_and_holds_nothing_else ... ok
+test raw::tests::an_arena_is_filled_to_its_last_word_and_no_further ... ok
+test raw::tests::cells_serve_one_key_until_they_are_forgotten ... ok
+test raw::tests::nodes_of_each_shape_read_back_beside_those_of_each_other ... ok
+test raw::tests::threads_read_nodes_while_their_neighbors_and_links_are_written ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running unittests src\lib.rs (target\debug\build\antt-proved-wide/49b38f00740e35b7\out\antt_proved_wide-49b38f00740e35b7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-refiner/be48fe02f8525e7c\out\antt_refiner-be48fe02f8525e7c.exe)
+
+running 9 tests
+test drive::tests::a_clause_that_was_not_checked_is_refused ... ok
+test drive::tests::a_name_that_no_part_holds_is_refused ... ok
+test drive::tests::a_reading_that_was_lost_stays_lost_when_another_is_passed_over ... ok
+test drive::tests::a_term_whose_rule_has_not_ended_is_refused ... ok
+test drive::tests::a_whole_run_passes ... ok
+test drive::tests::dropped_text_that_cannot_be_asked_about_is_refused ... ok
+test drive::tests::dropped_text_that_was_not_asked_about_is_refused ... ok
+test drive::tests::telling_that_does_not_end_is_stopped ... ok
+test drive::tests::text_that_no_rule_has_read_is_refused ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\lib.rs (target\debug\build\antt-tactics/09ee21a21a8bfc09\out\antt_tactics-09ee21a21a8bfc09.exe)
+
+running 12 tests
+test ours::int::tests::common_divisors_of_long_numbers ... ok
+test ours::int::tests::one_number ... ok
+test ours::int::tests::two_numbers ... ok
+test ours::linear::tests::absurd_at_whole_numbers ... ok
+test ours::linear::tests::an_equation_is_divided_before_it_is_solved ... ok
+test ours::linear::tests::any_number_of_steps_serves ... ok
+test ours::linear::tests::fields_keep_the_order ... ok
+test ours::linear::tests::it_stops_at_its_steps ... ok
+test ours::linear::tests::long_coefficients_and_many_variables ... ok
+test ours::linear::tests::random_systems_are_decided ... ok
+test ours::linear::tests::values_are_least_where_most_rows_tell ... ok
+test ours::linear::tests::values_are_small ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+     Running unittests src\lib.rs (target\debug\build\antt-terms/02b95e0815c8ad00\out\antt_terms-02b95e0815c8ad00.exe)
+
+running 92 tests
+test globals::tests::a_poisoned_session_admits_nothing ... ok
+test globals::tests::a_read_is_looked_for_through_everything_that_the_item_mentions ... ok
+test globals::tests::an_item_refused_by_its_doors_walk_leaves_its_block_closed ... ok
+test globals::tests::debug_text_does_not_tell_two_sessions_apart ... ok
+test globals::tests::what_is_made_for_a_session_holds_a_share_of_its_token_for_life ... ok
+test hash::tests::nist_vectors ... ok
+test hash::tests::padding_boundaries_and_incremental_agreement ... ok
+test hash::tests::the_cpus_instructions_and_the_portable_code_agree ... ok
+test hash::tests::the_portable_code_meets_the_vectors ... ok
+test inline_buf::tests::spills_in_order_and_reads_as_a_slice ... ok
+test level::tests::a_level_is_five_words ... ok
+test level::tests::arithmetic_is_bounded_not_wrapping ... ok
+test level::tests::display_is_minimal ... ok
+test level::tests::normal_form_is_insensitive_to_association_order_and_distribution_of_succ ... ok
+test level::tests::saturation_identifies_redundant_constants ... ok
+test level::tests::scoping ... ok
+test level::tests::storage_is_invisible ... ok
+test level::tests::succ_moves_every_summand ... ok
+test level::tests::summands_round_trip_and_normalize ... ok
+test native::tests::a_badly_spelled_name_panics_at_construction - should panic ... ok
+test native::tests::a_dangling_requirement_panics_at_construction - should panic ... ok
+test native::tests::a_duplicate_name_panics_at_construction - should panic ... ok
+test native::tests::a_requirement_must_be_named_explicitly ... ok
+test native::tests::a_self_requirement_panics_at_construction - should panic ... ok
+test native::tests::a_session_carries_the_set_it_was_opened_with_and_refuses_a_late_change ... ok
+test native::tests::an_unknown_name_is_refused_and_the_known_ones_listed ... ok
+test native::tests::empty_and_repeated_names_are_refused ... ok
+test native::tests::literals_that_agree_in_their_low_bytes_hash_apart ... ok
+test native::tests::one_module_in_two_extensions_panics_at_construction - should panic ... ok
+test native::tests::select_names_in_any_order_yields_the_set_in_registration_order ... ok
+test native::tests::the_default_set_is_empty_and_equal_to_an_empty_selection ... ok
+test print::live_names_random::a_fresh_name_is_free_beside_the_greatest_suffixes ... ok
+test print::live_names_random::a_label_underscore_is_told_from_the_placeholder ... ok
+test print::live_names_random::names_undo_discipline_random ... ok
+test stack::tests::the_probe_fires_inside_the_stack_and_only_when_limited ... ok
+test syntax::scratch::tests::a_run_has_consecutive_ids ... ok
+test syntax::scratch::tests::a_table_loses_ids_by_what_it_issued ... ok
+test syntax::scratch::tests::a_table_that_draws_alone_wastes_no_id ... ok
+test syntax::scratch::tests::an_extent_is_lengthened_by_a_bounded_stretch ... ok
+test syntax::scratch::tests::an_id_is_issued_once ... ok
+test syntax::scratch::tests::tables_that_interleave_have_disjoint_extents ... ok
+test syntax::scratch::tests::tables_that_interleave_keep_what_they_drew ... ok
+test syntax::scratch::tests::the_ids_run_out_in_words_not_by_wrapping ... ok
+test syntax::scratch::tests::threads_never_share_an_id ... ok
+test syntax::tests::a_capacity_fits_a_quarter_of_the_limit_and_wastes_little ... ok
+test syntax::tests::a_full_run_table_is_named_with_its_own_capacity ... ok
+test syntax::tests::a_hand_counts_its_scratch_ids_by_itself ... ok
+test syntax::tests::a_hand_counts_only_what_it_wrote ... ok
+test syntax::tests::a_name_or_level_one_past_the_end_is_refused ... ok
+test syntax::tests::a_name_that_an_unwinding_left_in_the_index_keeps_one_id ... ok
+test syntax::tests::a_node_that_a_published_run_names_and_the_task_arena_does_not_hold_is_not_read - should panic ... ok
+test syntax::tests::a_repeated_level_gets_the_same_id_from_the_arenas_own_map ... ok
+test syntax::tests::a_shared_subterm_is_shifted_once_per_use ... ok
+test syntax::tests::a_term_nested_a_million_deep_is_shifted_on_a_small_stack ... ok
+test syntax::tests::a_walk_refuses_a_node_that_names_a_later_term - should panic ... ok
+test syntax::tests::after_a_reset_a_level_is_minted_again_under_a_new_id ... ok
+test syntax::tests::children_before_parents_is_accepted ... ok
+test syntax::tests::each_full_table_is_the_one_named ... ok
+test syntax::tests::fold_cof_makes_a_recursions_calls_in_its_order ... ok
+test syntax::tests::forward_references_are_refused - should panic ... ok
+test syntax::tests::in_a_tree_of_constructors_the_nodes_fill_before_the_arguments ... ok
+test syntax::tests::more_nodes_bring_no_less_room_for_literals ... ok
+test syntax::tests::names_are_interned ... ok
+test syntax::tests::reset_forgets_the_levels_a_task_arena_remembered ... ok
+test syntax::tests::scratch_over_the_shared_arena ... ok
+test syntax::tests::settle_publishes_closed_blocks_not_the_open_segment ... ok
+test syntax::tests::settle_then_build_on_keeps_every_id ... ok
+test syntax::tests::shifting_a_tree_gives_the_tree_with_its_free_variables_raised ... ok
+test syntax::tests::the_default_arena_follows_the_process_address_space ... ok
+test syntax::tests::tm_is_small_and_copy ... ok
+test syntax::tests::two_refusals_name_no_table ... ok
+test syntax::tests::unsettled_interned_entries_are_invisible_to_tasks ... ok
+test syntax::tests::what_shifting_keeps_is_the_same_node ... ok
+test tests::a_draft_names_older_things::a_full_arena_takes_none_of_it ... ok
+test tests::a_draft_names_older_things::it_belongs_to_one_arena_and_to_no_task_or_open_region ... ok
+test tests::a_draft_names_older_things::it_is_what_add_would_have_made ... ok
+test tests::a_draft_names_older_things::its_handles_are_not_a_regions ... ok
+test tests::a_draft_names_older_things::its_handles_name_nothing_outside_it ... ok
+test tests::a_draft_names_older_things::where_another_draft_was_written_gives_older_things_or_nothing ... ok
+test tests::derivation::a_million_argument_spine_is_rescoped_on_a_small_stack ... ok
+test tests::derivation::a_nest_beside_a_mentioned_field_is_derived_in_linear_space ... ok
+test tests::derivation::an_overrun_noticed_at_the_next_constructor_is_reported_against_the_one_before ... ok
+test tests::derivation::deep_boundary_faces_are_derived_in_linear_space ... ok
+test tests::derivation::each_reader_of_a_deep_face_stops_at_the_end_of_the_stack ... ok
+test tests::derivation::the_derivation_stops_at_the_limit_among_many_sorts ... ok
+test tests::derivation::the_derivation_stops_at_the_limit_whatever_the_signature_shares ... ok
+test tests::ids_end::definitions ... ok
+test tests::ids_end::reserved_ids ... ok
+test tests::ids_end::the_real_end_is_below_the_u32_space ... ok
+test tests::walks::a_read_holds_its_item_and_its_kind_whole ... ok
+test tests::walks::a_root_below_the_segment_that_names_a_later_term_is_refused - should panic ... ok
+test tests::walks::the_walk_of_what_is_reachable_does_not_turn_on_where_the_block_is_said_to_begin ... ok
+
+test result: ok. 92 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+     Running unittests src\lib.rs (target\debug\build\antt-text/837c4e67acd4f1e5\out\antt_text-837c4e67acd4f1e5.exe)
+
+running 162 tests
+test door::read::tests::a_few_bytes_make_a_few_nodes ... ok
+test door::write::tests::nothing_follows_a_judgment ... ok
+test hashed::tests::edits_of_the_whole_table ... ok
+test hashed::tests::what_a_map_answers_does_not_follow_its_table ... ok
+test hashed::tests::what_a_seeded_table_answers_does_not_follow_its_seed ... ok
+test hashed::tests::what_a_set_answers_does_not_follow_its_table ... ok
+test lines::tests::a_bracket_is_gone_into ... ok
+test lines::tests::a_list_is_not_cut ... ok
+test lines::tests::a_list_is_opened ... ok
+test lines::tests::a_long_flat_run_is_broken_evenly ... ok
+test lines::tests::a_nest_is_filled_at_one_margin ... ok
+test lines::tests::a_row_of_short_pieces_is_filled ... ok
+test lines::tests::an_item_is_fitted_again ... ok
+test lines::tests::brackets_side_by_side_are_not_one ... ok
+test lines::tests::lists_side_by_side_go_no_deeper ... ok
+test lines::tests::past_the_greatest_margin_nothing_is_broken ... ok
+test lines::tests::past_the_last_level_nothing_is_broken ... ok
+test lines::tests::the_first_joints_are_all_taken ... ok
+test lines::tests::the_joints_come_first_though_they_stand_behind_the_list_if_that_leads_to_one_before_it ... ok
+test lines::tests::the_joints_come_first_where_a_list_stands_too_far_to_the_right ... ok
+test lines::tests::the_look_ahead_is_bounded ... ok
+test lines::tests::what_fits_is_one_line ... ok
+test lines::tests::what_follows_an_opened_list_is_fitted_too ... ok
+test lines::tests::what_is_broken_off_a_piece_stands_further_in ... ok
+test pool::tests::a_dropped_ticket_frees_the_pool ... ok
+test pool::tests::a_submitted_load_is_checked_while_its_caller_is_away ... ok
+test pool::tests::helpers_stacks_fit_a_quarter_of_an_address_space_limit ... ok
+test pool::tests::submit_then_join_on_a_pool_of_none_is_the_sequential_load ... ok
+test print::live_names_random::a_fresh_name_is_free_beside_the_greatest_suffixes ... ok
+test print::live_names_random::a_label_underscore_is_told_from_the_placeholder ... ok
+test print::live_names_random::names_undo_discipline_random ... ok
+test quoted::tests::a_written_text_is_read_back_and_holds_nothing_that_no_text_may_hold ... ok
+test quoted::tests::how_far_a_text_goes_by_characters_alone ... ok
+test quoted::tests::one_spelling ... ok
+test quoted::tests::what_is_escaped_is_what_no_text_may_hold ... ok
+test quoted::tests::what_is_refused ... ok
+test scope::tests::locals_index_matches_a_scan ... ok
+test tests::a_binary_load_numbers_the_definitions_as_it_is_told ... ok
+test tests::a_body_of_which_a_later_item_is_refused_admits_nothing ... ok
+test tests::a_caches_hash_tells_bound_names_apart_and_a_content_hash_does_not ... ok
+test tests::a_chain_of_pairs_is_walked_once ... ok
+test tests::a_chain_over_many_variables_is_walked_once ... ok
+test tests::a_chain_that_holds_each_link_twice_is_walked_once ... ok
+test tests::a_checked_load_refuses_what_the_text_of_a_sealed_constant_is_refused_for ... ok
+test tests::a_clause_with_neither_one_type_nor_one_for_each_sort_is_refused ... ok
+test tests::a_comment_starts_where_the_lexer_says ... ok
+test tests::a_constructor_behind_a_field_is_printed_with_a_mark ... ok
+test tests::a_constructor_behind_a_type_that_has_an_as_name_is_laid_out_in_both_formats ... ok
+test tests::a_constructor_is_found_in_its_own_sort_alone ... ok
+test tests::a_core_text_with_a_forbidden_character_is_refused_wherever_it_stands ... ok
+test tests::a_damaged_binary_form_admits_nothing ... ok
+test tests::a_declared_records_fields_are_printed_under_their_own_names ... ok
+test tests::a_deep_level_is_freed_on_a_small_stack ... ok
+test tests::a_deep_nest_is_listed ... ok
+test tests::a_definition_with_no_body_is_read_only_by_a_session_told_to_take_it ... ok
+test tests::a_full_arena_in_a_core_format_analysis_says_what_to_do ... ok
+test tests::a_kept_hash_is_made_once_and_is_the_one_made_anew ... ok
+test tests::a_limit_in_words_says_these_sentences ... ok
+test tests::a_limits_flag_is_told_of_a_text_and_not_of_a_checked_files_items ... ok
+test tests::a_listing_hides_nothing_behind_a_name ... ok
+test tests::a_mark_passes_over_so_many_bindings ... ok
+test tests::a_name_reads_back_as_its_segments ... ok
+test tests::a_name_that_another_hand_takes_meanwhile_refuses_the_load ... ok
+test tests::a_name_that_is_taken_goes_with_the_term_that_asks_for_it ... ok
+test tests::a_name_with_a_line_end_does_not_break_a_message ... ok
+test tests::a_nest_of_binder_groups_meets_the_step_limit ... ok
+test tests::a_number_has_one_spelling ... ok
+test tests::a_parameter_underscore_does_not_hide_a_sort_underscore ... ok
+test tests::a_pool_serves_many_sessions_in_turn ... ok
+test tests::a_print_too_deep_for_the_budget_in_hand_is_refused ... ok
+test tests::a_refusal_prints_a_shared_term_within_a_cap ... ok
+test tests::a_refusal_too_deep_to_print_keeps_its_kind ... ok
+test tests::a_systems_trailing_bar_is_refused ... ok
+test tests::a_table_of_hashes_serves_one_session - should panic ... ok
+test tests::a_term_nested_deeper_than_the_stack_is_refused_not_overflowed ... ok
+test tests::a_text_is_cut_by_its_brackets ... ok
+test tests::a_tower_of_pairs_on_the_left_is_walked_once ... ok
+test tests::a_trust_report_and_the_native_flags_refusals_in_words ... ok
+test tests::a_tuple_types_field_is_named_where_a_later_one_mentions_it ... ok
+test tests::a_wide_binder_group_is_read_and_derived_in_linear_time ... ok
+test tests::a_word_of_the_format_is_quoted_and_an_ordinary_name_is_not ... ok
+test tests::a_written_name_reads_back_as_itself_wherever_it_stands ... ok
+test tests::admission_timings_are_recorded ... ok
+test tests::an_at_sign_that_is_no_mark_applies_an_extension ... ok
+test tests::an_axiom_is_read_and_printed_and_read_back ... ok
+test tests::an_editor_session_that_cannot_be_opened_is_one_diagnostic ... ok
+test tests::an_empty_binder_group_is_refused ... ok
+test tests::an_escape_is_written_in_one_way_and_only_where_it_is_needed ... ok
+test tests::an_ext_boundary_inside_a_let_type_reads_its_equations ... ok
+test tests::an_item_is_written_in_the_best_way_that_nothing_hides ... ok
+test tests::an_item_must_be_named_under_the_readers_prefix ... ok
+test tests::an_item_that_is_too_large_as_a_tree_is_not_printed ... ok
+test tests::an_item_too_deep_for_the_stack_has_no_listing ... ok
+test tests::an_operand_stands_bare_by_the_two_fixities ... ok
+test tests::an_underscore_that_is_meant_is_printed_as_text_that_reads_back ... ok
+test tests::another_thread_writes_and_reads_back_as_the_sessions_own_does ... ok
+test tests::ascription_can_head_an_application ... ok
+test tests::block_comments_nest ... ok
+test tests::builtins_print_by_their_module_and_a_files_own_name_wins_in_queries ... ok
+test tests::bytes_holding_a_face_too_large_or_too_deep_to_read_are_refused ... ok
+test tests::bytes_in_which_many_constructors_share_a_face_are_refused_promptly ... ok
+test tests::bytes_nested_deeper_than_the_stack_are_refused_on_trust_too ... ok
+test tests::church_file_loads ... ok
+test tests::comments_and_reserved_words ... ok
+test tests::constructors_are_written_by_their_sort_where_names_are_shared ... ok
+test tests::data_declarations_parse_and_install ... ok
+test tests::definitions_that_are_loaded_together_share_what_no_closure_holds ... ok
+test tests::each_class_of_invisible_character_is_recognized ... ok
+test tests::every_character_has_a_spelling_in_a_quoted_name ... ok
+test tests::front_end_errors_have_kinds_and_positions ... ok
+test tests::grouped_binders_weaken_the_shared_domain ... ok
+test tests::hand_made_binary_bodies_are_refused_cleanly ... ok
+test tests::hashes_made_ahead_are_those_made_when_asked_for ... ok
+test tests::helper_threads_start_only_for_parallel_slack ... ok
+test tests::kept_lists_of_nodes_change_no_byte_and_no_verdict ... ok
+test tests::layout_comments_and_dots ... ok
+test tests::level_parameters_and_instantiation ... ok
+test tests::line_col_is_total ... ok
+test tests::line_map_agrees_with_counting ... ok
+test tests::loop_built_syntax_is_freed_without_recursion ... ok
+test tests::messages_about_marks_state_the_mark ... ok
+test tests::numeric_field_names ... ok
+test tests::offset_of_inverts_line_col ... ok
+test tests::one_long_line_of_quoted_names_is_read_in_linear_time ... ok
+test tests::parentheses_round_a_head_that_is_no_constructor_change_nothing ... ok
+test tests::printed_definitions_reparse_and_recheck ... ok
+test tests::quoted_names_and_projections_after_multibyte_names_lex_as_one_token_each ... ok
+test tests::read_back_passes_only_bytes_that_load_as_the_items_encoded ... ok
+test tests::record_declarations ... ok
+test tests::records_parse_check_and_project ... ok
+test tests::sigma_notation ... ok
+test tests::sigma_printing_round_trips ... ok
+test tests::some_items_of_a_body_come_in_without_the_others ... ok
+test tests::text_before_the_first_declaration_is_read ... ok
+test tests::the_binary_form_keeps_sharing_the_text_form_loses ... ok
+test tests::the_binary_form_loads_checked_or_on_trust_alike ... ok
+test tests::the_binary_form_round_trips_every_fixture ... ok
+test tests::the_core_front_end_claims_core_files_only ... ok
+test tests::the_core_lexer_takes_no_forbidden_character_into_a_token ... ok
+test tests::the_cut_into_declarations_divides_no_comment ... ok
+test tests::the_editor_s_note_on_a_full_arena_says_what_to_do ... ok
+test tests::the_editor_s_note_on_the_step_and_memory_limits_says_what_to_do ... ok
+test tests::the_empty_name_is_a_name ... ok
+test tests::the_ide_front_end_classifies_resolves_and_reports ... ok
+test tests::the_invisible_lookup_agrees_with_a_scan_of_the_table ... ok
+test tests::the_invisible_table_is_sorted_disjoint_and_merged ... ok
+test tests::the_items_of_one_declaration_and_all_that_they_rest_on ... ok
+test tests::the_libraries_hold_no_forbidden_character ... ok
+test tests::the_listing_numbers_many_binders_of_one_name ... ok
+test tests::the_listing_reads_rightly_by_nearest_binder_under_a_label_of_a_binders_spelling ... ok
+test tests::the_listing_renames_a_binder_called_underscore_apart_like_any_other ... ok
+test tests::the_remembered_free_indices_are_those_of_the_walk ... ok
+test tests::the_rule_on_parentheses_example_by_example ... ok
+test tests::the_scope_pass_refuses_a_term_nested_deeper_than_the_stack ... ok
+test tests::the_texts_for_an_item_come_the_best_first ... ok
+test tests::the_walk_goes_up_from_an_item_to_the_nearest_live_start ... ok
+test tests::trusted_admission_installs_what_a_check_installs_without_checking ... ok
+test tests::trusted_admission_refuses_taken_names_and_believes_types ... ok
+test tests::which_character_it_is_without_the_advice ... ok
+test tests::white_space_is_the_space_and_the_newline ... ok
+test wire::tests::a_value_comes_back_with_its_sharing ... ok
+test wire::tests::what_is_not_listed_or_nests_too_deep_is_not_carried ... ok
+
+test result: ok. 162 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.80s
+
+     Running unittests src\lib.rs (target\debug\build\antt-tree/4f2a9080318f1c94\out\antt_tree-4f2a9080318f1c94.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\antt-values/f07eee9f66047a67\out\antt_values-f07eee9f66047a67.exe)
+
+running 10 tests
+test bitset::tests::it_is_a_set_at_any_width ... ok
+test conv::tests::no_place_passes_32_bits ... ok
+test conv::tests::what_was_met_is_kept_once_for_each_pair_that_waits ... ok
+test limit::tests::work_apart_is_counted_alike_under_the_largest_limits ... ok
+test limit::tests::work_for_no_task_has_a_limit ... ok
+test native::tests::the_limbs_agree_with_the_library ... ok
+test raw::tests::a_chunk_is_written_within_its_room_alone ... ok
+test raw::tests::cells_cut_a_place_to_their_number_and_are_released_to_zero ... ok
+test raw::tests::no_chunk_lies_past_the_last_word_and_any_place_may_be_read ... ok
+test term::tests::a_long_text_that_comes_again_takes_no_room ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+

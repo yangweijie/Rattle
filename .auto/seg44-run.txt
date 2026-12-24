@@ -1,0 +1,3 @@
+METRIC process_memory_failures=0
+checks=0
+SEGDONE

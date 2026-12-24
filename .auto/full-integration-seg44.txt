@@ -1,0 +1,279 @@
+crates\antt-appendvec\src\reserve.rs:139:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-appendvec\src\reserve.rs:140:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-appendvec\src\reserve.rs:141:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-appendvec\src\reserve.rs:142:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-appendvec\src\reserve.rs:143:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-appendvec\src\reserve.rs:144:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-appendvec\src\reserve.rs:145:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-appendvec\src\reserve.rs:146:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-appendvec\src\reserve.rs:147:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-appendvec\src\reserve.rs:148:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-appendvec` (lib) generated 10 warnings
+crates\antt-values\src\raw.rs:63:15: warning: constant `THERE` is never used
+crates\antt-values\src\raw.rs:65:15: warning: constant `AHEAD` is never used
+crates\antt-values\src\raw.rs:83:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+crates\antt-values\src\raw.rs:84:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+crates\antt-values\src\raw.rs:85:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+crates\antt-values\src\raw.rs:86:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+crates\antt-values\src\raw.rs:87:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+crates\antt-values\src\raw.rs:88:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+crates\antt-values\src\raw.rs:89:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+crates\antt-values\src\raw.rs:90:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+crates\antt-values\src\raw.rs:91:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+crates\antt-values\src\raw.rs:92:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+kernels\judge\src\raw.rs:92:15: warning: constant `THERE` is never used
+kernels\judge\src\raw.rs:94:15: warning: constant `AHEAD` is never used
+kernels\judge\src\raw.rs:112:13: warning: structure field `dwOemId` should have a snake case name: help: convert the identifier to snake case: `dw_oem_id`
+kernels\judge\src\raw.rs:113:13: warning: structure field `dwPageSize` should have a snake case name: help: convert the identifier to snake case: `dw_page_size`
+kernels\judge\src\raw.rs:114:13: warning: structure field `lpMinimumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_minimum_application_address`
+kernels\judge\src\raw.rs:115:13: warning: structure field `lpMaximumApplicationAddress` should have a snake case name: help: convert the identifier to snake case: `lp_maximum_application_address`
+kernels\judge\src\raw.rs:116:13: warning: structure field `dwActiveProcessorMask` should have a snake case name: help: convert the identifier to snake case: `dw_active_processor_mask`
+kernels\judge\src\raw.rs:117:13: warning: structure field `dwNumberOfProcessors` should have a snake case name: help: convert the identifier to snake case: `dw_number_of_processors`
+kernels\judge\src\raw.rs:118:13: warning: structure field `dwProcessorType` should have a snake case name: help: convert the identifier to snake case: `dw_processor_type`
+kernels\judge\src\raw.rs:119:13: warning: structure field `dwAllocationGranularity` should have a snake case name: help: convert the identifier to snake case: `dw_allocation_granularity`
+kernels\judge\src\raw.rs:120:13: warning: structure field `dwProcessorLevel` should have a snake case name: help: convert the identifier to snake case: `dw_processor_level`
+kernels\judge\src\raw.rs:121:13: warning: structure field `dwProcessorRevision` should have a snake case name: help: convert the identifier to snake case: `dw_processor_revision`
+warning: `antt-values` (lib) generated 12 warnings
+warning: `antt-judge` (lib) generated 12 warnings
+   Compiling antt v0.0.0 (C:\git\c\Rattle\antt\crates\antt)
+    Finished `test` profile [optimized] target(s) in 2.36s
+     Running tests\wide_constructor_clause_check_cost.rs (target\debug\build\antt/509cf03469f47a00\out\wide_constructor_clause_check_cost-509cf03469f47a00.exe)
+
+running 3 tests
+test after_a_solution ... ok
+test at_a_plain_type ... ok
+test at_an_indexed_family ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.50s
+
+f_proofs_with_an_implicit_typed_by_an_implicit ... ok
+test a_long_chain_of_functions_by_clauses ... ok
+test a_nest_of_bare_elims_with_blocks ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-walk' (22412) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-terms' (22832) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+
+thread 'antt-walk' (15788) panicked at crates\antt\tests\walks_oracle.rs:1514:33:
+the toy panics here
+WALKS-ORACLE: 385 runs side by side said what one thread says
+es_counts_as_determined ... ok
+test a_shared_solutions_type_does_not_write_out_the_compiled_cases ... ok
+test a_solution_made_under_a_face_costs_no_more_in_a_deeper_context ... ok
+test a_tactic_that_waits_for_an_argument_that_a_nest_names_costs_a_polynomial ... ok
+test a_where_bound_function_that_names_a_shared_solution_is_cut_too ... ok
+test in_a_mutual_block_the_kernels_share_of_a_nest_is_a_polynomial_in_its_depth ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+
+e_numbers_is_found ... ok
+test a_part_that_is_not_read_is_named ... ok
+test a_path_over_a_line_of_types_is_no_equation_of_numbers ... ok
+test a_power_and_a_predecessor_are_read_however_they_are_spelled ... ok
+test a_premise_is_checked_once ... ok
+test a_private_field_is_not_read ... ok
+test a_record_of_facts_is_entered_in_any_universe ... ok
+test a_record_of_facts_is_entered_in_its_turn ... ok
+test a_record_that_only_wraps_is_not_counted ... ok
+test a_record_with_no_field_is_not_counted ... ok
+test a_recursive_field_beside_a_face_is_passed_over ... ok
+test a_refusal_names_an_entry_that_leaves_fields_open ... ok
+test a_refusal_points_at_an_equation_with_a_flag ... ok
+test a_rule_is_read_late_and_holes_are_terms ... ok
+test a_seal_that_stops_the_walk_is_named ... ok
+test a_second_fit_by_eta_comes_last ... ok
+test a_shut_goal_gets_a_trial_run ... ok
+test a_sum_is_known_by_its_shape ... ok
+test a_sum_is_taken_apart_and_each_case_must_give_the_goal ... ok
+test a_sum_that_gives_nothing_takes_no_room ... ok
+test a_term_that_shares_its_parts_is_not_read_as_a_tree ... ok
+test a_tree_that_is_too_large_is_not_walked ... ok
+test a_variable_may_show_under_a_coercion_alone ... ok
+test an_absurd_part_is_found_behind_many ... ok
+test an_atom_that_is_long_inside_costs_no_more_than_a_variable ... ok
+test an_atoms_argument_is_not_computed ... ok
+test an_atoms_head_form_is_not_computed_anew_at_each_reading ... ok
+test an_empty_group_and_binders_side_by_side ... ok
+test an_entry_that_is_not_read_does_not_hide_the_reason ... ok
+test an_entry_that_is_not_read_stops_no_proof_that_does_without_it ... ok
+test an_entrys_levels_are_found_for_each_instance ... ok
+test an_if_is_named_as_not_split ... ok
+test an_implication_serves_at_each_atom_and_a_closed_goal_is_shown ... ok
+test an_instance_argument_is_looked_up ... ok
+test an_instance_is_a_premise_in_its_place ... ok
+test an_operation_that_is_only_mentioned_is_not_advised_on ... ok
+test atoms_that_are_operations_cost_the_kernel_little ... ok
+test atoms_that_convert_are_one_atom ... ok
+test atoms_that_differ_in_a_literal_are_not_compared ... ok
+test calls_are_shown_under_rw ... ok
+test cc_concludes_nothing_of_a_private_field ... ok
+test cc_names_two_numerals_that_it_could_not_tell_apart ... ok
+test cc_reads_a_numeral_as_a_successor ... ok
+test chains_hard_cases_and_idle_long_numerals ... ok
+test each_refusal_says_why ... ok
+test every_rule_that_fits_is_applied ... ok
+test functions_at_hand_are_taken_as_lemmas ... ok
+test functions_at_hand_leave_the_listed_lemmas_their_bounds ... ok
+test grind_proves_what_the_refusal_names_it_for ... ok
+test instances_that_were_left_out_get_a_turn ... ok
+test it_decides_for_whole_numbers ... ok
+test lemmas_at_an_atom_come_to_an_end ... ok
+test long_numbers_are_read_and_multiplied ... ok
+test many_quotients_and_remainders ... ok
+test matching_the_functions_at_hand_stops_at_their_share ... ok
+test no_rule_turns_an_inner_sum ... ok
+test of_a_product_nothing_is_known_but_what_it_multiplies_out_to ... ok
+test of_many_atoms_those_that_are_not_zero_are_shown ... ok
+test parts_in_any_number_and_at_any_depth ... ok
+test parts_without_number_are_given_up ... ok
+test past_its_counts_it_goes_by_steps ... ok
+test records_with_no_name_are_counted_apart ... ok
+test refusals_as_data ... ok
+test rules_at_the_parts_of_a_goal ... ok
+test rules_at_their_edges ... ok
+test search_does_not_try_again_after_grind ... ok
+test splits_are_made_as_needed ... ok
+test sums_are_split_as_they_are_needed ... ok
+test the_attempt_with_the_products_multiplied_out_stops_in_words ... ok
+test the_hypotheses_in_reach_are_read ... ok
+test the_part_that_fails_is_named ... ok
+test the_parts_of_a_goal_do_not_pay_for_the_lemmas ... ok
+test the_parts_of_a_goal_go_on_while_the_call_has_steps ... ok
+test the_parts_that_were_not_tried_are_counted ... ok
+test the_sides_of_nested_sums_are_not_checked_at_each_split ... ok
+test the_walk_breaks_off_after_its_steps ... ok
+test the_walks_bound_is_told ... ok
+test the_ways_on_at_the_native_integers_pass ... ok
+test two_proofs_of_one_bound_are_told_apart ... ok
+test two_refusals_name_their_bounds ... ok
+test values_beside_an_untied_atom_are_told_so ... ok
+test what_each_refusal_says ... ok
+test what_is_apart_from_the_goal_is_counted_and_not_shown ... ok
+test what_is_bound_to_an_unknown_is_passed_over ... ok
+test what_is_in_reach_is_not_read_back_where_nothing_is_open ... ok
+test what_is_no_rule_is_refused ... ok
+test what_the_goal_does_not_need_stops_nothing ... ok
+test what_was_left_out_does_not_count_as_read ... ok
+
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.70s
+
+rc=0 failed=0
+=== one_session_oracle ===
+rc=0 failed=0
+=== one_value_under_one_substitution ===
+rc=0 failed=0
+=== parallel_oracle ===
+rc=0 failed=0
+=== parametrized_clause_check_cost ===
+rc=0 failed=0
+=== places_under_a_tuple_pattern_share_their_paths_guard ===
+rc=0 failed=0
+=== port_gate ===
+rc=0 failed=0
+=== primer ===
+rc=0 failed=0
+=== printed_types_read_back ===
+rc=0 failed=0
+=== probes ===
+rc=0 failed=0
+=== project_gate ===
+rc=0 failed=0
+=== record_spelling_coherence ===
+rc=0 failed=0
+=== recursion_over_shared_data_at_an_indexed_family ===
+rc=0 failed=0
+=== report ===
+rc=0 failed=0
+=== rw_and_simp_at_a_variable_of_a_doubled_record_type_cost ===
+rc=0 failed=0
+=== rw_and_simp_over_a_tree_of_calls_cost ===
+rc=0 failed=0
+=== rw_closed_numeral_cost ===
+rc=0 failed=0
+=== schedule_oracle ===
+rc=0 failed=0
+=== sealed_constants ===
+rc=0 failed=0
+=== search_omega ===
+rc=0 failed=0
+=== shared_lets_beneath_a_path_case_cost ===
+rc=0 failed=0
+=== shared_solutions_cost ===
+rc=0 failed=0
+=== simp_order_and_the_librarys_name ===
+rc=0 failed=0
+=== simp_over_a_list_of_statements_cost ===
+rc=0 failed=0
+=== small_texts ===
+rc=0 failed=0
+=== solution_met_once_in_a_compiled_case_cost ===
+rc=0 failed=0
+=== solving_is_stable ===
+rc=0 failed=0
+=== spent_attempts_go_to_head_forms ===
+rc=0 failed=0
+=== splits_on_a_long_spine_cost ===
+rc=0 failed=0
+=== steps_bound_time_surface_guard ===
+rc=0 failed=0
+=== stuck_calls_are_walked_once_a_comparison_cost ===
+rc=0 failed=0
+=== surface_steps_oracle ===
+rc=0 failed=0
+=== telescope_bound_again_cost ===
+rc=0 failed=0
+=== the_copy_prints_what_the_plain_printer_prints ===
+rc=0 failed=0
+=== the_stack_budget_has_no_default ===
+rc=0 failed=0
+=== theory_index ===
+rc=0 failed=0
+=== time_follows_steps ===
+rc=0 failed=0
+=== two_fields_are_compared_as_functions_cost ===
+rc=0 failed=0
+=== unifier_rules ===
+rc=0 failed=0
+=== universe_coherence ===
+rc=0 failed=0
+=== unused_oracle ===
+rc=0 failed=0
+=== walks_oracle ===
+rc=0 failed=0
+=== what_conversion_unfolds_first_cost ===
+rc=0 failed=0
+=== what_is_derived_is_the_kernels ===
+rc=0 failed=0
+=== what_no_text_can_do ===
+rc=0 failed=0
+=== what_the_author_wrote_keeps_its_lets_cost ===
+rc=0 failed=0
+=== what_the_cache_brings_goes_in_whole_or_not_at_all ===
+rc=0 failed=0
+=== where_block_check_cost ===
+rc=0 failed=0
+=== wide_constructor_clause_check_cost ===
+rc=0 failed=0
+TOTAL_FAILURES=0
+DONE
